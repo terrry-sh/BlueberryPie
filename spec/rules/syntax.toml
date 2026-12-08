@@ -1,0 +1,323 @@
+[[rules]]
+id = "AP-RULE-SYNTAX-BASE-001"
+description = "Accepted source must parse as Python and as ApplePie's bounded checked grammar before semantic analysis begins."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#analysis-pipeline"
+source_revision = "M41"
+accepted = ["syntax.literal-forms"]
+rejected = ["syntax.invalid-assignment"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-FSTRING-001"
+description = "F-strings admit literal text, escaped braces, checked str-typed expression fields, !s/!r/!a conversions on those fields, and multiline triple-quoted bodies; format specifications remain excluded."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-f-strings"
+source_revision = "post-M48"
+accepted = ["syntax.fstring-checked", "syntax.fstring-expression", "syntax.fstring-conversions"]
+rejected = ["syntax.fstring-format-excluded", "syntax.fstring-expression-type", "syntax.fstring-conversion-type"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-ASYNC-001"
+description = "Async functions and coroutine execution are valid Python but outside ApplePie's direct-call execution and static-flow model."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#policy"
+source_revision = "M41"
+rationale = "The restricted runtime has no coroutine objects, suspension points, event loop, or asynchronous effect model."
+accepted = []
+rejected = ["syntax.async-function-excluded"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-EXCEPTION-001"
+description = "Raise and finite try/except/else/finally suites use checked built-in exception classes and conservative exceptional flow."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#checked-exception-and-context-suites"
+source_revision = "post-M48"
+accepted = ["syntax.raise-checked", "syntax.try-checked"]
+rejected = ["syntax.raise-non-exception", "syntax.except-non-exception"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-CONTEXT-001"
+description = "With suites accept declared __enter__ and __exit__ methods with a finite checked signature; name, nested, list, and starred fixed-shape targets bind the typed enter result."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#checked-exception-and-context-suites"
+source_revision = "post-M48"
+accepted = ["syntax.context-manager-checked", "syntax.context-manager-tuple-target", "syntax.context-manager-nested-target", "syntax.context-manager-tuple-length", "syntax.context-manager-nested-length"]
+rejected = ["syntax.context-manager-invalid", "syntax.context-manager-tuple-type", "syntax.context-manager-tuple-duplicate", "syntax.context-manager-tuple-binding", "syntax.context-manager-tuple-later-manager"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-DECORATOR-001"
+description = "Function and class decorators, including @final and @override, are excluded except for the exact finite dataclass and runtime-checkable protocol forms."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#explicit-callable-exclusions"
+source_revision = "M41"
+rationale = "Arbitrary decorators can replace declarations with runtime call results, while @final and @override require subclass and method obligations outside this finite decorator profile."
+accepted = []
+rejected = ["feature.fail.decorator"]
+
+[[rules]]
+id = "AP-RULE-ANNOT-DEFERRED-001"
+description = "Quoted annotations, including quoted forward references and quoted type expressions, are explicitly excluded; all admitted annotations resolve from source syntax."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "The finite profile resolves every admitted annotation directly and does not evaluate annotation strings or runtime forward-reference namespaces."
+accepted = []
+rejected = ["annotations.deferred-string-excluded"]
+
+[[rules]]
+id = "AP-RULE-TDICT-FUNCTIONAL-001"
+description = "Functional TypedDict definitions are explicitly excluded; only class-syntax declarations establish checked TypedDict types."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#finite-typeddict-profile"
+source_revision = "post-M48"
+rationale = "The profile requires a declaration body with statically owned fields and does not treat a runtime factory call as a type declaration."
+accepted = []
+rejected = ["syntax.typeddict-functional-excluded", "syntax.typeddict-functional-qualified-excluded", "syntax.typeddict-functional-alias-excluded"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-GENERATOR-001"
+description = "Yield expressions and generator functions are excluded from ApplePie's eager function and return-flow model."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "Generators require suspended frames, lazy iteration, and distinct send, yield, and return types that are outside the current execution profile."
+accepted = []
+rejected = ["syntax.generator-excluded"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-SET-001"
+description = "Sets have one statically hashable element type, with typed literals, comprehensions, construction, iteration, membership, mutation, and set operators."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.set-homogeneous"]
+rejected = ["syntax.set-mixed-element"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-SLICE-001"
+description = "List and string slices preserve sequence kind; constant-bound fixed tuple slices retain their exact product type, dynamic homogeneous tuple slices retain their element type, and list slice writes check invariant element types."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#slice-expressions"
+source_revision = "post-M48"
+accepted = ["syntax.slice-list-string", "syntax.slice-list-write", "syntax.slice-tuple-constant", "syntax.slice-tuple-dynamic"]
+rejected = ["syntax.slice-excluded", "syntax.slice-tuple-dynamic-bound"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-PASS-001"
+description = "Pass is a no-op statement in any checked suite and has no type or flow effect."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.pass"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-UNPACK-001"
+description = "Flat and nested assignment, loop, and comprehension targets bind exact positions of a fixed tuple or NamedTuple; one starred remainder binds a homogeneous list. Homogeneous lists and variable tuples can be unpacked; arity errors raise ValueError when evaluated."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.unpack-fixed", "syntax.unpack-loop", "syntax.unpack-nested", "syntax.unpack-starred", "syntax.unpack-length", "syntax.unpack-loop-length"]
+rejected = ["syntax.unpack-starred-mixed"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-LOOP-CTRL-001"
+description = "Break and continue are accepted within checked loops, with definite assignment and return flow following the corresponding loop edges."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.loop-control"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-LOOP-ELSE-001"
+description = "For and while else suites run on normal loop completion and are skipped on break; flow joins account for both exits."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.loop-else"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-DICT-COMP-001"
+description = "Dictionary comprehensions use checked local iteration and filters, with scalar hashable keys and one concrete value type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-syntax-additions"
+source_revision = "post-M48"
+accepted = ["syntax.dict-comprehension"]
+rejected = ["syntax.dict-comprehension-key"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-LIST-COMP-001"
+description = "List comprehensions use local name or flat fixed-shape targets, checked iterable element types, ordered nested for clauses and filters, and one concrete result element type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#list-comprehensions"
+source_revision = "post-M48"
+accepted = ["syntax.list-comprehension"]
+rejected = ["syntax.list-comprehension-scalar"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-SCOPE-REBIND-001"
+description = "Global declarations select module bindings; nonlocal declarations select existing enclosing function cells, including transitive captures. Declarations must precede reads and assignments and cannot conflict with parameters or each other."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#lexical-scope-declarations"
+source_revision = "M62"
+accepted = ["syntax.global-excluded", "syntax.nonlocal-excluded"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-ASSIGN-EXPR-001"
+description = "Assignment expressions bind a checked name and yield the assigned value; short-circuit and conditional paths preserve definite-assignment obligations."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#assignment-expressions"
+source_revision = "post-M48"
+accepted = ["syntax.assignment-expression"]
+rejected = ["syntax.assignment-expression-short-circuit", "syntax.assignment-expression-comprehension"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-ASSERT-001"
+description = "Assert statements check a bool condition and an optional str message without establishing static narrowing."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "TYPING_SPEC.md#policy"
+source_revision = "M41"
+accepted = ["syntax.assert-checked"]
+rejected = ["syntax.assert-condition-type", "syntax.assert-message-type"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-NONE-IDENTITY-001"
+description = "Identity comparisons with None, True, or False admit singleton narrowing; other identity comparisons are excluded."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.none-identity", "syntax.bool-identity"]
+rejected = ["syntax.identity-general"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-PAREN-IMPORT-001"
+description = "Parenthesized from-import name lists accept multiline grouping and an optional trailing comma while retaining static import resolution."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.parenthesized-import"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-COMPARE-CHAIN-001"
+description = "Chained comparisons check adjacent pairs with single evaluation and conditional later operands."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.chained-comparison"]
+rejected = ["syntax.chained-comparison-type", "syntax.chained-comparison-conditional-binding"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+description = "Chained name assignments evaluate once; name, writable field, and mutable item augmented assignments check operators, result types, immutability, and alias invalidation."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.chained-assignment", "syntax.augmented-assignment", "syntax.augmented-target-assignment"]
+rejected = ["syntax.augmented-assignment-result", "syntax.augmented-assignment-final", "syntax.augmented-assignment-list-item", "syntax.augmented-assignment-uninitialized", "syntax.chained-assignment-mismatch", "syntax.augmented-target-immutable", "syntax.augmented-target-item-type"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-TRIPLE-STRING-001"
+description = "Ordinary triple-quoted strings and docstrings have checked str values, including multiline bodies."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-f-strings"
+source_revision = "post-M48"
+accepted = ["syntax.triple-string"]
+rejected = []
+
+[[rules]]
+id = "AP-RULE-SYNTAX-MULTI-IMPORT-001"
+description = "Comma-separated direct imports resolve each explicit module and alias independently."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.multi-import"]
+rejected = ["syntax.multi-import-unresolved"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-INT-MOD-001"
+description = "Integer modulo has int operands and result, Python divisor-sign remainder, and zero-divisor failure."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.integer-modulo"]
+rejected = ["syntax.modulo-operand"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"
+description = "Explicit typing and controlled project-module imports qualify checked annotation names without dynamic lookup."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.qualified-annotation"]
+rejected = ["syntax.qualified-any", "syntax.qualified-bare-generic"]
+
+[[rules]]
+id = "AP-RULE-SYNTAX-CONDITIONAL-CALL-001"
+description = "A conditional callee with one checked callable signature uses the ordinary argument binder."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#finite-comparisons-imports-and-assignments"
+source_revision = "post-M48"
+accepted = ["syntax.conditional-call"]
+rejected = ["syntax.conditional-call-signatures"]

@@ -1,0 +1,8 @@
+schema = 1
+id = "values.large_float_boundary"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["values", "numeric", "precision"]

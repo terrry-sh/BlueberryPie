@@ -1,0 +1,60 @@
+schema = 1
+file = "constructors_call_metaclass.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "9568f47d34f5195ce405463c4d4aae2f31fad06f6a96ada85572e1cb7a4f26bf"
+source_lines = 69
+
+[[cases]]
+id = "lines-1-53"
+line_start = 1
+line_end = 53
+expectation = "accept"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-54-54"
+line_start = 54
+line_end = 54
+expectation = "error"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-55-67"
+line_start = 55
+line_end = 67
+expectation = "accept"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-68-68"
+line_start = 68
+line_end = 68
+expectation = "error"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-69-69"
+line_start = 69
+line_end = 69
+expectation = "accept"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

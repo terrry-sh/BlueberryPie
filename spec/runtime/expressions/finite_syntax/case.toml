@@ -1,0 +1,8 @@
+schema = 1
+id = "expressions.finite_syntax"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["expressions"]

@@ -1,0 +1,38 @@
+schema = 1
+file = "typeddicts_readonly_update.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "cb8e586705a0394ea16dbdf8a4828cf9faa2e945ed7f620c7f5c4946ba7816bc"
+source_lines = 34
+
+[[cases]]
+id = "lines-1-22"
+line_start = 1
+line_end = 22
+expectation = "accept"
+capability = "typeddict-readonly"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2060"
+
+[[cases]]
+id = "lines-23-23"
+line_start = 23
+line_end = 23
+expectation = "error"
+capability = "typeddict-readonly"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2060"
+
+[[cases]]
+id = "lines-24-34"
+line_start = 24
+line_end = 34
+expectation = "accept"
+capability = "typeddict-readonly"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2060"

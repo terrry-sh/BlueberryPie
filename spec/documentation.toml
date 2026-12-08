@@ -1,0 +1,89 @@
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 1
+classification = "illustrative"
+reason = "A compact list of independently rejected dynamic annotation forms, not one runnable program."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 2
+classification = "illustrative"
+reason = "A mixed negative example containing several independent diagnostics."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 3
+classification = "accepted"
+case = "docs.static-compliant"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 4
+classification = "accepted"
+case = "docs.static-inference"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 5
+classification = "accepted"
+case = "docs.static-recursive-aliases"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 6
+classification = "accepted"
+case = "docs.static-none-narrowing"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 7
+classification = "illustrative"
+reason = "The final assignment deliberately demonstrates a generic field type error."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 8
+classification = "illustrative"
+reason = "The final assignment deliberately demonstrates failed protocol substitution."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 9
+classification = "illustrative"
+reason = "The excerpt focuses on inherited requirements and intentionally omits the File implementation."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 10
+classification = "accepted"
+case = "docs.static-mutation"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 11
+classification = "illustrative"
+reason = "The setattr call is a deliberate negative example."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 12
+classification = "accepted"
+case = "docs.static-final"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 13
+classification = "illustrative"
+reason = "The final field reassignment deliberately demonstrates AP2041."
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 14
+classification = "accepted"
+case = "docs.static-enum"
+
+[[examples]]
+document = "STATIC_ANALYSER.md"
+index = 15
+classification = "illustrative"
+reason = "The excerpt mixes allowlisted imports with one deliberately unresolved import."

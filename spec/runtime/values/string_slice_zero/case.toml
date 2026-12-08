@@ -1,0 +1,12 @@
+schema = 1
+id = "values.string_slice_zero"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["values", "strings", "boundary-error"]
+
+[exception]
+class = "ValueError"
+line = 3

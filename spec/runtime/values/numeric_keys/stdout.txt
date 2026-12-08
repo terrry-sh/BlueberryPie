@@ -1,0 +1,4 @@
+{1: 'float'} 1 float
+{-0.0: 'integer'} 1
+{9223372036854775808: 'float'} 1
+1 updated

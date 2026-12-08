@@ -1,0 +1,4 @@
+iterable 1
+iterable 2
+caught iterable
+outside

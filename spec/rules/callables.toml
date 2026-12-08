@@ -1,0 +1,44 @@
+[[rules]]
+id = "AP-RULE-CALL-EXPAND-001"
+description = "Positional expansion admits fixed tuples and homogeneous lists or variable tuples, with unknown lengths bound at runtime; keyword expansion requires statically known TypedDict keys."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#finite-call-expansion"
+source_revision = "M41"
+accepted = ["calls.finite-expansion"]
+rejected = ["calls.unknown-expansion"]
+
+[[rules]]
+id = "AP-RULE-CALL-VARIADIC-001"
+description = "Typed variadic parameters collect tuple or dictionary body values and check every unmatched call argument against their declared item type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#complete-call-signatures"
+source_revision = "M41"
+accepted = ["calls.typed-variadics"]
+rejected = ["calls.variadic-item-mismatch"]
+
+[[rules]]
+id = "AP-RULE-CALL-VARIANCE-001"
+description = "Callable assignment is contravariant in parameter types and covariant in the return type for the admitted finite signature forms."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#complete-call-signatures"
+source_revision = "M41"
+accepted = ["calls.callable-assignment"]
+rejected = ["calls.callable-variance-mismatch"]
+
+[[rules]]
+id = "AP-RULE-CALL-GRADUAL-001"
+description = "Callable[..., R] is valid Python but excluded because an unspecified parameter list would introduce unchecked gradual call behavior."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#explicit-callable-exclusions"
+source_revision = "M41"
+rationale = "Every admitted callable must expose a finite signature that the argument binder can check completely."
+accepted = []
+rejected = ["calls.gradual-callable-excluded"]

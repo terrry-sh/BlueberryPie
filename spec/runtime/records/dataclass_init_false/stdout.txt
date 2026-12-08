@@ -1,0 +1,2 @@
+Item(name='a', count=3) Item(name='b', count=3)
+5 3

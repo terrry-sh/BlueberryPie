@@ -1,0 +1,1 @@
+TypeError: unsupported operand type(s) for +: Int(1) and Str("x")

@@ -1,0 +1,70 @@
+schema = 1
+file = "typeddicts_inheritance.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "a438145b995639c8f5dbed103f0bc7023b1e422846904bf41b5b8d1dcdbfa487"
+source_lines = 66
+
+[[cases]]
+id = "lines-1-43"
+line_start = 1
+line_end = 43
+expectation = "accept"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-44-44"
+line_start = 44
+line_end = 44
+expectation = "error"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-45-53"
+line_start = 45
+line_end = 53
+expectation = "accept"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-54-55"
+line_start = 54
+line_end = 55
+expectation = "tagged_error"
+capability = "typeddict-core"
+outcome = "covered"
+tag = "Y1"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-56-64"
+line_start = 56
+line_end = 64
+expectation = "accept"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-65-65"
+line_start = 65
+line_end = 65
+expectation = "error"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+
+[[cases]]
+id = "lines-66-66"
+line_start = 66
+line_end = 66
+expectation = "accept"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]

@@ -1,0 +1,9 @@
+< False
+('x', 'y') ('x', 'y')
+False True
+Point(x=1, y=2) Point(x=1, y=2) True True
+True True
+-3550055125485641917 True
+True
+-7813438383599366905 True
+frozen 5

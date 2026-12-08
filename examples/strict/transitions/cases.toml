@@ -1,0 +1,8 @@
+[[negative]]
+id = "wrong-state-payload"
+file = "src/transitions/demo.py"
+before = "initial: State = State(False)"
+after = 'initial: State = State("stopped")'
+diagnostic = "AP2031"
+line = 5
+column = 24

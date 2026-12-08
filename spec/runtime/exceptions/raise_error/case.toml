@@ -1,0 +1,14 @@
+schema = 1
+id = "exceptions.raise_error"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions"]
+
+[exception]
+class = "ValueError"
+line = 2
+column = 1
+message = "ValueError: boom"

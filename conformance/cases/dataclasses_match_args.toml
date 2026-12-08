@@ -1,0 +1,32 @@
+schema = 1
+file = "dataclasses_match_args.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "082cc03a61a30a22522655411df84b5099ff5ef165f5928f79e9db612ef1ec2f"
+source_lines = 49
+
+[[cases]]
+id = "lines-1-41"
+line_start = 1
+line_end = 41
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-match-args"]
+
+[[cases]]
+id = "lines-42-42"
+line_start = 42
+line_end = 42
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-match-args"]
+
+[[cases]]
+id = "lines-43-49"
+line_start = 43
+line_end = 49
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-match-args"]

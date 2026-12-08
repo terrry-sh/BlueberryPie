@@ -1,0 +1,159 @@
+schema = 1
+file = "typeforms_typeform.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "6f65404c0ee46f732a485ba5e2090cc4cf5d3bfc24dfb4c5d8b6bccb1d9df26d"
+source_lines = 108
+
+[[cases]]
+id = "lines-1-22"
+line_start = 1
+line_end = 22
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-23-24"
+line_start = 23
+line_end = 24
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-25-58"
+line_start = 25
+line_end = 58
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-59-59"
+line_start = 59
+line_end = 59
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-60-66"
+line_start = 60
+line_end = 66
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-67-75"
+line_start = 67
+line_end = 75
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-76-85"
+line_start = 76
+line_end = 85
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-86-86"
+line_start = 86
+line_end = 86
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-87-87"
+line_start = 87
+line_end = 87
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-88-88"
+line_start = 88
+line_end = 88
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-89-97"
+line_start = 89
+line_end = 97
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-98-98"
+line_start = 98
+line_end = 98
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-99-107"
+line_start = 99
+line_end = 107
+expectation = "accept"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-108-108"
+line_start = 108
+line_end = 108
+expectation = "error"
+capability = "typeforms-typeform"
+outcome = "gap"
+evidence_cases = ["feature.fail.bad-typing-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

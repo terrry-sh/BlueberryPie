@@ -1,0 +1,68 @@
+schema = 1
+file = "dataclasses_postinit.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "c948eed3ccfbb42447d37dd1c3cc933628cf1a99b673c74929cb943fb972fb73"
+source_lines = 55
+
+[[cases]]
+id = "lines-1-18"
+line_start = 1
+line_end = 18
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-19-19"
+line_start = 19
+line_end = 19
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-20-27"
+line_start = 20
+line_end = 27
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-28-29"
+line_start = 28
+line_end = 29
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-30-35"
+line_start = 30
+line_end = 35
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-36-36"
+line_start = 36
+line_end = 36
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]
+
+[[cases]]
+id = "lines-37-55"
+line_start = 37
+line_end = 55
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-postinit"]

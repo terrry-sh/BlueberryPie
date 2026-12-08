@@ -1,0 +1,16 @@
+schema = 1
+file = "dataclasses_descriptors.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "c18ea3f15cb4dce028c4b1ddf5b53ccac4306c3fd71cd6dfc280461fd4b1740a"
+source_lines = 68
+
+[[cases]]
+id = "lines-1-68"
+line_start = 1
+line_end = 68
+expectation = "accept"
+capability = "dataclass-descriptors"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

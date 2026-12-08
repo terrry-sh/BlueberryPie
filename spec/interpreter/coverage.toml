@@ -1,0 +1,883 @@
+schema = 1
+
+[[features]]
+id = "runtime.p01"
+owner = 61
+contract = "Admission before effects: Type mismatch, unresolved name, invalid call, and invalid control-flow/binding cases; prefix `print` never runs."
+checker_fixtures = []
+runtime_cases = ["admission.rejected_call", "admission.type_mismatch", "admission.unresolved_name", "admission.return_outside"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.p02"
+owner = 61
+contract = "Whole-program preflight: Unsupported code after a prefix effect, in an unused function/method, default, branch, or comprehension; no VM entry."
+checker_fixtures = []
+runtime_cases = ["capabilities.bytecode_arity", "capabilities.preflight_branch", "capabilities.preflight_method", "capabilities.preflight_default", "capabilities.preflight_comprehension"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.p03"
+owner = 61
+contract = "Stage fidelity: Analysis failure, execution-input failure, capability failure, VM exception, and stdout mismatch are distinct; test unreachable public failure modes with harness tests."
+checker_fixtures = []
+runtime_cases = ["admission.rejected_call", "admission.type_mismatch", "capabilities.bytecode_arity", "exceptions.partial_output"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.p04"
+owner = 61
+contract = "Isolation and harness failures: Fresh globals/VM per ordinary case; missing golden, wrong output, duplicate registration, timeout, and output overflow all fail correctly."
+checker_fixtures = []
+runtime_cases = ["exceptions.partial_output"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.v01"
+owner = 61
+contract = "Integers: Zero, negatives, crossing signed-64-bit boundaries, large exact arithmetic and comparisons, negative remainder, admitted bitwise operators."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/finite_syntax.py", "crates/applepie-checker/tests/features/pass/hex_literals.py", "crates/applepie-checker/tests/features/pass/modulo_operator.py", "crates/applepie-checker/tests/features/pass/underscore_numeric_literal.py"]
+runtime_cases = ["values.core_values", "values.numeric_keys", "values.integer_edges"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.v02"
+owner = 61
+contract = "Numeric interactions: Int/float/bool equality, exact large-int comparisons, integral float formatting, division and zero-division, admitted overflow behavior."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/float_arith.py"]
+runtime_cases = ["values.core_values", "values.numeric_keys", "values.numeric_interactions", "values.large_float_boundary", "values.float_overflow", "values.zero_division_variants", "exceptions.partial_output"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.v03"
+owner = 61
+contract = "Strings: Empty, Unicode code points, escape sequences, concatenation, equality, length, admitted indexing/slicing and boundary errors."
+checker_fixtures = []
+runtime_cases = ["collections.list_transforms", "values.string_boundaries", "values.string_index", "values.string_slice_zero"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.v04"
+owner = 61
+contract = "Scalar and nested output: Booleans, None, empty collections, nested values, quoting/escaping, multi-argument print, empty print, final newline."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/fstring.py", "crates/applepie-checker/tests/features/pass/fstring_conversions.py", "crates/applepie-checker/tests/features/pass/fstring_expression.py", "crates/applepie-checker/tests/features/pass/string_iteration.py", "crates/applepie-checker/tests/features/pass/string_ops.py", "crates/applepie-checker/tests/features/pass/triple_quoted_string.py"]
+runtime_cases = ["values.core_values", "expressions.finite_syntax", "values.print_shapes", "values.string_repr_escapes"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.e01"
+owner = 61
+contract = "Evaluation order: Operands and side-effecting calls once, left-to-right sequencing where required, RHS before assignment target evaluation."
+checker_fixtures = []
+runtime_cases = ["assignments.assignment_order", "functions.call_order", "assignments.source_order"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.e02"
+owner = 61
+contract = "Conditional evaluation: `and`, `or`, conditional expression, skipped effects/errors, truthiness, selected operand values."
+checker_fixtures = []
+runtime_cases = ["expressions.short_circuit", "expressions.conditional"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.e03"
+owner = 61
+contract = "Comparisons: All admitted comparisons, chained middle operand once, later link skipped, `is`/`is not` only for admitted values."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/chained_comparison.py", "crates/applepie-checker/tests/features/pass/is_comparison.py", "crates/applepie-checker/tests/features/pass/membership.py", "crates/applepie-checker/tests/features/pass/membership_narrowing.py", "crates/applepie-checker/tests/features/pass/ordered_comparison.py"]
+runtime_cases = ["expressions.finite_syntax", "expressions.compare_chain", "expressions.comparison_ops"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.e04"
+owner = 61
+contract = "Finite syntax: Assignment expressions and scope, f-strings in the admitted subset, static type aliases without runtime effects."
+checker_fixtures = []
+runtime_cases = ["expressions.finite_syntax", "expressions.fstring_alias"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.e05"
+owner = 61
+contract = "Assignment targets: Chained assignment shares one RHS; nested and starred unpacking; empty/too-few/too-many inputs; effect order and partial target updates on failure."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/assignment_expression.py", "crates/applepie-checker/tests/features/pass/augmented_assignment.py", "crates/applepie-checker/tests/features/pass/augmented_target_assignment.py", "crates/applepie-checker/tests/features/pass/flat_loop_unpacking.py", "crates/applepie-checker/tests/features/pass/multi_target_assignment.py", "crates/applepie-checker/tests/features/pass/nested_unpacking.py", "crates/applepie-checker/tests/features/pass/starred_unpacking.py", "crates/applepie-checker/tests/features/pass/unpack_length.py"]
+runtime_cases = ["assignments.assignment_order", "expressions.finite_syntax", "assignments.dynamic_unpack", "assignments.partial_target_update", "assignments.augmented_targets", "capabilities.unsupported_nested", "capabilities.unsupported_replacement", "capabilities.unsupported_branch", "capabilities.unsupported_default", "capabilities.unsupported_comprehension"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f01"
+owner = 62
+contract = "Ordinary calls: Return values, None/fallthrough, recursion, nested calls, lambdas, callable values, module definition and rebinding order."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/builtin_as_value.py", "crates/applepie-checker/tests/features/pass/call_expansion.py", "crates/applepie-checker/tests/features/pass/call_signature_defaults.py", "crates/applepie-checker/tests/features/pass/call_signature_keywords.py", "crates/applepie-checker/tests/features/pass/call_signature_variadics.py", "crates/applepie-checker/tests/features/pass/callable_params.py", "crates/applepie-checker/tests/features/pass/calls_builtins.py", "crates/applepie-checker/tests/features/pass/conditional_callee.py", "crates/applepie-checker/tests/features/pass/immediate_lambda.py", "crates/applepie-checker/tests/features/pass/lambda.py", "crates/applepie-checker/tests/features/pass/mutual_recursion.py", "crates/applepie-checker/tests/features/pass/narrowed_callable.py", "crates/applepie-checker/tests/features/pass/nested_function_def.py", "crates/applepie-checker/tests/features/pass/recursion.py", "crates/applepie-checker/tests/features/pass/recursion_inference.py", "crates/applepie-checker/tests/features/pass/recursive_alias.py", "crates/applepie-checker/tests/features/pass/self_method_call.py"]
+runtime_cases = ["functions.functions", "functions.ordinary_calls"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f02"
+owner = 62
+contract = "Parameters and defaults: Positional-only, keyword-only, mixed keywords, required/defaulted parameters, definition-time evaluation and mutable default sharing."
+checker_fixtures = []
+runtime_cases = ["functions.functions", "functions.parameter_modes"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f03"
+owner = 62
+contract = "Expanded calls: Fixed tuple `*`, ordinary `*args`/`**kwargs`, empty captures, mixed expansions, callee/argument evaluation order. TypedDict expansion is also required by R04."
+checker_fixtures = []
+runtime_cases = ["functions.variadic_calls", "functions.expanded_order", "functions.call_order", "functions.dynamic_expansion"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f04"
+owner = 62
+contract = "Binding failures: Missing, duplicate, excess, and unexpected arguments: analysis rejection where statically known; runtime failure only for an admitted dynamic route."
+checker_fixtures = []
+runtime_cases = ["functions.missing_argument", "functions.duplicate_argument", "functions.excess_argument", "functions.unexpected_keyword", "functions.dynamic_binding_failure", "functions.dynamic_expansion"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f05"
+owner = 62
+contract = "Lexical scopes: Globals, locals, shadowing, nested captures, shared closure mutation, transitive captures, captured value surviving its defining frame."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/global_statement.py", "crates/applepie-checker/tests/features/pass/narrowing_scope.py", "crates/applepie-checker/tests/features/pass/nested_function_def.py", "crates/applepie-checker/tests/features/pass/nonlocal_statement.py", "crates/applepie-checker/tests/features/pass/shadowing_scopes.py", "crates/applepie-checker/tests/features/pass/user_shadows_builtin.py"]
+runtime_cases = ["functions.functions", "functions.scope_capture", "functions.nested_scopes", "functions.global_rebind", "functions.scope_declarations"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.f06"
+owner = 62
+contract = "Static types at runtime: Admitted generics, aliases, narrowed unions, higher-order calls; erased annotations do not alter observable values."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/advanced_narrowing.py", "crates/applepie-checker/tests/features/pass/advanced_place_narrowing.py", "crates/applepie-checker/tests/features/pass/aliased_typing_import.py", "crates/applepie-checker/tests/features/pass/annotated_types.py", "crates/applepie-checker/tests/features/pass/annotations.py", "crates/applepie-checker/tests/features/pass/bool_ops.py", "crates/applepie-checker/tests/features/pass/builtin_as_value.py", "crates/applepie-checker/tests/features/pass/builtin_types.py", "crates/applepie-checker/tests/features/pass/compound_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/cond_expr.py", "crates/applepie-checker/tests/features/pass/conditional_promise_not_a_bound.py", "crates/applepie-checker/tests/features/pass/dotted_annotation.py", "crates/applepie-checker/tests/features/pass/elif_definite_merge.py", "crates/applepie-checker/tests/features/pass/elif_none_narrowing.py", "crates/applepie-checker/tests/features/pass/empty_module.py", "crates/applepie-checker/tests/features/pass/generic_advanced.py", "crates/applepie-checker/tests/features/pass/generic_binding_flow.py", "crates/applepie-checker/tests/features/pass/generic_callable_transform.py", "crates/applepie-checker/tests/features/pass/generic_class.py", "crates/applepie-checker/tests/features/pass/generic_composition.py", "crates/applepie-checker/tests/features/pass/generic_dict_solving.py", "crates/applepie-checker/tests/features/pass/generic_final_field.py", "crates/applepie-checker/tests/features/pass/generic_function.py", "crates/applepie-checker/tests/features/pass/generic_impl_conditional.py", "crates/applepie-checker/tests/features/pass/generic_impl_shared_derived.py", "crates/applepie-checker/tests/features/pass/generic_loop_element.py", "crates/applepie-checker/tests/features/pass/generic_member_access.py", "crates/applepie-checker/tests/features/pass/generic_nested_instantiation.py", "crates/applepie-checker/tests/features/pass/generic_none_narrowing.py", "crates/applepie-checker/tests/features/pass/generic_pinned_construction.py", "crates/applepie-checker/tests/features/pass/generic_protocol.py", "crates/applepie-checker/tests/features/pass/generic_protocol_flow.py", "crates/applepie-checker/tests/features/pass/generics.py", "crates/applepie-checker/tests/features/pass/higher_order.py", "crates/applepie-checker/tests/features/pass/identity_bool.py", "crates/applepie-checker/tests/features/pass/ifexp_none_narrowing.py", "crates/applepie-checker/tests/features/pass/imports_typing.py", "crates/applepie-checker/tests/features/pass/inference.py", "crates/applepie-checker/tests/features/pass/init_both_branches.py", "crates/applepie-checker/tests/features/pass/integration_example.py", "crates/applepie-checker/tests/features/pass/local_definite_assignment.py", "crates/applepie-checker/tests/features/pass/local_inference.py", "crates/applepie-checker/tests/features/pass/multi_module_import.py", "crates/applepie-checker/tests/features/pass/multi_name_narrowing.py", "crates/applepie-checker/tests/features/pass/nested_generics.py", "crates/applepie-checker/tests/features/pass/never_noreturn.py", "crates/applepie-checker/tests/features/pass/none_narrowing.py", "crates/applepie-checker/tests/features/pass/none_type_form.py", "crates/applepie-checker/tests/features/pass/noreturn_flow.py", "crates/applepie-checker/tests/features/pass/not_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/not_or_guard_narrowing.py", "crates/applepie-checker/tests/features/pass/optional_workflow.py", "crates/applepie-checker/tests/features/pass/or_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/parenthesized_import_names.py", "crates/applepie-checker/tests/features/pass/promise_union_requirement.py", "crates/applepie-checker/tests/features/pass/protocol_generic_shared_params.py", "crates/applepie-checker/tests/features/pass/recursive_generic_protocol_impl.py", "crates/applepie-checker/tests/features/pass/return_all_paths.py", "crates/applepie-checker/tests/features/pass/return_inference.py", "crates/applepie-checker/tests/features/pass/short_circuit_types.py", "crates/applepie-checker/tests/features/pass/subscript_assignment.py", "crates/applepie-checker/tests/features/pass/type_alias.py", "crates/applepie-checker/tests/features/pass/type_alias_statement.py", "crates/applepie-checker/tests/features/pass/typing_surface.py", "crates/applepie-checker/tests/features/pass/union_alias.py", "crates/applepie-checker/tests/features/pass/union_flattening.py", "crates/applepie-checker/tests/features/pass/unions.py", "crates/applepie-checker/tests/features/pass/while_none_narrowing.py"]
+runtime_cases = ["functions.functions", "functions.static_types"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c01"
+owner = 62
+contract = "Lists: Construction, indexing, negative indices, boundaries, every admitted list method with empty/nonempty variants, return values, alias visibility."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/annotated_empty_containers.py", "crates/applepie-checker/tests/features/pass/containers.py", "crates/applepie-checker/tests/features/pass/list_comprehensions.py", "crates/applepie-checker/tests/features/pass/list_concat.py", "crates/applepie-checker/tests/features/pass/list_slices.py", "crates/applepie-checker/tests/features/pass/promise_list_slot_requirement.py"]
+runtime_cases = ["collections.list_transforms", "collections.list_methods"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c02"
+owner = 62
+contract = "Slices and mutation: Positive/negative/omitted bounds and steps, reads and writes, extended-slice length mismatch, zero step, atomic failure, overlapping/self replacement."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/list_slices.py", "crates/applepie-checker/tests/features/pass/slice_step_zero.py", "crates/applepie-checker/tests/features/pass/tuple_dynamic_slice.py"]
+runtime_cases = ["collections.collection_order", "collections.slice_error", "collections.slice_variants", "collections.empty_slice_error", "collections.slice_zero"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c03"
+owner = 62
+contract = "Tuples: Empty/singleton/nested tuples, concat, indexing, unpacking, equality, tuple keys, immutability boundary."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/for_tuple_target.py", "crates/applepie-checker/tests/features/pass/named_tuple.py", "crates/applepie-checker/tests/features/pass/tuple_dynamic_slice.py", "crates/applepie-checker/tests/features/pass/tuple_product.py", "crates/applepie-checker/tests/features/pass/variadic_tuple_compat.py", "crates/applepie-checker/tests/features/pass/with_tuple_target.py", "crates/applepie-checker/tests/features/pass/with_tuple_target_length.py"]
+runtime_cases = ["collections.list_transforms", "collections.tuple_variants", "collections.tuple_immutable"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c04"
+owner = 62
+contract = "Dictionaries: Construction order, duplicate keys, replacement versus insertion, admitted key operations/methods, missing keys, key/value alias behavior."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/dict_union_inference.py", "crates/applepie-checker/tests/features/pass/generic_dict_solving.py", "crates/applepie-checker/tests/features/pass/iterate_dict_directly.py", "crates/applepie-checker/tests/features/pass/promise_dict_and_method_slots.py"]
+runtime_cases = ["collections.dict_mutation", "collections.collection_order", "collections.dict_variants", "collections.dict_methods", "collections.dict_value_alias"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c05"
+owner = 62
+contract = "Numeric keys: Bool/int/integral-float equal keys, retained representative, large integers, consistency between dictionaries and sets."
+checker_fixtures = []
+runtime_cases = ["values.numeric_keys", "collections.numeric_key_cross_type"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c06"
+owner = 62
+contract = "Sets: Empty and duplicates, membership, every admitted mutating/nonmutating method, operators and in-place variants, self/aliased operands, empty/missing-element errors."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/sets_and_loop_control.py"]
+runtime_cases = ["collections.sets", "collections.set_error", "collections.set_methods", "collections.set_self_alias"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.c07"
+owner = 62
+contract = "Nested aliasing: Shared inner collections, shallow copying, list item `+=`, chained references, mutation observed through all aliases."
+checker_fixtures = []
+runtime_cases = ["collections.collection_order", "collections.nested_aliases"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.l01"
+owner = 62
+contract = "Branches and loops: Zero/one/multiple iterations, while/for, nested break/continue, loop `else` on exhaustion versus break, return from a loop."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/control_flow.py", "crates/applepie-checker/tests/features/pass/flat_loop_unpacking.py", "crates/applepie-checker/tests/features/pass/generic_loop_element.py", "crates/applepie-checker/tests/features/pass/infinite_loop_return.py", "crates/applepie-checker/tests/features/pass/iterate_dict_directly.py", "crates/applepie-checker/tests/features/pass/loop_else.py", "crates/applepie-checker/tests/features/pass/loop_target_after_narrowing.py", "crates/applepie-checker/tests/features/pass/module_for.py", "crates/applepie-checker/tests/features/pass/sets_and_loop_control.py", "crates/applepie-checker/tests/features/pass/string_iteration.py"]
+runtime_cases = ["control.loop_control", "control.nested_loops", "control.branch_loop_matrix"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.l02"
+owner = 62
+contract = "Iterators: Every admitted iterable kind, live list mutation, dictionary/set invalidation, independent nested iterators, iterator cleanup on exits."
+checker_fixtures = []
+runtime_cases = ["control.empty_and_mutated_loops", "control.iterator_matrix", "control.set_invalidation", "collections.dict_mutation", "control.iterator_early_exit"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.q01"
+owner = 62
+contract = "Comprehensions: List/dict/set, zero results, multiple clauses and filters, unpack targets, outer-name shadowing, captures, iterable/key/value evaluation order."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/list_comprehensions.py"]
+runtime_cases = ["comprehensions.comprehensions", "comprehensions.matrix", "comprehensions.order_capture"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.q02"
+owner = 62
+contract = "Comprehension failures: Later iterable/filter/result error, dict duplicate-key behavior, mutation during traversal, retained outer state and partial stdout."
+checker_fixtures = []
+runtime_cases = ["comprehensions.failure_paths", "comprehensions.filter_failure", "comprehensions.iterable_failure", "comprehensions.mutation_failure", "comprehensions.matrix"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.o01"
+owner = 63
+contract = "Class creation: Source declaration order, class initializer once, separate namespaces, default expressions and class-versus-instance state."
+checker_fixtures = []
+runtime_cases = ["objects.classes", "objects.class_creation_order", "objects.instance_checks"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.o02"
+owner = 63
+contract = "Instances: Required fields, construction, self mutation, declared attribute read/write, class fields, shared mutable class defaults versus per-instance values."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/class_field_default.py", "crates/applepie-checker/tests/features/pass/classvar_class_object_write.py", "crates/applepie-checker/tests/features/pass/classvar_field.py", "crates/applepie-checker/tests/features/pass/composition.py", "crates/applepie-checker/tests/features/pass/dataclass.py", "crates/applepie-checker/tests/features/pass/enum_member_types.py", "crates/applepie-checker/tests/features/pass/field_init.py", "crates/applepie-checker/tests/features/pass/final_field_ok.py", "crates/applepie-checker/tests/features/pass/final_fields.py", "crates/applepie-checker/tests/features/pass/forward_class_reference.py", "crates/applepie-checker/tests/features/pass/generic_class.py", "crates/applepie-checker/tests/features/pass/generic_composition.py", "crates/applepie-checker/tests/features/pass/generic_final_field.py", "crates/applepie-checker/tests/features/pass/generic_member_access.py", "crates/applepie-checker/tests/features/pass/generic_nested_instantiation.py", "crates/applepie-checker/tests/features/pass/instance_field_write.py", "crates/applepie-checker/tests/features/pass/instance_members.py", "crates/applepie-checker/tests/features/pass/instantiation.py", "crates/applepie-checker/tests/features/pass/member_access.py", "crates/applepie-checker/tests/features/pass/membership.py", "crates/applepie-checker/tests/features/pass/membership_narrowing.py", "crates/applepie-checker/tests/features/pass/method_chaining.py", "crates/applepie-checker/tests/features/pass/method_frames.py", "crates/applepie-checker/tests/features/pass/method_name_collision.py", "crates/applepie-checker/tests/features/pass/method_return_inference.py", "crates/applepie-checker/tests/features/pass/multiple_classes.py", "crates/applepie-checker/tests/features/pass/narrowed_field_write.py", "crates/applepie-checker/tests/features/pass/narrowed_member_access.py", "crates/applepie-checker/tests/features/pass/promise_dict_and_method_slots.py", "crates/applepie-checker/tests/features/pass/self_field_narrowing.py", "crates/applepie-checker/tests/features/pass/self_method_call.py", "crates/applepie-checker/tests/features/pass/self_return.py", "crates/applepie-checker/tests/features/pass/union_shared_members.py"]
+runtime_cases = ["objects.classes", "objects.instance_state"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.o03"
+owner = 63
+contract = "Methods: Bound call, saved method, receiver evaluated once, parameters/defaults/keywords, callbacks retaining their receiver."
+checker_fixtures = []
+runtime_cases = ["objects.classes", "scenarios.stateful", "objects.saved_methods"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.o04"
+owner = 63
+contract = "Construction failure: Initializer side effects before failure, exception propagation, no successfully returned instance, later construction still works."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/classes_protocol.py", "crates/applepie-checker/tests/features/pass/generic_protocol.py", "crates/applepie-checker/tests/features/pass/generic_protocol_flow.py", "crates/applepie-checker/tests/features/pass/protocol_classvar_ok.py", "crates/applepie-checker/tests/features/pass/protocol_conformance.py", "crates/applepie-checker/tests/features/pass/protocol_diamond.py", "crates/applepie-checker/tests/features/pass/protocol_forward_reference.py", "crates/applepie-checker/tests/features/pass/protocol_generic_shared_params.py", "crates/applepie-checker/tests/features/pass/protocol_hierarchy_workflow.py", "crates/applepie-checker/tests/features/pass/protocol_inheritance.py", "crates/applepie-checker/tests/features/pass/protocol_method_promise.py", "crates/applepie-checker/tests/features/pass/protocol_multi_base.py", "crates/applepie-checker/tests/features/pass/protocol_override_equal.py", "crates/applepie-checker/tests/features/pass/protocol_receiver_field_write.py", "crates/applepie-checker/tests/features/pass/protocol_self_method.py", "crates/applepie-checker/tests/features/pass/protocol_value_flow.py", "crates/applepie-checker/tests/features/pass/recursive_generic_protocol_impl.py"]
+runtime_cases = ["objects.construction_failure"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.o05"
+owner = 63
+contract = "Generic/protocol classes: Admitted specialization erasure, structural implementors, explicit protocol bases and method lookup; static conformance failure prevents execution."
+checker_fixtures = []
+runtime_cases = ["objects.protocol_classes", "objects.generic_box", "objects.protocol_rejection"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r01"
+owner = 63
+contract = "Dataclass basics: Field order, positional/keyword construction, defaults, mutation, equality and representation, ClassVar exclusion."
+checker_fixtures = []
+runtime_cases = ["records.dataclass", "records.dataclass_classvar", "records.dataclass_empty_options"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r02"
+owner = 63
+contract = "Dataclass signatures: `kw_only=True`, `KW_ONLY`, per-field `kw_only`, required keyword-only fields after positional defaults, direct `field(default=...)`, `init=False` forms."
+checker_fixtures = []
+runtime_cases = ["records.dataclass_kw_only", "records.dataclass_field_default", "records.dataclass_init_false"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r03"
+owner = 63
+contract = "Dataclass synthesis: Factories once per required instance and never for an explicitly supplied init field; distinct mutable results; factory effects/errors; admitted InitVar/post-init behavior and every admitted decorator option."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/dataclass.py"]
+runtime_cases = ["capabilities.unsupported_dataclass_factory", "records.dataclass_initialization_order", "records.dataclass_factory", "records.dataclass_factory_error", "records.dataclass_initvar", "records.dataclass_option_init_false", "records.dataclass_option_repr_false", "records.dataclass_option_eq_false", "records.dataclass_option_frozen_true", "records.dataclass_option_order_true", "records.dataclass_option_unsafe_hash", "records.dataclass_option_contracts", "records.dataclass_hash_failure", "records.dataclass_frozen_write", "records.dataclass_option_match_args_false", "records.dataclass_option_slots_true", "records.dataclass_kw_only", "records.dataclass_field_default", "records.dataclass_classvar"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r04"
+owner = 63
+contract = "TypedDict: Direct/aliased/inherited declarations, required/optional keys, dictionary mutation/methods, finite `**` expansion, Unpack parameters, duplicate/missing keys and argument order."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/named_tuple.py"]
+runtime_cases = ["records.typed_dict_kwargs", "records.typeddict_optional", "records.typeddict_methods", "records.typeddict_missing_key", "records.typeddict_duplicate_arg", "records.typeddict_argument_order"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r05"
+owner = 63
+contract = "NamedTuple: Field/default order, construction, named/indexed access, iteration, unpacking, slicing, concat, equality and immutable writes."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/typed_dict.py", "crates/applepie-checker/tests/features/pass/typed_dict_union_tag.py"]
+runtime_cases = ["records.named_tuple", "records.namedtuple_operations", "records.namedtuple_iteration", "records.namedtuple_slice", "records.namedtuple_immutable"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r06"
+owner = 63
+contract = "Enum: Distinct members, duplicate-value aliases, nominal equality/identity, admitted representation and member access."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/enum_member_types.py"]
+runtime_cases = ["records.enum_values", "records.enum_identity"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r07"
+owner = 63
+contract = "Marker resolution: Supported typing/dataclasses/enum imports and aliases, type-only names, unsupported decorators/options rejected before any source effect."
+checker_fixtures = []
+runtime_cases = ["records.aliased_special_classes", "capabilities.unsupported_dataclass_options", "capabilities.dataclass_inheritance", "records.dataclass_inherited_fields", "records.marker_aliases"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.r08"
+owner = 63
+contract = "Object lifetime: Instances/collections that refer to each other, saved methods, defaults and captures retained through allocation pressure; observable state survives collection."
+checker_fixtures = []
+runtime_cases = ["scenarios.stateful", "records.object_lifetime"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x01"
+owner = 64
+contract = "Raise and assert: Explicit raise, assert success/failure, laziness of assertion message, class/message/location, stdout preceding failure."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/assert_statement.py", "crates/applepie-checker/tests/features/pass/raise_statement.py", "crates/applepie-checker/tests/features/pass/try_except.py"]
+runtime_cases = ["exceptions.assert_lazy", "exceptions.assert_error", "exceptions.raise_error", "exceptions.assert_success"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x02"
+owner = 64
+contract = "Handler selection: Ordered typed handlers, admitted multi-type handlers, superclass matching, unmatched propagation, handler target binding and deletion."
+checker_fixtures = []
+runtime_cases = ["exceptions.handler_order", "exceptions.handler_tuple", "exceptions.try_except", "exceptions.unmatched_handler", "exceptions.handler_binding_lifetime"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x03"
+owner = 64
+contract = "Active exceptions: Nested handling, bare re-raise restores the correct exception, new error inside a handler, no stale state after exits or suppression."
+checker_fixtures = []
+runtime_cases = ["exceptions.reraise", "exceptions.nested_cleanup", "exceptions.active_restoration"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x04"
+owner = 64
+contract = "Causes: Explicit cause, `from None`, chains through caught values and re-raise, cause expression order, errors while evaluating a cause; API supplement for spans/chains."
+checker_fixtures = []
+runtime_cases = ["exceptions.raise_cause", "exceptions.cause_suppressed", "exceptions.cause_order", "exceptions.cause_failure"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x05"
+owner = 64
+contract = "Try/else: Else only on normal completion; error in else bypasses the try's handlers; returns and loop exits skip else."
+checker_fixtures = []
+runtime_cases = ["exceptions.try_except", "exceptions.else_error", "exceptions.else_skips_transfer"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x06"
+owner = 64
+contract = "Finally exits: Normal, error, return, break, continue; nested finally order; exactly-once cleanup; replacement or preservation of pending transfer as Python requires."
+checker_fixtures = []
+runtime_cases = ["exceptions.try_finally", "exceptions.try_transfer", "exceptions.finally_continue", "exceptions.nested_cleanup", "exceptions.finally_replaces_error", "exceptions.finally_replaces_transfer"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x07"
+owner = 64
+contract = "With entry: Manager expression and entry once, written-order entry, target binding/unpacking, first/later entry failure and binding failure."
+checker_fixtures = []
+runtime_cases = ["contexts.with_context", "contexts.with_return", "contexts.with_binding_failure", "contexts.with_first_entry_failure"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x08"
+owner = 64
+contract = "With exit: Reverse cleanup, normal/error arguments, suppression/propagation, return/break/continue, exit failure replacing pending error, nested managers and finally."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/for_with_if.py", "crates/applepie-checker/tests/features/pass/with_nested_target.py", "crates/applepie-checker/tests/features/pass/with_nested_target_length.py", "crates/applepie-checker/tests/features/pass/with_statement.py", "crates/applepie-checker/tests/features/pass/with_tuple_target.py", "crates/applepie-checker/tests/features/pass/with_tuple_target_length.py"]
+runtime_cases = ["contexts.with_context", "contexts.with_failure", "contexts.with_return", "contexts.with_loop", "scenarios.resource"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.x09"
+owner = 64
+contract = "Recovery: Uncaught and caught failure followed by another run on an embedding VM; globals/reset behavior follows the documented VM API; no stale frames/handlers/iterators."
+checker_fixtures = []
+runtime_cases = ["exceptions.partial_output", "exceptions.try_except"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.s01"
+owner = 64
+contract = "Aggregation program: Typed rows -> filtering/comprehensions -> dictionaries/sets -> ordered summary; empty data, duplicates, and large integer totals."
+checker_fixtures = []
+runtime_cases = ["scenarios.aggregation"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.s02"
+owner = 64
+contract = "Stateful workflow: Classes and records + callbacks/closures + validation branches; print ordered transitions and final state."
+checker_fixtures = []
+runtime_cases = ["scenarios.stateful", "scenarios.closure_callback"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.s03"
+owner = 64
+contract = "Resource workflow: In-memory context manager + processing failure + suppression/finally; exact event trace and final state without filesystem access."
+checker_fixtures = []
+runtime_cases = ["scenarios.resource"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "runtime.s04"
+owner = 64
+contract = "Allocation pressure: Repeat representative call/object/collection/cleanup scenarios with forced collection in the test driver; same source and output, no crashes or state loss."
+checker_fixtures = []
+runtime_cases = ["scenarios.aggregation", "scenarios.stateful", "scenarios.resource"]
+evidence_kind = "runtime"
+reason = ""
+gaps = []
+
+[[features]]
+id = "audit.nonprinting_unicode"
+owner = 67
+contract = "Python non-printing Unicode repr differs."
+checker_fixtures = []
+runtime_cases = ["values.nonprinting_unicode"]
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.nonprinting_unicode", owner = 67, kind = "semantic", reason = "Python non-printing Unicode repr differs.", reproduction = "values.nonprinting_unicode"}]
+
+[[features]]
+id = "audit.none_dictionary_key"
+owner = 67
+contract = "Python None-key hashability differs."
+checker_fixtures = []
+runtime_cases = ["values.none_dictionary_key"]
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.none_dictionary_key", owner = 67, kind = "semantic", reason = "Python None-key hashability differs.", reproduction = "values.none_dictionary_key"}]
+
+[[features]]
+id = "projects.portable_matrix"
+owner = 68
+contract = "Portable project variants I68_01–I68_10 need registered multi-file cases beyond the existing snapshot supplement."
+checker_fixtures = []
+runtime_cases = []
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.projects.portable_matrix", owner = 68, kind = "evidence", reason = "Portable project variants I68_01–I68_10 need registered multi-file cases beyond the existing snapshot supplement.", reproduction = "crates/applepie-cli/tests/checked_projects.rs"}]
+
+[[features]]
+id = "embedding.structured_controls"
+owner = 69
+contract = "Structured diagnostics, configurable limits, cancellation, and ABI compatibility need public-interface evidence."
+checker_fixtures = []
+runtime_cases = []
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.embedding.structured_controls", owner = 69, kind = "evidence", reason = "Structured diagnostics, configurable limits, cancellation, and ABI compatibility need public-interface evidence.", reproduction = "crates/applepie-ffi/src/lib.rs"}]
+
+[[features]]
+id = "audit.typeddict_dataclass"
+owner = 67
+contract = "Admitted dataclass-decorated TypedDict construction returns the expected dictionary."
+checker_fixtures = []
+runtime_cases = ["records.typeddict_dataclass"]
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.typeddict_dataclass", owner = 67, kind = "semantic", reason = "Admitted TypedDict decorators stop in compiler preflight.", reproduction = "records.typeddict_dataclass"}]
+
+[[features]]
+id = "typing.static_contract"
+owner = 66
+contract = "Annotation resolution, assignability, flow narrowing, and generic type constraints are checked before bytecode; this is a static claim."
+checker_fixtures = ["crates/applepie-checker/tests/features/pass/advanced_narrowing.py", "crates/applepie-checker/tests/features/pass/advanced_place_narrowing.py", "crates/applepie-checker/tests/features/pass/aliased_typing_import.py", "crates/applepie-checker/tests/features/pass/annotations.py", "crates/applepie-checker/tests/features/pass/classvar_class_object_write.py", "crates/applepie-checker/tests/features/pass/classvar_field.py", "crates/applepie-checker/tests/features/pass/compound_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/conditional_promise_not_a_bound.py", "crates/applepie-checker/tests/features/pass/dict_union_inference.py", "crates/applepie-checker/tests/features/pass/dotted_annotation.py", "crates/applepie-checker/tests/features/pass/elif_definite_merge.py", "crates/applepie-checker/tests/features/pass/elif_none_narrowing.py", "crates/applepie-checker/tests/features/pass/final_field_ok.py", "crates/applepie-checker/tests/features/pass/final_fields.py", "crates/applepie-checker/tests/features/pass/forward_class_reference.py", "crates/applepie-checker/tests/features/pass/generic_advanced.py", "crates/applepie-checker/tests/features/pass/generic_binding_flow.py", "crates/applepie-checker/tests/features/pass/generic_callable_transform.py", "crates/applepie-checker/tests/features/pass/generic_class.py", "crates/applepie-checker/tests/features/pass/generic_composition.py", "crates/applepie-checker/tests/features/pass/generic_dict_solving.py", "crates/applepie-checker/tests/features/pass/generic_final_field.py", "crates/applepie-checker/tests/features/pass/generic_function.py", "crates/applepie-checker/tests/features/pass/generic_impl_conditional.py", "crates/applepie-checker/tests/features/pass/generic_impl_shared_derived.py", "crates/applepie-checker/tests/features/pass/generic_loop_element.py", "crates/applepie-checker/tests/features/pass/generic_member_access.py", "crates/applepie-checker/tests/features/pass/generic_nested_instantiation.py", "crates/applepie-checker/tests/features/pass/generic_none_narrowing.py", "crates/applepie-checker/tests/features/pass/generic_pinned_construction.py", "crates/applepie-checker/tests/features/pass/generic_protocol.py", "crates/applepie-checker/tests/features/pass/generic_protocol_flow.py", "crates/applepie-checker/tests/features/pass/generics.py", "crates/applepie-checker/tests/features/pass/hex_literals.py", "crates/applepie-checker/tests/features/pass/ifexp_literal_narrowing.py", "crates/applepie-checker/tests/features/pass/ifexp_none_narrowing.py", "crates/applepie-checker/tests/features/pass/imports_typing.py", "crates/applepie-checker/tests/features/pass/inference.py", "crates/applepie-checker/tests/features/pass/infinite_loop_return.py", "crates/applepie-checker/tests/features/pass/literal_equality_narrowing.py", "crates/applepie-checker/tests/features/pass/literal_forms.py", "crates/applepie-checker/tests/features/pass/literal_types.py", "crates/applepie-checker/tests/features/pass/literals.py", "crates/applepie-checker/tests/features/pass/local_definite_assignment.py", "crates/applepie-checker/tests/features/pass/local_inference.py", "crates/applepie-checker/tests/features/pass/loop_target_after_narrowing.py", "crates/applepie-checker/tests/features/pass/membership_narrowing.py", "crates/applepie-checker/tests/features/pass/method_return_inference.py", "crates/applepie-checker/tests/features/pass/multi_name_narrowing.py", "crates/applepie-checker/tests/features/pass/narrowed_callable.py", "crates/applepie-checker/tests/features/pass/narrowed_field_write.py", "crates/applepie-checker/tests/features/pass/narrowed_member_access.py", "crates/applepie-checker/tests/features/pass/narrowing_scope.py", "crates/applepie-checker/tests/features/pass/nested_generics.py", "crates/applepie-checker/tests/features/pass/never_noreturn.py", "crates/applepie-checker/tests/features/pass/none_narrowing.py", "crates/applepie-checker/tests/features/pass/noreturn_flow.py", "crates/applepie-checker/tests/features/pass/not_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/not_or_guard_narrowing.py", "crates/applepie-checker/tests/features/pass/or_condition_narrowing.py", "crates/applepie-checker/tests/features/pass/promise_dict_and_method_slots.py", "crates/applepie-checker/tests/features/pass/promise_list_slot_requirement.py", "crates/applepie-checker/tests/features/pass/promise_union_requirement.py", "crates/applepie-checker/tests/features/pass/protocol_classvar_ok.py", "crates/applepie-checker/tests/features/pass/protocol_forward_reference.py", "crates/applepie-checker/tests/features/pass/protocol_generic_shared_params.py", "crates/applepie-checker/tests/features/pass/protocol_method_promise.py", "crates/applepie-checker/tests/features/pass/recursion_inference.py", "crates/applepie-checker/tests/features/pass/recursive_alias.py", "crates/applepie-checker/tests/features/pass/recursive_generic_protocol_impl.py", "crates/applepie-checker/tests/features/pass/return_all_paths.py", "crates/applepie-checker/tests/features/pass/return_inference.py", "crates/applepie-checker/tests/features/pass/self_field_narrowing.py", "crates/applepie-checker/tests/features/pass/self_return.py", "crates/applepie-checker/tests/features/pass/type_alias.py", "crates/applepie-checker/tests/features/pass/type_alias_statement.py", "crates/applepie-checker/tests/features/pass/typed_dict_union_tag.py", "crates/applepie-checker/tests/features/pass/typing_surface.py", "crates/applepie-checker/tests/features/pass/underscore_numeric_literal.py", "crates/applepie-checker/tests/features/pass/union_alias.py", "crates/applepie-checker/tests/features/pass/union_flattening.py", "crates/applepie-checker/tests/features/pass/union_shared_members.py", "crates/applepie-checker/tests/features/pass/unions.py", "crates/applepie-checker/tests/features/pass/while_literal_narrowing.py", "crates/applepie-checker/tests/features/pass/while_none_narrowing.py"]
+runtime_cases = ["functions.static_types", "objects.generic_box"]
+evidence_kind = "static_only"
+reason = "These fixtures establish static obligations, often in uncalled or intentionally nonterminating functions. They are compiled without execution. Runtime family rows separately link bounded behavior representatives; no fixture execution is inferred from acceptance."
+gaps = []
+
+[[features]]
+id = "audit.builtin_object"
+owner = 67
+contract = "Admitted builtin object construction returns independent identity values without instance dictionaries."
+checker_fixtures = []
+runtime_cases = ["values.builtin_object"]
+evidence_kind = "runtime"
+reason = ""
+gaps = [{id = "gap.builtin_object", owner = 67, kind = "semantic", reason = "The compiler rejects the admitted runtime object name before execution.", reproduction = "values.builtin_object"}]
+
+[[capabilities]]
+feature = "NamedTuple class member"
+classification = "defensive"
+owner = 66
+reason = "NamedTuple bodies admit annotated fields and pass, excluding methods."
+tests = ["spec/interpreter/probes/namedtuple_class_member.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/namedtuple_class_member.py", outcome = "analysis_error", code = "AP2103"}
+
+[[capabilities]]
+feature = "NamedTuple class options"
+classification = "defensive"
+owner = 66
+reason = "Class keywords are restricted to the TypedDict total flag."
+tests = ["spec/interpreter/probes/namedtuple_class_options.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/namedtuple_class_options.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "TypedDict class member"
+classification = "defensive"
+owner = 66
+reason = "TypedDict bodies require annotated keys without value initializers."
+tests = ["spec/interpreter/probes/typeddict_class_member.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/typeddict_class_member.py", outcome = "analysis_error", code = "AP2103"}
+
+[[capabilities]]
+feature = "TypedDict decorators"
+classification = "gap"
+owner = 67
+reason = "The checker admits a dataclass-decorated TypedDict. The compiler rejects it before effects; the desired/observed runtime case reproduces the difference."
+tests = ["spec/runtime/records/typeddict_dataclass/main.py"]
+runtime_cases = ["records.typeddict_dataclass"]
+probe = {path = "spec/runtime/records/typeddict_dataclass/main.py", outcome = "capability_error", code = ""}
+
+[[capabilities]]
+feature = "augmented assignment target"
+classification = "defensive"
+owner = 66
+reason = "The checked grammar excludes augmented destructuring targets."
+tests = ["spec/interpreter/probes/augmented_assignment_target.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/augmented_assignment_target.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "bare raise"
+classification = "defensive"
+owner = 66
+reason = "Bare raise requires an active except handler in checked source."
+tests = ["spec/interpreter/probes/bare_raise.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/bare_raise.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "break outside a loop"
+classification = "defensive"
+owner = 66
+reason = "Loop-control validation requires an enclosing loop."
+tests = ["spec/interpreter/probes/break_outside_a_loop.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/break_outside_a_loop.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "class body statement"
+classification = "defensive"
+owner = 66
+reason = "Class bodies admit declarations and methods, excluding control-flow suites."
+tests = ["spec/interpreter/probes/class_body_statement.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/class_body_statement.py", outcome = "analysis_error", code = "AP2103"}
+
+[[capabilities]]
+feature = "container, call, or unpack arity over 255"
+classification = "boundary"
+owner = 66
+reason = "The bytecode operand stores arity in u8; the unused-function control proves whole-program rejection before effects."
+tests = ["crates/applepie-cli/tests/acceptance.rs"]
+runtime_cases = ["capabilities.bytecode_arity", "capabilities.preflight_branch", "capabilities.preflight_method", "capabilities.preflight_default", "capabilities.preflight_comprehension"]
+probe = {}
+
+[[capabilities]]
+feature = "continue outside a loop"
+classification = "defensive"
+owner = 66
+reason = "Loop-control validation requires an enclosing loop."
+tests = ["spec/interpreter/probes/continue_outside_a_loop.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/continue_outside_a_loop.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "dataclass field options"
+classification = "defensive"
+owner = 66
+reason = "The checker and compiler share the finite field option decoder."
+tests = ["spec/interpreter/probes/dataclass_field_options.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/dataclass_field_options.py", outcome = "analysis_error", code = "AP2103"}
+
+[[capabilities]]
+feature = "dataclass options"
+classification = "defensive"
+owner = 66
+reason = "The checker and compiler share the finite decorator option decoder."
+tests = ["spec/interpreter/probes/dataclass_options.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/dataclass_options.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "dictionary method argument form"
+classification = "defensive"
+owner = 66
+reason = "Finite dictionary method calls require positional argument forms."
+tests = ["spec/interpreter/probes/dictionary_method_argument_form.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/dictionary_method_argument_form.py", outcome = "analysis_error", code = "AP2030"}
+
+[[capabilities]]
+feature = "enum class member"
+classification = "defensive"
+owner = 66
+reason = "Enum bodies admit member assignments and pass, excluding methods."
+tests = ["spec/interpreter/probes/enum_class_member.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/enum_class_member.py", outcome = "analysis_error", code = "AP2103"}
+
+[[capabilities]]
+feature = "enum class options"
+classification = "defensive"
+owner = 66
+reason = "Class keywords are restricted to the TypedDict total flag."
+tests = ["spec/interpreter/probes/enum_class_options.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/enum_class_options.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "finite iterable required"
+classification = "review"
+owner = 67
+reason = "List extension and replacement require the admitted list/tuple surface. The retained negative probe establishes that rejection only; admitted generic/alias or combined-marker contexts still need a reachability review."
+tests = ["spec/interpreter/probes/finite_iterable_required.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/finite_iterable_required.py", outcome = "analysis_error", code = "AP2031"}
+
+[[capabilities]]
+feature = "finite sequence expansion required"
+classification = "review"
+owner = 67
+reason = "Positional expansion admits fixed/variable tuples and typed lists, excluding nominal NamedTuple objects. The retained negative probe establishes that rejection only; admitted generic/alias or combined-marker contexts still need a reachability review."
+tests = ["spec/interpreter/probes/finite_sequence_expansion_required.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/finite_sequence_expansion_required.py", outcome = "analysis_error", code = "AP1013"}
+
+[[capabilities]]
+feature = "function decorators"
+classification = "defensive"
+owner = 66
+reason = "Function decorators are excluded by subset validation."
+tests = ["spec/interpreter/probes/function_decorators.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/function_decorators.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "imports"
+classification = "context"
+owner = 66
+reason = "Runtime project imports require a checked project input; standalone source does not supply an implementation graph. Project execution and snapshot tests cover that distinct context."
+tests = ["crates/applepie-cli/tests/checked_projects.rs", "tools/applepie-functional/src/project.rs"]
+runtime_cases = ["scenarios.stateful"]
+probe = {}
+
+[[capabilities]]
+feature = "iteration over this type"
+classification = "review"
+owner = 67
+reason = "Iterable element typing rejects scalar loop inputs before lowering. The retained negative probe establishes that rejection only; admitted generic/alias or combined-marker contexts still need a reachability review."
+tests = ["spec/interpreter/probes/iteration_over_this_type.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/iteration_over_this_type.py", outcome = "analysis_error", code = "AP2060"}
+
+[[capabilities]]
+feature = "list method argument form"
+classification = "defensive"
+owner = 66
+reason = "List methods use their finite positional-only signatures."
+tests = ["spec/interpreter/probes/list_method_argument_form.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/list_method_argument_form.py", outcome = "analysis_error", code = "AP2030"}
+
+[[capabilities]]
+feature = "method decorators"
+classification = "defensive"
+owner = 66
+reason = "Method declarations use the same decorator exclusion as functions."
+tests = ["spec/interpreter/probes/method_decorators.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/method_decorators.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "runtime class base"
+classification = "review"
+owner = 67
+reason = "The concrete alias probe is rejected. Broader declaration-identity/base contexts still require review."
+tests = ["spec/interpreter/probes/runtime_class_base.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/runtime_class_base.py", outcome = "analysis_error", code = "AP1001"}
+
+[[capabilities]]
+feature = "runtime value for this name"
+classification = "gap"
+owner = 67
+reason = "The invalid int-name probe is rejected by analysis, but object is an admitted builtin that still reaches compiler capability rejection."
+tests = ["spec/interpreter/probes/runtime_value_for_this_name.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = ["values.builtin_object"]
+probe = {path = "spec/interpreter/probes/runtime_value_for_this_name.py", outcome = "analysis_error", code = "AP2001"}
+
+[[capabilities]]
+feature = "set method argument form"
+classification = "defensive"
+owner = 66
+reason = "Set methods require their finite positional argument forms."
+tests = ["spec/interpreter/probes/set_method_argument_form.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/set_method_argument_form.py", outcome = "analysis_error", code = "AP2030"}
+
+[[capabilities]]
+feature = "slices"
+classification = "defensive"
+owner = 66
+reason = "Slice AST nodes occur as subscript operands, which lowering handles separately; standalone slices are outside the grammar."
+tests = ["spec/interpreter/probes/slices.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/slices.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "special class declaration"
+classification = "review"
+owner = 67
+reason = "Class decorators are restricted to resolved finite marker forms. The retained negative probe establishes that rejection only; admitted generic/alias or combined-marker contexts still need a reachability review."
+tests = ["spec/interpreter/probes/special_class_declaration.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/special_class_declaration.py", outcome = "analysis_error", code = "AP0001"}
+
+[[capabilities]]
+feature = "try without handlers"
+classification = "defensive"
+owner = 66
+reason = "Try syntax requires except or finally; finally-only lowering has a separate branch."
+tests = ["spec/interpreter/probes/try_without_handlers.py", "crates/applepie-checker/src/validate.rs", "crates/applepie-checker/src/typecheck.rs"]
+runtime_cases = []
+probe = {path = "spec/interpreter/probes/try_without_handlers.py", outcome = "analysis_error", code = "AP0001"}

@@ -1,0 +1,91 @@
+schema = 1
+file = "aliases_implicit.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "e14b7419c8146dd4b01642fc35521ea85721b2086bbf6f4bba3fa43a8de626a8"
+source_lines = 135
+
+[[cases]]
+id = "lines-1-75"
+line_start = 1
+line_end = 75
+expectation = "accept"
+capability = "aliases"
+outcome = "covered"
+evidence_cases = ["conformance.aliases-implicit"]
+
+[[cases]]
+id = "lines-76-81"
+line_start = 76
+line_end = 81
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-82-105"
+line_start = 82
+line_end = 105
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-106-119"
+line_start = 106
+line_end = 119
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-120-132"
+line_start = 120
+line_end = 132
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-133-133"
+line_start = 133
+line_end = 133
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-134-134"
+line_start = 134
+line_end = 134
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-135-135"
+line_start = 135
+line_end = 135
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"

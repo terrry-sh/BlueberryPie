@@ -1,0 +1,16 @@
+schema = 1
+file = "specialtypes_any.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "65b4cb0a094a4875cc9cf6f1bbbaedf79eb3d00f135f40c79b42c483dec5d48d"
+source_lines = 88
+
+[[cases]]
+id = "lines-1-88"
+line_start = 1
+line_end = 88
+expectation = "accept"
+capability = "specialtypes-any"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"

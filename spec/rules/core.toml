@@ -1,0 +1,165 @@
+[[rules]]
+id = "AP-RULE-TYPE-ANY-001"
+description = "Every admitted annotation resolves to a finite static type; Any is rejected even when imported or nested."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#no-dynamic-typing"
+source_revision = "M41"
+accepted = ["types.resolved-annotations"]
+rejected = ["types.any-rejected"]
+
+[[rules]]
+id = "AP-RULE-ALIAS-REC-001"
+description = "Recursive aliases are admitted only when every cycle is productive through a finite constructor."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#productive-recursive-aliases"
+source_revision = "M41"
+accepted = ["aliases.productive-recursion", "docs.static-recursive-aliases"]
+rejected = ["aliases.nonproductive-cycle"]
+
+[[rules]]
+id = "AP-RULE-CALL-BIND-001"
+description = "Calls use Python's complete fixed signature binding model, including keyword binding, defaults, and duplicate detection."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#complete-call-signatures"
+source_revision = "M41"
+accepted = ["calls.keyword-binding"]
+rejected = ["calls.duplicate-binding"]
+
+[[rules]]
+id = "AP-RULE-NARROW-NONE-001"
+description = "An explicit None comparison narrows an optional value on the proven branch; optional arithmetic without that proof is rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#none-narrowing"
+source_revision = "M41"
+accepted = ["narrowing.none-check", "docs.static-none-narrowing"]
+rejected = ["narrowing.optional-arithmetic"]
+
+[[rules]]
+id = "AP-RULE-PROTOCOL-STRUCT-001"
+description = "Concrete values satisfy protocols structurally, while explicit protocol subclasses must implement every required member."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#generic-protocols"
+source_revision = "M41"
+accepted = ["protocols.structural-conformance"]
+rejected = ["protocols.missing-member"]
+
+[[rules]]
+id = "AP-RULE-FIELD-INIT-001"
+description = "Every declared instance field is initialized on every path through __init__ before use."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#mutation-analysis"
+source_revision = "M41"
+accepted = ["fields.definite-initialization"]
+rejected = ["fields.missing-initialization"]
+
+[[rules]]
+id = "AP-RULE-IMPORT-STATIC-001"
+description = "Imports resolve only through the allowlisted typing surface or an ApplePie project interface known to the analysis graph."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#static-import-boundary"
+source_revision = "M41"
+accepted = ["imports.typing-surface", "semantics.local-import", "imports.assumed-interface"]
+rejected = ["imports.unresolved-module", "imports.star-excluded"]
+
+[[rules]]
+id = "AP-RULE-GENERIC-INVAR-001"
+description = "Mutable user-defined generic instances are invariant in their type arguments."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#generic-type-parameters"
+source_revision = "M41"
+accepted = ["generics.class-flow"]
+rejected = ["generics.invariant-reassignment"]
+
+[[rules]]
+id = "AP-RULE-INFER-VAR-001"
+description = "A module or local variable may omit its annotation only when its initializer has one unambiguous, fully resolved static type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#no-dynamic-typing"
+source_revision = "M41"
+accepted = ["inference.specific-variable", "docs.static-compliant", "docs.static-inference"]
+rejected = ["inference.ambiguous-variable"]
+
+[[rules]]
+id = "AP-RULE-INFER-RETURN-001"
+description = "An omitted return annotation is inferred only when every live return path yields one specific type; ambiguous bodies require an explicit annotation."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#no-dynamic-typing"
+source_revision = "M41"
+accepted = ["inference.specific-return", "docs.static-compliant"]
+rejected = ["inference.ambiguous-return"]
+
+[[rules]]
+id = "AP-RULE-FIELD-ANNOT-001"
+description = "Class instance fields must declare a static type, and an optional field default must be assignable to that declaration."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#no-dynamic-typing"
+source_revision = "M41"
+accepted = ["fields.annotated-default", "docs.static-compliant"]
+rejected = ["fields.unannotated"]
+
+[[rules]]
+id = "AP-RULE-GENERIC-BOUND-001"
+description = "PEP 695 type-parameter bounds, constraints, defaults, and inferred variance are resolved statically and enforced during call inference and assignment."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#generic-type-parameters"
+source_revision = "M41"
+accepted = ["generics.bounds-defaults"]
+rejected = ["generics.bound-mismatch"]
+
+[[rules]]
+id = "AP-RULE-MUTATION-STATIC-001"
+description = "Writes to declared fields are checked statically, while runtime attribute mutation through setattr, getattr, or delattr is excluded."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#mutation-analysis"
+source_revision = "M41"
+accepted = ["mutation.declared-field-write", "docs.static-mutation"]
+rejected = ["mutation.dynamic-attribute"]
+
+[[rules]]
+id = "AP-RULE-ANNOT-PARAM-001"
+description = "Every function and method parameter must carry a fully resolved static annotation; no implicit parameter Any is admitted."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#no-dynamic-typing"
+source_revision = "M41"
+accepted = ["annotations.resolved-name", "docs.static-compliant"]
+rejected = ["annotations.unannotated-parameter"]
+
+[[rules]]
+id = "AP-RULE-INTERFACE-CONTRACT-001"
+description = "A paired implementation must satisfy its declared interface; mismatches identify both the implementation declaration and the originating interface contract."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "ACCEPTANCE.md#required-obligations"
+source_revision = "M41"
+accepted = []
+rejected = []
+interactions = ["rust.project.interface-contract-related-location"]

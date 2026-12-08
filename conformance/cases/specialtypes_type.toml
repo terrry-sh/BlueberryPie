@@ -1,0 +1,148 @@
+schema = 1
+file = "specialtypes_type.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "9cb5ae404811cc844f2857d3a208e5e432beb12262b73c7f1f51026f8b02f28f"
+source_lines = 175
+
+[[cases]]
+id = "lines-1-55"
+line_start = 1
+line_end = 55
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-56-56"
+line_start = 56
+line_end = 56
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-57-69"
+line_start = 57
+line_end = 69
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-70-70"
+line_start = 70
+line_end = 70
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-71-75"
+line_start = 71
+line_end = 75
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-76-76"
+line_start = 76
+line_end = 76
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-77-116"
+line_start = 77
+line_end = 116
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-117-117"
+line_start = 117
+line_end = 117
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-118-119"
+line_start = 118
+line_end = 119
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-120-120"
+line_start = 120
+line_end = 120
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-121-142"
+line_start = 121
+line_end = 142
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-143-146"
+line_start = 143
+line_end = 146
+expectation = "error"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-147-175"
+line_start = 147
+line_end = 175
+expectation = "accept"
+capability = "specialtypes-type"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"

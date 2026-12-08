@@ -1,0 +1,14 @@
+schema = 1
+id = "exceptions.cause_order"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "cause", "evaluation-order"]
+
+[exception]
+class = "ValueError"
+line = 6
+message = "ValueError: outer"
+cause = { class = "TypeError", line = 3, message = "TypeError: inner" }

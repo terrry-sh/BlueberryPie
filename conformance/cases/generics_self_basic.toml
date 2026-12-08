@@ -1,0 +1,80 @@
+schema = 1
+file = "generics_self_basic.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "2700b400ba7b2987973d362054181a22b34258d068909ef2a4e98c7ae8fe618c"
+source_lines = 85
+
+[[cases]]
+id = "lines-1-19"
+line_start = 1
+line_end = 19
+expectation = "accept"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-20-20"
+line_start = 20
+line_end = 20
+expectation = "error"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-21-32"
+line_start = 21
+line_end = 32
+expectation = "accept"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-33-33"
+line_start = 33
+line_end = 33
+expectation = "error"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-34-67"
+line_start = 34
+line_end = 67
+expectation = "accept"
+capability = "generics-self"
+outcome = "covered"
+evidence_cases = ["conformance.generics-self-basic"]
+
+[[cases]]
+id = "lines-68-68"
+line_start = 68
+line_end = 68
+expectation = "error"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-69-85"
+line_start = 69
+line_end = 85
+expectation = "accept"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

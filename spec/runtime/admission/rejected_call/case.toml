@@ -1,0 +1,16 @@
+schema = 1
+id = "admission.rejected_call"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["admission"]
+
+[[diagnostics]]
+code = "AP2030"
+line = 6
+
+[[diagnostics]]
+code = "AP2030"
+line = 6

@@ -1,0 +1,25 @@
+schema = 1
+file = "generics_typevartuple_concat.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "cd189b90f86111e354e8086015c219793e15b69880ea8ae737d6e83fe793a9e6"
+source_lines = 57
+
+[[cases]]
+id = "lines-1-29"
+line_start = 1
+line_end = 29
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "covered"
+evidence_cases = ["conformance.generics-typevartuple-concat"]
+
+[[cases]]
+id = "lines-30-57"
+line_start = 30
+line_end = 57
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

@@ -1,0 +1,79 @@
+schema = 1
+file = "directives_assert_type.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "461d64f64a3b77e75f74d1ed45a4d67a43ea91791f0ce0efa2b9330fb5f91422"
+source_lines = 45
+
+[[cases]]
+id = "lines-1-26"
+line_start = 1
+line_end = 26
+expectation = "accept"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-27-30"
+line_start = 27
+line_end = 30
+expectation = "error"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-31-31"
+line_start = 31
+line_end = 31
+expectation = "accept"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-32-34"
+line_start = 32
+line_end = 34
+expectation = "error"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-35-40"
+line_start = 35
+line_end = 40
+expectation = "accept"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-41-41"
+line_start = 41
+line_end = 41
+expectation = "optional_error"
+capability = "directives-assert-type"
+outcome = "optional"
+
+[[cases]]
+id = "lines-42-45"
+line_start = 42
+line_end = 45
+expectation = "accept"
+capability = "directives-assert-type"
+outcome = "gap"
+evidence_cases = ["directives.assert-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects assert_type at the typing import boundary."
+diagnostic = "AP3003"

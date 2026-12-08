@@ -1,0 +1,516 @@
+[
+  {
+    "old_path": "spec/runtime/core_values.py",
+    "id": "values.core_values",
+    "new_path": "spec/runtime/values/core_values/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/core_values.py",
+      "stdout": "9223372036854775808 1 2.0\nb\na\n"
+    },
+    "source_sha256": "2ce913b2dd00b8a72e98762223a258801cb192faa8a54522bceb6f81eb22ca3b"
+  },
+  {
+    "old_path": "spec/runtime/assignment_order.py",
+    "id": "assignments.assignment_order",
+    "new_path": "spec/runtime/assignments/assignment_order/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/assignment_order.py",
+      "stdout": "value\nindex\n7\n"
+    },
+    "source_sha256": "4897d850f452301858238fd4c222f947c37c3dc61131a24aca61072bf2da5a6a"
+  },
+  {
+    "old_path": "spec/runtime/short_circuit.py",
+    "id": "expressions.short_circuit",
+    "new_path": "spec/runtime/expressions/short_circuit/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/short_circuit.py",
+      "stdout": "left\nleft\nright\n0 2\n"
+    },
+    "source_sha256": "85d22e43dbc8b368763164c9824dc6ec67361d9f61e75aa6304ba6636000eb49"
+  },
+  {
+    "old_path": "spec/runtime/partial_output.py",
+    "id": "exceptions.partial_output",
+    "new_path": "spec/runtime/exceptions/partial_output/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/partial_output.py",
+      "stdout": "before\n",
+      "raises": "ZeroDivisionError",
+      "line": 2
+    },
+    "source_sha256": "2f5fc1bdbd3d31a3dd9eb5de1bdf766c4403a4bd8914d99677e59eca4a1e983a"
+  },
+  {
+    "old_path": "spec/runtime/source_order.py",
+    "id": "assignments.source_order",
+    "new_path": "spec/runtime/assignments/source_order/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/source_order.py",
+      "stdout": "before\n",
+      "raises": "NameError",
+      "line": 2
+    },
+    "source_sha256": "cea21ae572684f7499ade489ef44a5c12d5f94d638229dc59f0801cf21b347c3"
+  },
+  {
+    "old_path": "spec/runtime/assert_success.py",
+    "id": "exceptions.assert_success",
+    "new_path": "spec/runtime/exceptions/assert_success/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/assert_success.py",
+      "stdout": "never\n"
+    },
+    "source_sha256": "09c10faf92b23ec0c1bde0c7c9ecadd2958ea5e50ba635c08ed55485796bf914"
+  },
+  {
+    "old_path": "spec/runtime/loop_control.py",
+    "id": "control.loop_control",
+    "new_path": "spec/runtime/control/loop_control/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/loop_control.py",
+      "stdout": "2\n3\nexhausted\né\n🦊\n1 9\n"
+    },
+    "source_sha256": "fb39d17b162aea44adee563ef06589a8aa75fb82e3565c505a526420cce901d0"
+  },
+  {
+    "old_path": "spec/runtime/dict_mutation.py",
+    "id": "collections.dict_mutation",
+    "new_path": "spec/runtime/collections/dict_mutation/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/dict_mutation.py",
+      "stdout": "",
+      "raises": "RuntimeError",
+      "line": 2
+    },
+    "source_sha256": "50bd5ed4accc05c342f66bc2fba18052bbde8993319d3205f3e504bd69690647"
+  },
+  {
+    "old_path": "spec/runtime/functions.py",
+    "id": "functions.functions",
+    "new_path": "spec/runtime/functions/functions/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/functions.py",
+      "stdout": "default\n6 13\n15\n22\n8\n4\ngeneric\n"
+    },
+    "source_sha256": "33723b2946d95879bced1c5542c331cae2717823e48f64ebefdd81d6a99c5092"
+  },
+  {
+    "old_path": "spec/runtime/list_transforms.py",
+    "id": "collections.list_transforms",
+    "new_path": "spec/runtime/collections/list_transforms/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/list_transforms.py",
+      "stdout": "[0, 1, 2, 3, 4, 5, 6, 7, 8]\n[1, 3, 5, 7] [8, 7, 6, 5, 4, 3, 2, 1, 0]\n[20, 10, 21, 12, 22, 4, 23, 6, 24, 8]\n20 8\nz🦊éa é🦊\n(3, 'two', 1)\n"
+    },
+    "source_sha256": "45a99678193715841d7ee53a07e0991332389004c7c0e879aeca006abacf8f12"
+  },
+  {
+    "old_path": "spec/runtime/slice_error.py",
+    "id": "collections.slice_error",
+    "new_path": "spec/runtime/collections/slice_error/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/slice_error.py",
+      "stdout": "before\n",
+      "raises": "ValueError",
+      "line": 3
+    },
+    "source_sha256": "2921d769d75cb99eac5f069ed4d5a80f6c2d5a0c95d7934e918ac3cb65565720"
+  },
+  {
+    "old_path": "spec/runtime/slice_zero.py",
+    "id": "collections.slice_zero",
+    "new_path": "spec/runtime/collections/slice_zero/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/slice_zero.py",
+      "stdout": "before\n",
+      "raises": "ValueError",
+      "line": 4
+    },
+    "source_sha256": "237e8b6a3869953b47da51a0364e562119e63d77de5a20951359ebb5e6f3e65f"
+  },
+  {
+    "old_path": "spec/runtime/nested_loops.py",
+    "id": "control.nested_loops",
+    "new_path": "spec/runtime/control/nested_loops/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/nested_loops.py",
+      "stdout": "1 2\n2 2\nouter done\n2\n1 [2, 3]\n4 []\n1\n2\n3\n"
+    },
+    "source_sha256": "d66006be812997fbd92d967648dd0bda1cd56f232bb94eabd565b6a22905b20d"
+  },
+  {
+    "old_path": "spec/runtime/call_order.py",
+    "id": "functions.call_order",
+    "new_path": "spec/runtime/functions/call_order/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/call_order.py",
+      "stdout": "callee\n1\n2\n3\n4\n3\n7\n[5]\n[5, 6]\n17\n8\n8\n"
+    },
+    "source_sha256": "9d92b521e01a25c27fa619ef0d6e25313038deb842e056e7520b0daac1e6c9c0"
+  },
+  {
+    "old_path": "spec/runtime/collection_order.py",
+    "id": "collections.collection_order",
+    "new_path": "spec/runtime/collections/collection_order/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/collection_order.py",
+      "stdout": "receiver\nreplacement\nreplacement\n1\n3\n1\n[0, 8, 9, 3, 8, 9]\n[] [0, 8] [3, 8]\n[0, 8, 9, 3, 7, 8, 9]\n[9, 8, 7, 3, 9, 8, 0]\n"
+    },
+    "source_sha256": "1496a7b213a7efa676f757dac12e7934a3f848599863c890a08568151674257f"
+  },
+  {
+    "old_path": "spec/runtime/empty_and_mutated_loops.py",
+    "id": "control.empty_and_mutated_loops",
+    "new_path": "spec/runtime/control/empty_and_mutated_loops/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/empty_and_mutated_loops.py",
+      "stdout": "empty\nb 7\na 7\niterable\n4\n5\n10 20\n"
+    },
+    "source_sha256": "ba23085b337a211158d77e53d9b43e26473cfe1554a3b337b6abfd7a17e8b3df"
+  },
+  {
+    "old_path": "spec/runtime/unsupported_nested.py",
+    "id": "capabilities.unsupported_nested",
+    "new_path": "spec/runtime/capabilities/unsupported_nested/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/unsupported_nested.py",
+      "unsupported": "augmented attribute assignment",
+      "line": 10
+    },
+    "source_sha256": "705405b71e98954685a33bbfe8537688e5e2cb55bd2b1a3d9833daf1e21e100c"
+  },
+  {
+    "old_path": "spec/runtime/unsupported_dataclass_options.py",
+    "id": "capabilities.unsupported_dataclass_options",
+    "new_path": "spec/runtime/capabilities/unsupported_dataclass_options/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/unsupported_dataclass_options.py",
+      "unsupported": "dataclass options",
+      "line": 6
+    },
+    "source_sha256": "1a0447fafc051f21dca144a61cb1129470108aa89abd3323c144fc97524ef587"
+  },
+  {
+    "old_path": "spec/runtime/unsupported_dataclass_factory.py",
+    "id": "capabilities.unsupported_dataclass_factory",
+    "new_path": "spec/runtime/capabilities/unsupported_dataclass_factory/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/unsupported_dataclass_factory.py",
+      "unsupported": "dataclass field options",
+      "line": 10
+    },
+    "source_sha256": "f5b195dd35d214d878f4ddfcb19ace3d2a8f3e1180b3a3325ea9da1d4d8922c0"
+  },
+  {
+    "old_path": "spec/runtime/comprehensions.py",
+    "id": "comprehensions.comprehensions",
+    "new_path": "spec/runtime/comprehensions/comprehensions/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/comprehensions.py",
+      "stdout": "filter 1\nfilter 2\nfilter 3\n[4, 6] 99\ninner 1\ninner 2\n[2, 4, 6]\n{2: 12, 1: 11}\n[[11, 12], [21, 22]]\n"
+    },
+    "source_sha256": "228698e4f04fd41a09909a8076b5b635df75ec489ff21dff0242806521859dd9"
+  },
+  {
+    "old_path": "spec/runtime/sets.py",
+    "id": "collections.sets",
+    "new_path": "spec/runtime/collections/sets/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/sets.py",
+      "stdout": "2 False True\n3 1 1 2\nTrue True\n2 True True False\n2 True False True\n2 True True\n10\n2 True\n"
+    },
+    "source_sha256": "97773530dbe01985514516be682fa831e9a118650a4c6e76132c7853ebfaf84f"
+  },
+  {
+    "old_path": "spec/runtime/set_error.py",
+    "id": "collections.set_error",
+    "new_path": "spec/runtime/collections/set_error/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/set_error.py",
+      "stdout": "before\n",
+      "raises": "KeyError",
+      "line": 3
+    },
+    "source_sha256": "4ec31b2b0edd59c5e6402b0013e4ad0b0d3a3d80c64937c85d2b1c75728272cb"
+  },
+  {
+    "old_path": "spec/runtime/finite_syntax.py",
+    "id": "expressions.finite_syntax",
+    "new_path": "spec/runtime/expressions/finite_syntax/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/finite_syntax.py",
+      "stdout": "[1, 2] [1, 2]\n1 2 [3, 4]\n3\nmark 1\nmark 2\nmark 3\nTrue\nmark 3\nmark 2\nFalse\nTrue True\n[7]\n[1, 2] [[1, 2]]\n{'a': 6}\n7 0 7\n"
+    },
+    "source_sha256": "5d8b985272c055ee13d291d0d4408e8c371a1d5eb7af9a5d92ff1aa45dfc07ac"
+  },
+  {
+    "old_path": "spec/runtime/variadic_calls.py",
+    "id": "functions.variadic_calls",
+    "new_path": "spec/runtime/functions/variadic_calls/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/variadic_calls.py",
+      "stdout": "1 (2, 3) ok {'extra': 5}\n1\n7 () x {}\n7\n2 3\n"
+    },
+    "source_sha256": "9431c8260537a062f20f13999ff0f92cae0bebaedd92e212e291a78bcdb678ed"
+  },
+  {
+    "old_path": "spec/runtime/classes.py",
+    "id": "objects.classes",
+    "new_path": "spec/runtime/objects/classes/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/classes.py",
+      "stdout": "3\n7\n7\n7\n7\n"
+    },
+    "source_sha256": "9916a61c9a377cc5b5c0ad4a63ff0c38c4e15d489c73f437b006e7bdddd3d5ea"
+  },
+  {
+    "old_path": "spec/runtime/typed_dict_kwargs.py",
+    "id": "records.typed_dict_kwargs",
+    "new_path": "spec/runtime/records/typed_dict_kwargs/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/typed_dict_kwargs.py",
+      "stdout": "23\n{'x': 4, 'y': 5}\n67\n"
+    },
+    "source_sha256": "585de171e738838753c746f89d34f7fd3661fc8de510fed50f731be128789c73"
+  },
+  {
+    "old_path": "spec/runtime/protocol_classes.py",
+    "id": "objects.protocol_classes",
+    "new_path": "spec/runtime/objects/protocol_classes/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/protocol_classes.py",
+      "stdout": "8\n"
+    },
+    "source_sha256": "883d2f81373e103e1261d88a2978d19ff7d0ab09f7bd2cfb204eda4104aef1e6"
+  },
+  {
+    "old_path": "spec/runtime/named_tuple.py",
+    "id": "records.named_tuple",
+    "new_path": "spec/runtime/records/named_tuple/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/named_tuple.py",
+      "stdout": "Employee(name='Ada', employee_id=7, active=True)\nAda 7 True\nEmployee(name='Grace', employee_id=8, active=False)\n('Ada', 7, True, 1)\n"
+    },
+    "source_sha256": "1ea1d1a742fa429af1878d95d7ab81692b4f9e059031f5187a738e49bfe0c64b"
+  },
+  {
+    "old_path": "spec/runtime/dataclass.py",
+    "id": "records.dataclass",
+    "new_path": "spec/runtime/records/dataclass/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/dataclass.py",
+      "stdout": "Employee(name='Ada', employee_id=7, active=True)\nGrace True\nEmployee(name='Lin', employee_id=8, active=False)\n"
+    },
+    "source_sha256": "a96f36753c629103ee703449396b48d20e08673b826e4f0449efc4fd3e76b043"
+  },
+  {
+    "old_path": "spec/runtime/enum_values.py",
+    "id": "records.enum_values",
+    "new_path": "spec/runtime/records/enum_values/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/enum_values.py",
+      "stdout": "Color.RED Color.RED Color.GREEN\nTrue False\n"
+    },
+    "source_sha256": "b405c11747c3fa2e5099ba6a00be1cb8eb2dc9fd102a7a6577325bddb0b65737"
+  },
+  {
+    "old_path": "spec/runtime/raise_error.py",
+    "id": "exceptions.raise_error",
+    "new_path": "spec/runtime/exceptions/raise_error/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/raise_error.py",
+      "stdout": "before\n",
+      "raises": "ValueError",
+      "line": 2
+    },
+    "source_sha256": "c1712fbf42017bbbea3fd5c25da066a6bdf40bc81ba6435d1ee80be3601e44ea"
+  },
+  {
+    "old_path": "spec/runtime/raise_cause.py",
+    "id": "exceptions.raise_cause",
+    "new_path": "spec/runtime/exceptions/raise_cause/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/raise_cause.py",
+      "stdout": "caught outer\n",
+      "raises": "RuntimeError",
+      "line": 5
+    },
+    "source_sha256": "fd7d9389ec6c980277f94578554aa6a89b998dfd789359215be95e4fb59c30b9"
+  },
+  {
+    "old_path": "spec/runtime/assert_error.py",
+    "id": "exceptions.assert_error",
+    "new_path": "spec/runtime/exceptions/assert_error/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/assert_error.py",
+      "stdout": "before\n",
+      "raises": "AssertionError",
+      "line": 4
+    },
+    "source_sha256": "2ea90f5147a9500fdb9478fe74910824d93ccdcdf1f1054aaa31989c0917d09f"
+  },
+  {
+    "old_path": "spec/runtime/try_except.py",
+    "id": "exceptions.try_except",
+    "new_path": "spec/runtime/exceptions/try_except/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/try_except.py",
+      "stdout": "try\ncaught boom\nsecond\nwork\ndone\n"
+    },
+    "source_sha256": "fb82816b4252b6b017ca29cf2193fc4223596b63e5b4bfbde86b46ff1ce6f95e"
+  },
+  {
+    "old_path": "spec/runtime/try_finally.py",
+    "id": "exceptions.try_finally",
+    "new_path": "spec/runtime/exceptions/try_finally/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/try_finally.py",
+      "stdout": "body 1\ncleanup 1\n1\nbody 2\ncleanup 2\ncaught\nloop 1\nloop cleanup 1\nloop 2\nloop cleanup 2\ndone\n"
+    },
+    "source_sha256": "726f9ac5e3bf9ba47472b891f768e4d4fd68fe6b1e2467e7fdfb50724f5b2090"
+  },
+  {
+    "old_path": "spec/runtime/try_transfer.py",
+    "id": "exceptions.try_transfer",
+    "new_path": "spec/runtime/exceptions/try_transfer/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/try_transfer.py",
+      "stdout": "10\n20\n30\nbody 1\nend\n"
+    },
+    "source_sha256": "6e218d48fe88e883af03ce38548848be3932a93e6d2e1b167e2c769c3fadd708"
+  },
+  {
+    "old_path": "spec/runtime/reraise.py",
+    "id": "exceptions.reraise",
+    "new_path": "spec/runtime/exceptions/reraise/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/reraise.py",
+      "stdout": "inner first\nouter first\ndone\n"
+    },
+    "source_sha256": "b3350006d864625cb04e19aa7e064579e86fa90238d9c71a321d5c12664643bb"
+  },
+  {
+    "old_path": "spec/runtime/nested_cleanup.py",
+    "id": "exceptions.nested_cleanup",
+    "new_path": "spec/runtime/exceptions/nested_cleanup/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/nested_cleanup.py",
+      "stdout": "inner 1\nouter 1\n11\ninner 2\ncaught replacement\nouter 2\n22\ninner 3\nouter 3\n33\n"
+    },
+    "source_sha256": "1264742e14d2f5483ab31494a61f524acc894b4e3789a7a3c0f2657faca4defc"
+  },
+  {
+    "old_path": "spec/runtime/with_context.py",
+    "id": "contexts.with_context",
+    "new_path": "spec/runtime/contexts/with_context/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/with_context.py",
+      "stdout": "enter 1\nenter 2\nbody 1 2\nexit 2 False False\nexit 1 True True\nafter\nenter 1\nenter 3\nexit 1 False False\ncaught entry\n"
+    },
+    "source_sha256": "f8c24e3c1425ff0a7cc8b3b5e1392b87169fd5fc7d58780869a6e5d15fd2c57e"
+  },
+  {
+    "old_path": "spec/runtime/with_return.py",
+    "id": "contexts.with_return",
+    "new_path": "spec/runtime/contexts/with_return/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/with_return.py",
+      "stdout": "enter\n2 3\nexit\n5\n"
+    },
+    "source_sha256": "92dd6e44cff72cd84a07a23addf6dcc81949eef385b6a5807be67bef5f1dc713"
+  },
+  {
+    "old_path": "spec/runtime/with_failure.py",
+    "id": "contexts.with_failure",
+    "new_path": "spec/runtime/contexts/with_failure/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/with_failure.py",
+      "stdout": "enter 1\nenter 2\nbody\nexit 2 False\nexit 1 False\ncaught exit failed\ndone\n"
+    },
+    "source_sha256": "ad376cf3e2d10e4c76d302372bf1590db9373a66cb6eb3e0cb64d6885719b7f6"
+  },
+  {
+    "old_path": "spec/runtime/aliased_special_classes.py",
+    "id": "records.aliased_special_classes",
+    "new_path": "spec/runtime/records/aliased_special_classes/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/aliased_special_classes.py",
+      "stdout": "5\n4\nok\n3 7\nColor.RED\n"
+    },
+    "source_sha256": "9e7201a8bed33c58183d46bb864e5eab21af2b5d54c643a492601b7b174c8c9f"
+  },
+  {
+    "old_path": "spec/runtime/dataclass_empty_options.py",
+    "id": "records.dataclass_empty_options",
+    "new_path": "spec/runtime/records/dataclass_empty_options/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/dataclass_empty_options.py",
+      "stdout": "Item(value=4, label='ok') ok\n"
+    },
+    "source_sha256": "7697711d3b11c22041c86294876923a7e34de8d6309f1a71df7687a339ea9575"
+  },
+  {
+    "old_path": "spec/runtime/dataclass_kw_only.py",
+    "id": "records.dataclass_kw_only",
+    "new_path": "spec/runtime/records/dataclass_kw_only/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/dataclass_kw_only.py",
+      "stdout": "Point(x=4, y=3) Labelled(label='sample', count=2)\nPoint(x=5, y=7)\nMixed(first=1, second=9)\n"
+    },
+    "source_sha256": "20af0c6e05412a85bedc138c0a1472152ecb9c19bab25fbe8a3115a0e0bf1a1c"
+  },
+  {
+    "old_path": "spec/runtime/dataclass_field_default.py",
+    "id": "records.dataclass_field_default",
+    "new_path": "spec/runtime/records/dataclass_field_default/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/dataclass_field_default.py",
+      "stdout": "Config(label='left', count=2, enabled=True) Config(label='right', count=5, enabled=True)\nConfig(label='extra', count=7, enabled=False)\nRequired(code=9)\n"
+    },
+    "source_sha256": "73aa033905ab05be4e2deb0de98c5c2b53764cfa4a3b30e87bd0a11576647371"
+  },
+  {
+    "old_path": "spec/runtime/unsupported_replacement.py",
+    "id": "capabilities.unsupported_replacement",
+    "new_path": "spec/runtime/capabilities/unsupported_replacement/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/unsupported_replacement.py",
+      "unsupported": "finite list or tuple operand required",
+      "line": 3
+    },
+    "source_sha256": "3eab38386877c77572ad33f28e6683e3c9da411a698a2b6faf57235acd961055"
+  },
+  {
+    "old_path": "spec/runtime/rejected_call.py",
+    "id": "admission.rejected_call",
+    "new_path": "spec/runtime/admission/rejected_call/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/rejected_call.py",
+      "rejected": true
+    },
+    "source_sha256": "37640dc07cd5a843bd406dbe2d7cb4fd83c00b1879aeca2d3d4e986db9486459"
+  },
+  {
+    "old_path": "spec/runtime/empty_slice_error.py",
+    "id": "collections.empty_slice_error",
+    "new_path": "spec/runtime/collections/empty_slice_error/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/empty_slice_error.py",
+      "stdout": "",
+      "raises": "ValueError",
+      "line": 2
+    },
+    "source_sha256": "451f56657229aafdc5eb12a09717012131bde64f64d5185a22909635fcf97c0f"
+  },
+  {
+    "old_path": "spec/runtime/numeric_keys.py",
+    "id": "values.numeric_keys",
+    "new_path": "spec/runtime/values/numeric_keys/main.py",
+    "old_expectation": {
+      "path": "spec/runtime/numeric_keys.py",
+      "stdout": "{1: 'float'} 1 float\n{-0.0: 'integer'} 1\n{9223372036854775808: 'float'} 1\n1 updated\n"
+    },
+    "source_sha256": "f74a22943f78e60b91f662979234052efec78313966c72fa4e2df02b84141758"
+  }
+]

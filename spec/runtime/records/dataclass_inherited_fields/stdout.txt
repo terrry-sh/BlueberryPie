@@ -1,0 +1,5 @@
+Child(value=2, marks=[1, 2, 9], extra='one')
+Child(value=3, marks=[1, 3], extra='two')
+('value', 'extra') ('extra',)
+True
+Derived(stored=7) True True

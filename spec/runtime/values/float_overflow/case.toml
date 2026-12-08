@@ -1,0 +1,12 @@
+schema = 1
+id = "values.float_overflow"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["values", "numeric", "overflow"]
+
+[exception]
+class = "OverflowError"
+line = 7

@@ -1,0 +1,14 @@
+schema = 1
+id = "exceptions.assert_error"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions"]
+
+[exception]
+class = "AssertionError"
+line = 4
+column = 1
+message = "AssertionError: wrong value"

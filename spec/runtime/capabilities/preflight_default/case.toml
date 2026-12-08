@@ -1,0 +1,12 @@
+schema = 1
+id = "capabilities.preflight_default"
+milestone = 66
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "capability_error"
+tags = ["capabilities", "preflight", "audit"]
+
+[capability]
+feature = "container, call, or unpack arity over 255"
+line = 3

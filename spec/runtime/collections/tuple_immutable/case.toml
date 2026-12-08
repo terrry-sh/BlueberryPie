@@ -1,0 +1,12 @@
+schema = 1
+id = "collections.tuple_immutable"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["collections"]
+
+[[diagnostics]]
+code = "AP2060"
+line = 3

@@ -1,0 +1,9 @@
+[[negative]]
+id = "incompatible-callback"
+project = "transform_client"
+file = "src/transform_client/demo.py"
+before = "    return map_values(values, size)"
+after = "    return map_values([1], size)"
+diagnostic = "AP2032"
+line = 9
+column = 22

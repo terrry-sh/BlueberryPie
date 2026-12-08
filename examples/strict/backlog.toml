@@ -1,0 +1,34 @@
+[[candidate]]
+id = "finite-list-append"
+decision = "implemented"
+usefulness = "Would make collection-building examples clearer than repeated list concatenation while retaining a finite, ordinary-Python surface."
+conditions = "Give append a generic receiver signature and explicit mutation effect; check invariant element types and invalidate aliased narrowing facts."
+reason = "The M44 functional case was promoted after direct list.append gained typed binding and alias-aware mutation invalidation."
+
+[[candidate]]
+id = "finite-list-extend"
+decision = "implemented"
+usefulness = "Would make collection-building examples concise when adding several statically typed elements."
+conditions = "Check each iterable element against the invariant receiver type and invalidate aliased heap facts."
+reason = "The finite list/tuple form now has accepted, rejected, and alias cases in the functional catalogue."
+
+[[candidate]]
+id = "typeddict-readonly-keys"
+decision = "deferred"
+usefulness = "Could express immutable configuration views without copying a record."
+conditions = "Preserve key mutability through inheritance and interfaces, reject writes through the view, and never infer deep immutability or alias stability."
+reason = "None of the delivered libraries requires it, and its alias interactions need M42-controlled relation and effect budgets first."
+
+[[candidate]]
+id = "paramspec-and-typevartuple"
+decision = "deliberately-excluded"
+usefulness = "Would generalize higher-order and variadic library APIs."
+conditions = "Would require new substitution, variance, callable-binding, interface, and recursive-expansion rules."
+reason = "The reference corpus needs only finite Callable parameters; adopting broad variadic generics for upstream totals would violate the milestone's evidence-first scope."
+
+[[candidate]]
+id = "unchecked-external-decoding"
+decision = "deliberately-excluded"
+usefulness = "Would accept arbitrary JSON or third-party objects directly at the examples' public boundary."
+conditions = "Would require a trusted parser/interface boundary or runtime validation model that does not collapse unknown values to Any."
+reason = "ApplePie's controlled-input and no-implicit-Any boundaries are intentional; the configuration example begins with an already typed record."

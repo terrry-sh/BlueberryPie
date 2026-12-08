@@ -1,0 +1,124 @@
+schema = 1
+file = "qualifiers_annotated.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "e3320a6bed8bcd5b88b9fab44c53fce207942f537d95227aba8beb07a26c173b"
+source_lines = 113
+
+[[cases]]
+id = "lines-1-37"
+line_start = 1
+line_end = 37
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "covered"
+evidence_cases = ["conformance.qualifiers-annotated"]
+
+[[cases]]
+id = "lines-38-49"
+line_start = 38
+line_end = 49
+expectation = "error"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-50-58"
+line_start = 50
+line_end = 58
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-59-59"
+line_start = 59
+line_end = 59
+expectation = "error"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-60-70"
+line_start = 60
+line_end = 70
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-71-72"
+line_start = 71
+line_end = 72
+expectation = "error"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-73-78"
+line_start = 73
+line_end = 78
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-79-80"
+line_start = 79
+line_end = 80
+expectation = "error"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-81-85"
+line_start = 81
+line_end = 85
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-86-88"
+line_start = 86
+line_end = 88
+expectation = "error"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-89-113"
+line_start = 89
+line_end = 113
+expectation = "accept"
+capability = "qualifiers-annotated"
+outcome = "gap"
+evidence_cases = ["types.resolved-annotations"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

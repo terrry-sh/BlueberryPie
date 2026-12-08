@@ -1,0 +1,14 @@
+[package]
+name = "applepie-analyser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+applepie-ast = { path = "../applepie-ast" }
+applepie-token = { path = "../applepie-token" }
+
+[dev-dependencies]
+applepie-lexer = { path = "../applepie-lexer" }
+applepie-parser = { path = "../applepie-parser" }

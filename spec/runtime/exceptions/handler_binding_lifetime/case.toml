@@ -1,0 +1,12 @@
+schema = 1
+id = "exceptions.handler_binding_lifetime"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "handler-binding", "lifetime"]
+
+[exception]
+class = "NameError"
+line = 6

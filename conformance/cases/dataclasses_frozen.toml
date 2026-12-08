@@ -1,0 +1,72 @@
+schema = 1
+file = "dataclasses_frozen.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "cd8e94d92faca843af11d02f383ea554ef3f418f50e3753422b0bc6147d4ac1c"
+source_lines = 41
+
+[[cases]]
+id = "lines-1-15"
+line_start = 1
+line_end = 15
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-16-17"
+line_start = 16
+line_end = 17
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-18-21"
+line_start = 18
+line_end = 21
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-22-23"
+line_start = 22
+line_end = 23
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC2"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-24-31"
+line_start = 24
+line_end = 31
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-32-33"
+line_start = 32
+line_end = 33
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC4"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-frozen"]
+
+[[cases]]
+id = "lines-34-41"
+line_start = 34
+line_end = 41
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-frozen"]

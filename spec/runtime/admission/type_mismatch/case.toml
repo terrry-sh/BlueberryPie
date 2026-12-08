@@ -1,0 +1,13 @@
+schema = 1
+id = "admission.type_mismatch"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["admission", "type-error"]
+
+[[diagnostics]]
+code = "AP2010"
+line = 2
+column = 1

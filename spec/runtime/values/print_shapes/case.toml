@@ -1,0 +1,8 @@
+schema = 1
+id = "values.print_shapes"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["values", "print", "formatting"]

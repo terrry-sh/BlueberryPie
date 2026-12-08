@@ -1,0 +1,54 @@
+[[rules]]
+id = "AP-RULE-TYPE-FORM-COMPLETE-001"
+description = "Every admitted generic type form is fully parameterized and resolves to one finite static type; omitted generic arguments are rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#annotation-resolution"
+source_revision = "M41"
+accepted = ["feature.pass.typing-surface"]
+rejected = ["types.bare-generic-excluded"]
+
+[[rules]]
+id = "AP-RULE-SUBSCRIPT-001"
+description = "Element subscripting checks the index or key against the container shape and returns the declared element, position, or value type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "ACCEPTANCE.md#required-obligations"
+source_revision = "M41"
+accepted = ["containers.literal-subscript"]
+rejected = ["containers.index-mismatch"]
+
+[[rules]]
+id = "AP-RULE-ITERATION-001"
+description = "For loops infer a statically known element type from admitted list, tuple, dictionary-key, and range iterables; scalar iteration is rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#analysis-pipeline"
+source_revision = "M41"
+accepted = ["flow.typed-iteration"]
+rejected = ["flow.noniterable"]
+
+[[rules]]
+id = "AP-RULE-MEMBERSHIP-001"
+description = "Membership checks require the left operand to match a list element, dictionary key, tuple member, or string substring type and produce bool."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#literal-equality-and-membership-narrowing"
+source_revision = "M41"
+accepted = ["operators.typed-membership"]
+rejected = ["operators.membership-mismatch"]
+
+[[rules]]
+id = "AP-RULE-LIST-MUTATION-001"
+description = "Direct list.append and finite list.extend check every inserted element against the receiver's invariant item type and invalidate aliased heap facts."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#mutation-analysis"
+source_revision = "M44"
+accepted = ["collections.list-append", "collections.list-append-alias", "collections.list-extend", "collections.list-extend-tuple", "collections.list-extend-alias"]
+rejected = ["collections.list-append-bad", "collections.list-extend-bad", "collections.list-extend-unsupported"]

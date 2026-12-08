@@ -1,0 +1,5 @@
+[project]
+name = "configuration"
+source-root = "src"
+python-version = "3.15"
+require-implementations = true

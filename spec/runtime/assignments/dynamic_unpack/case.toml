@@ -1,0 +1,8 @@
+schema = 1
+id = "assignments.dynamic_unpack"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["assignments", "unpacking", "boundaries"]

@@ -1,0 +1,11 @@
+body 1
+cleanup 1
+1
+body 2
+cleanup 2
+caught
+loop 1
+loop cleanup 1
+loop 2
+loop cleanup 2
+done

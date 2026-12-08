@@ -1,0 +1,9 @@
+schema = 1
+id = "scenarios.stateful"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["scenarios", "objects", "callbacks"]
+supplements = ["forced_gc", "project_snapshot"]

@@ -1,0 +1,69 @@
+schema = 1
+file = "specialtypes_never.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "ed963ac7b5c45588a11b0687abe065769369bdf88000104fcc44e02900f32137"
+source_lines = 104
+
+[[cases]]
+id = "lines-1-18"
+line_start = 1
+line_end = 18
+expectation = "accept"
+capability = "specialtypes-never"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-19-19"
+line_start = 19
+line_end = 19
+expectation = "error"
+capability = "specialtypes-never"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-20-84"
+line_start = 20
+line_end = 84
+expectation = "accept"
+capability = "specialtypes-never"
+outcome = "covered"
+evidence_cases = ["conformance.specialtypes-never"]
+
+[[cases]]
+id = "lines-85-85"
+line_start = 85
+line_end = 85
+expectation = "error"
+capability = "specialtypes-never"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-86-103"
+line_start = 86
+line_end = 103
+expectation = "accept"
+capability = "specialtypes-never"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-104-104"
+line_start = 104
+line_end = 104
+expectation = "error"
+capability = "specialtypes-never"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"

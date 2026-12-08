@@ -1,0 +1,47 @@
+[[rules]]
+id = "AP-RULE-DIRECTIVE-CAST-001"
+description = "The cast helper is excluded because it can assert a type without a checked runtime or static proof."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "ApplePie requires assignability to follow from declarations and value flow rather than an unchecked directive."
+accepted = []
+rejected = ["directives.cast-excluded"]
+
+[[rules]]
+id = "AP-RULE-DIRECTIVE-INSPECT-001"
+description = "Static inspection helpers such as assert_type and reveal_type are excluded from checked source."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "Inspection directives are checker-control APIs rather than values in the finite runtime and require a separately specified diagnostic contract."
+accepted = []
+rejected = ["directives.assert-type-excluded", "directives.reveal-type-excluded"]
+
+[[rules]]
+id = "AP-RULE-DIRECTIVE-TYPE-CHECKING-001"
+description = "TYPE_CHECKING branches are excluded so analysed declarations and runtime declarations cannot diverge."
+profiles = ["3.15"]
+support = "excluded"
+planning = "deferred"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "Every accepted declaration must exist in the same closed source graph at analysis and execution time."
+accepted = []
+rejected = ["directives.type-checking-excluded"]
+
+[[rules]]
+id = "AP-RULE-DIRECTIVE-IGNORE-001"
+description = "Type-ignore comments never suppress ApplePie diagnostics; the underlying source remains fully checked."
+profiles = ["3.15"]
+support = "excluded"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+rationale = "Allowing source-local suppression would violate the fully static profile and make acceptance depend on unchecked comments."
+accepted = []
+rejected = ["directives.ignore-does-not-suppress"]

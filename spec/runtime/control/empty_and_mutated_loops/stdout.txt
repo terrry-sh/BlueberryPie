@@ -1,0 +1,7 @@
+empty
+b 7
+a 7
+iterable
+4
+5
+10 20

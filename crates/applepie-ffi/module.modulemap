@@ -1,0 +1,4 @@
+module ApplePie {
+    header "applepie.h"
+    export *
+}

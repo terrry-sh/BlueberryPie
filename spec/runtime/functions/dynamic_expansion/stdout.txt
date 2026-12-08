@@ -1,0 +1,6 @@
+6
+binding error
+binding error
+5
+13
+duplicate

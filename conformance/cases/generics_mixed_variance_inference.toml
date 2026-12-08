@@ -1,0 +1,69 @@
+schema = 1
+file = "generics_mixed_variance_inference.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "662fd92f6b2a36f38151210ab805b274ee68ea2da55df7f7cac6c2b151732280"
+source_lines = 21
+
+[[cases]]
+id = "lines-1-12"
+line_start = 1
+line_end = 12
+expectation = "accept"
+capability = "generics-mixed-variance-inference"
+outcome = "covered"
+evidence_cases = ["conformance.generics-mixed-variance-inference"]
+
+[[cases]]
+id = "lines-13-13"
+line_start = 13
+line_end = 13
+expectation = "error"
+capability = "generics-mixed-variance-inference"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-14-15"
+line_start = 14
+line_end = 15
+expectation = "accept"
+capability = "generics-mixed-variance-inference"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-16-16"
+line_start = 16
+line_end = 16
+expectation = "error"
+capability = "generics-mixed-variance-inference"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-17-20"
+line_start = 17
+line_end = 20
+expectation = "accept"
+capability = "generics-mixed-variance-inference"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-21-21"
+line_start = 21
+line_end = 21
+expectation = "error"
+capability = "generics-mixed-variance-inference"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

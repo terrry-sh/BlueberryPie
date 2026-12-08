@@ -1,0 +1,80 @@
+schema = 1
+file = "namedtuples_usage.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "300c6560b2477177ba7b85cc87393ca15f04ffc605b14f7dbe0a227bd3f38163"
+source_lines = 61
+
+[[cases]]
+id = "lines-1-33"
+line_start = 1
+line_end = 33
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "covered"
+evidence_cases = ["conformance.namedtuples-usage"]
+
+[[cases]]
+id = "lines-34-35"
+line_start = 34
+line_end = 35
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-36-39"
+line_start = 36
+line_end = 39
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-40-43"
+line_start = 40
+line_end = 43
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-44-51"
+line_start = 44
+line_end = 51
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-52-53"
+line_start = 52
+line_end = 53
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-54-61"
+line_start = 54
+line_end = 61
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"

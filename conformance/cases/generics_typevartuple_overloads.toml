@@ -1,0 +1,25 @@
+schema = 1
+file = "generics_typevartuple_overloads.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "370e9140ee5b3cb3d8a2a91f05558dd2fdceb17dac212e59e3226a4096c79529"
+source_lines = 31
+
+[[cases]]
+id = "lines-1-16"
+line_start = 1
+line_end = 16
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "covered"
+evidence_cases = ["conformance.generics-typevartuple-overloads"]
+
+[[cases]]
+id = "lines-17-31"
+line_start = 17
+line_end = 31
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

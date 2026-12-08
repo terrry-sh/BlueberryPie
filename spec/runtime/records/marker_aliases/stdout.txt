@@ -1,0 +1,1 @@
+Pair(left=1, right=2) {'x': 4} 3 9 Color.RED

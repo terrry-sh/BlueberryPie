@@ -1,0 +1,8 @@
+schema = 1
+id = "comprehensions.mutation_failure"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["comprehensions"]

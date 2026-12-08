@@ -1,0 +1,4 @@
+0 3
+a 🦊 é🦊
+True True
+True

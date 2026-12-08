@@ -1,0 +1,80 @@
+schema = 1
+file = "literals_semantics.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "34ef5320d374778ce510045308517747cb6b4b863bf6349cfe8798eaea38b331"
+source_lines = 40
+
+[[cases]]
+id = "lines-1-9"
+line_start = 1
+line_end = 9
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-10-10"
+line_start = 10
+line_end = 10
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-11-23"
+line_start = 11
+line_end = 23
+expectation = "accept"
+capability = "literals"
+outcome = "covered"
+evidence_cases = ["conformance.literals-semantics"]
+
+[[cases]]
+id = "lines-24-25"
+line_start = 24
+line_end = 25
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-26-32"
+line_start = 26
+line_end = 32
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-33-33"
+line_start = 33
+line_end = 33
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-34-40"
+line_start = 34
+line_end = 40
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

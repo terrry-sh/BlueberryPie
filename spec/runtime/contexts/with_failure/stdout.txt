@@ -1,0 +1,7 @@
+enter 1
+enter 2
+body
+exit 2 False
+exit 1 False
+caught exit failed
+done

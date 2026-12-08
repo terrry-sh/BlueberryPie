@@ -1,0 +1,4 @@
+{'key': 2} {'key': 3, 'note': 'ok'}
+changed
+{'key': 2}
+{'key': 3, 'note': 'changed'}

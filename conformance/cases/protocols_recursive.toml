@@ -1,0 +1,23 @@
+schema = 1
+file = "protocols_recursive.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "911c6716d33345cc707b9d525e8aac804e8bdaa0ae506ec67447bad772861d4d"
+source_lines = 81
+
+[[cases]]
+id = "lines-1-41"
+line_start = 1
+line_end = 41
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-recursive"]
+
+[[cases]]
+id = "lines-42-81"
+line_start = 42
+line_end = 81
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]

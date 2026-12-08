@@ -1,0 +1,58 @@
+schema = 1
+file = "dataclasses_inheritance.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "7bc5503277aec578c060f06c936711f3a56a9516b8dc847ec930ce0be8b568ed"
+source_lines = 66
+
+[[cases]]
+id = "lines-1-48"
+line_start = 1
+line_end = 48
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-inheritance"]
+
+[[cases]]
+id = "lines-49-49"
+line_start = 49
+line_end = 49
+expectation = "optional_error"
+capability = "dataclass-core"
+outcome = "optional"
+
+[[cases]]
+id = "lines-50-61"
+line_start = 50
+line_end = 61
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-inheritance"]
+
+[[cases]]
+id = "lines-62-62"
+line_start = 62
+line_end = 62
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-inheritance"]
+
+[[cases]]
+id = "lines-63-65"
+line_start = 63
+line_end = 65
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-inheritance"]
+
+[[cases]]
+id = "lines-66-66"
+line_start = 66
+line_end = 66
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-inheritance"]

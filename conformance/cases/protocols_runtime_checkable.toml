@@ -1,0 +1,122 @@
+schema = 1
+file = "protocols_runtime_checkable.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "3cc726fe615933b5c0eb292c9ee8276fd0855545040b5c487254b246429a459a"
+source_lines = 95
+
+[[cases]]
+id = "lines-1-22"
+line_start = 1
+line_end = 22
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-23-23"
+line_start = 23
+line_end = 23
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-24-54"
+line_start = 24
+line_end = 54
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-55-55"
+line_start = 55
+line_end = 55
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-56-60"
+line_start = 56
+line_end = 60
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-61-61"
+line_start = 61
+line_end = 61
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-62-87"
+line_start = 62
+line_end = 87
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-88-88"
+line_start = 88
+line_end = 88
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-89-90"
+line_start = 89
+line_end = 90
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-91-91"
+line_start = 91
+line_end = 91
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-92-93"
+line_start = 92
+line_end = 93
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-94-94"
+line_start = 94
+line_end = 94
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]
+
+[[cases]]
+id = "lines-95-95"
+line_start = 95
+line_end = 95
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]

@@ -1,0 +1,109 @@
+[[rules]]
+id = "AP-RULE-ANNOT-RESOLVE-001"
+description = "Every annotation name resolves statically to a builtin, an admitted typing form, or a declared ApplePie type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#annotation-resolution"
+source_revision = "M41"
+accepted = ["annotations.resolved-name"]
+rejected = ["annotations.unknown-name"]
+
+[[rules]]
+id = "AP-RULE-LITERAL-001"
+description = "Literal types retain exact admitted constants for calls and flow narrowing; a different constant of the same base type is rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#literal-equality-and-membership-narrowing"
+source_revision = "M41"
+accepted = ["literals.equality-narrowing"]
+rejected = ["literals.call-mismatch"]
+
+[[rules]]
+id = "AP-RULE-GENERIC-PROTOCOL-001"
+description = "Generic protocol requirements are substituted at each use site before structural member conformance is checked."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#generic-protocols"
+source_revision = "M41"
+accepted = ["protocols.generic-conformance"]
+rejected = ["protocols.generic-mismatch"]
+
+[[rules]]
+id = "AP-RULE-PROTOCOL-INHERIT-001"
+description = "Protocol inheritance composes requirements, and a derived protocol may redeclare an inherited member only with an equal type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#protocol-inheritance"
+source_revision = "M41"
+accepted = ["protocols.inheritance"]
+rejected = ["protocols.override-mismatch"]
+
+[[rules]]
+id = "AP-RULE-FINAL-001"
+description = "Final variables and fields are single-assignment slots after their permitted initialization point."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#mutation-analysis"
+source_revision = "M41"
+accepted = ["mutation.final-initialization", "docs.static-final"]
+rejected = ["mutation.final-reassignment"]
+
+[[rules]]
+id = "AP-RULE-DATACLASS-001"
+description = "The admitted dataclass profile synthesizes a statically typed constructor from declared fields and enforces its arguments."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#dataclass-records"
+source_revision = "M41"
+accepted = ["records.dataclass-construction", "semantics.dataclass-construction"]
+rejected = ["records.dataclass-missing-argument"]
+
+[[rules]]
+id = "AP-RULE-ENUM-001"
+description = "Enum members are nominal singleton values; undeclared members are rejected without dynamic lookup."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#enum-singletons"
+source_revision = "M41"
+accepted = ["records.enum-members", "docs.static-enum"]
+rejected = ["records.enum-missing-member"]
+
+[[rules]]
+id = "AP-RULE-NAMEDTUPLE-001"
+description = "Class-syntax NamedTuple declarations synthesize immutable typed fields, tuple positions, and a checked constructor."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#class-syntax-namedtuple-profile"
+source_revision = "M41"
+accepted = ["records.namedtuple-construction"]
+rejected = ["records.namedtuple-missing-argument"]
+
+[[rules]]
+id = "AP-RULE-NEVER-001"
+description = "Never and NoReturn are bottom types: they flow to every target, disappear from unions, and make a call site terminal; returning a value as Never is rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["feature.pass.never-noreturn"]
+rejected = ["special.never-return-value"]
+
+[[rules]]
+id = "AP-RULE-SELF-001"
+description = "Self is valid only inside a class body and substitutes the concrete receiver, including its generic arguments, through method results."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#annotation-resolution"
+source_revision = "M41"
+accepted = ["special.self-return"]
+rejected = ["special.self-outside-class"]

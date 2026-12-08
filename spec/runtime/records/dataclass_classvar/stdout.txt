@@ -1,0 +1,2 @@
+Item(name='a', count=2) True 7
+Item(name='a', count=3) Item(name='a', count=2)

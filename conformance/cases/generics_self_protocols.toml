@@ -1,0 +1,47 @@
+schema = 1
+file = "generics_self_protocols.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "dbded0bcd161eae8b4aa3bfbf7e836aec49d3985fe796ca8c1322c25599b1121"
+source_lines = 64
+
+[[cases]]
+id = "lines-1-60"
+line_start = 1
+line_end = 60
+expectation = "accept"
+capability = "generics-self"
+outcome = "covered"
+evidence_cases = ["conformance.generics-self-protocols"]
+
+[[cases]]
+id = "lines-61-61"
+line_start = 61
+line_end = 61
+expectation = "error"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-62-63"
+line_start = 62
+line_end = 63
+expectation = "accept"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-64-64"
+line_start = 64
+line_end = 64
+expectation = "error"
+capability = "generics-self"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

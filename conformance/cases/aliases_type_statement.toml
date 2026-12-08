@@ -1,0 +1,291 @@
+schema = 1
+file = "aliases_type_statement.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "efb68cfd5ab271330b62908f30082d9f8d852882e44530d3d6a2db3495f9bd9a"
+source_lines = 80
+
+[[cases]]
+id = "lines-1-16"
+line_start = 1
+line_end = 16
+expectation = "accept"
+capability = "aliases"
+outcome = "covered"
+evidence_cases = ["conformance.aliases-type-statement"]
+
+[[cases]]
+id = "lines-17-17"
+line_start = 17
+line_end = 17
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-18-18"
+line_start = 18
+line_end = 18
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-19-19"
+line_start = 19
+line_end = 19
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-20-22"
+line_start = 20
+line_end = 22
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-23-23"
+line_start = 23
+line_end = 23
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-24-25"
+line_start = 24
+line_end = 25
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-27-30"
+line_start = 27
+line_end = 30
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-31-31"
+line_start = 31
+line_end = 31
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-32-36"
+line_start = 32
+line_end = 36
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-37-49"
+line_start = 37
+line_end = 49
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-50-52"
+line_start = 50
+line_end = 52
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-53-53"
+line_start = 53
+line_end = 53
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-54-57"
+line_start = 54
+line_end = 57
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-58-58"
+line_start = 58
+line_end = 58
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-59-67"
+line_start = 59
+line_end = 67
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-68-68"
+line_start = 68
+line_end = 68
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-69-69"
+line_start = 69
+line_end = 69
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-70-70"
+line_start = 70
+line_end = 70
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-71-72"
+line_start = 71
+line_end = 72
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-73-73"
+line_start = 73
+line_end = 73
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-74-74"
+line_start = 74
+line_end = 74
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-75-75"
+line_start = 75
+line_end = 75
+expectation = "error"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-76-78"
+line_start = 76
+line_end = 78
+expectation = "accept"
+capability = "aliases"
+outcome = "gap"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"
+
+[[cases]]
+id = "lines-79-80"
+line_start = 79
+line_end = 80
+expectation = "tagged_error"
+capability = "aliases"
+outcome = "gap"
+tag = "RTA6"
+tag_mode = "one_or_more"
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1012"

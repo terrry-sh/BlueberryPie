@@ -1,0 +1,13 @@
+schema = 1
+id = "exceptions.cause_suppressed"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "causes"]
+
+[exception]
+class = "RuntimeError"
+line = 5
+suppress_context = true

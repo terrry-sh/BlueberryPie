@@ -1,0 +1,23 @@
+schema = 1
+file = "protocols_self.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "182cf81d7350aac59147e1433c644757230db7ca0d7cbd276199be52d52289e1"
+source_lines = 73
+
+[[cases]]
+id = "lines-1-37"
+line_start = 1
+line_end = 37
+expectation = "accept"
+capability = "generics-self"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-self"]
+
+[[cases]]
+id = "lines-38-73"
+line_start = 38
+line_end = 73
+expectation = "accept"
+capability = "generics-self"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid"]

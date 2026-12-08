@@ -1,0 +1,17 @@
+schema = 1
+id = "values.nonprinting_unicode"
+milestone = 67
+state = "known_gap"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["values", "audit"]
+
+[gap]
+owner = "M67"
+reason = "Non-printing Unicode separators/format characters are emitted literally by container repr."
+resolution = "Match the reviewed Python result on host and simulator, then promote this unchanged desired golden."
+
+[gap.observed]
+outcome = "success"
+stdout = "observed_stdout.txt"

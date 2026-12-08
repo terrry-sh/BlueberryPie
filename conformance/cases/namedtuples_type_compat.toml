@@ -1,0 +1,36 @@
+schema = 1
+file = "namedtuples_type_compat.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "df4cb2fc62f23cdc06c52dab79d2c40029b443e5b57e4097496c1a103da363fd"
+source_lines = 27
+
+[[cases]]
+id = "lines-1-21"
+line_start = 1
+line_end = 21
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "covered"
+evidence_cases = ["conformance.namedtuples-type-compat"]
+
+[[cases]]
+id = "lines-22-23"
+line_start = 22
+line_end = 23
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-24-27"
+line_start = 24
+line_end = 27
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["records.namedtuple-construction"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"

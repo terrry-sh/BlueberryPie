@@ -1,0 +1,8 @@
+schema = 1
+id = "capabilities.unsupported_dataclass_options"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["capabilities"]

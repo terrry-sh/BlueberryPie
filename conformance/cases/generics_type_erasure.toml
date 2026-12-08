@@ -1,0 +1,88 @@
+schema = 1
+file = "generics_type_erasure.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "9b88e7fe7db18890d94a2ff2f0d682578402b0783f1a016a0a64482baa3c9dca"
+source_lines = 56
+
+[[cases]]
+id = "lines-1-37"
+line_start = 1
+line_end = 37
+expectation = "accept"
+capability = "generics-type-erasure"
+outcome = "covered"
+evidence_cases = ["conformance.generics-type-erasure"]
+
+[[cases]]
+id = "lines-38-38"
+line_start = 38
+line_end = 38
+expectation = "error"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-39-39"
+line_start = 39
+line_end = 39
+expectation = "accept"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-40-40"
+line_start = 40
+line_end = 40
+expectation = "error"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-41-41"
+line_start = 41
+line_end = 41
+expectation = "accept"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-42-45"
+line_start = 42
+line_end = 45
+expectation = "error"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-46-46"
+line_start = 46
+line_end = 46
+expectation = "optional_error"
+capability = "generics-type-erasure"
+outcome = "optional"
+
+[[cases]]
+id = "lines-47-56"
+line_start = 47
+line_end = 56
+expectation = "accept"
+capability = "generics-type-erasure"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

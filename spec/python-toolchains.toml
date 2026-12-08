@@ -1,0 +1,4 @@
+# Exact CPython builds required by the executable-specification gate.
+# Python 3.15.0 is the first stable release of the 3.15 series.
+[interpreters]
+py315 = "3.15.0"

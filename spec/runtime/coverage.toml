@@ -1,0 +1,263 @@
+# A nonempty `missing` list blocks functional-check-all. Case IDs are validated.
+[requirements.P01]
+milestone = 61
+cases = ["admission.rejected_call", "admission.type_mismatch", "admission.unresolved_name", "admission.return_outside"]
+missing = []
+[requirements.P02]
+milestone = 61
+cases = ["capabilities.bytecode_arity"]
+missing = []
+[requirements.P03]
+milestone = 61
+cases = ["admission.rejected_call", "admission.type_mismatch", "capabilities.bytecode_arity", "exceptions.partial_output"]
+missing = []
+[requirements.P04]
+milestone = 61
+cases = ["exceptions.partial_output"]
+missing = []
+[requirements.V01]
+milestone = 61
+cases = ["values.core_values", "values.numeric_keys", "values.integer_edges"]
+missing = []
+[requirements.V02]
+milestone = 61
+cases = ["values.core_values", "values.numeric_keys", "values.numeric_interactions", "values.large_float_boundary", "values.float_overflow", "values.zero_division_variants", "exceptions.partial_output"]
+missing = []
+[requirements.V03]
+milestone = 61
+cases = ["collections.list_transforms", "values.string_boundaries", "values.string_index", "values.string_slice_zero"]
+missing = []
+[requirements.V04]
+milestone = 61
+cases = ["values.core_values", "expressions.finite_syntax", "values.print_shapes", "values.string_repr_escapes"]
+missing = []
+[requirements.E01]
+milestone = 61
+cases = ["assignments.assignment_order", "functions.call_order", "assignments.source_order"]
+missing = []
+[requirements.E02]
+milestone = 61
+cases = ["expressions.short_circuit", "expressions.conditional"]
+missing = []
+[requirements.E03]
+milestone = 61
+cases = ["expressions.finite_syntax", "expressions.compare_chain", "expressions.comparison_ops"]
+missing = []
+[requirements.E04]
+milestone = 61
+cases = ["expressions.finite_syntax", "expressions.fstring_alias"]
+missing = []
+[requirements.E05]
+milestone = 61
+cases = ["assignments.assignment_order", "expressions.finite_syntax", "assignments.dynamic_unpack", "assignments.partial_target_update", "assignments.augmented_targets", "capabilities.unsupported_nested", "capabilities.unsupported_replacement", "capabilities.unsupported_branch", "capabilities.unsupported_default", "capabilities.unsupported_comprehension"]
+missing = []
+
+[requirements.F01]
+milestone = 62
+cases = ["functions.functions", "functions.ordinary_calls"]
+missing = []
+[requirements.F02]
+milestone = 62
+cases = ["functions.functions", "functions.parameter_modes"]
+missing = []
+[requirements.F03]
+milestone = 62
+cases = ["functions.variadic_calls", "functions.expanded_order", "functions.call_order", "functions.dynamic_expansion"]
+missing = []
+[requirements.F04]
+milestone = 62
+cases = ["functions.missing_argument", "functions.duplicate_argument", "functions.excess_argument", "functions.unexpected_keyword", "functions.dynamic_binding_failure", "functions.dynamic_expansion"]
+missing = []
+[requirements.F05]
+milestone = 62
+cases = ["functions.functions", "functions.scope_capture", "functions.nested_scopes", "functions.global_rebind", "functions.scope_declarations"]
+missing = []
+[requirements.F06]
+milestone = 62
+cases = ["functions.functions", "functions.static_types"]
+missing = []
+[requirements.C01]
+milestone = 62
+cases = ["collections.list_transforms", "collections.list_methods"]
+missing = []
+[requirements.C02]
+milestone = 62
+cases = ["collections.collection_order", "collections.slice_error", "collections.slice_variants", "collections.empty_slice_error", "collections.slice_zero"]
+missing = []
+[requirements.C03]
+milestone = 62
+cases = ["collections.list_transforms", "collections.tuple_variants", "collections.tuple_immutable"]
+missing = []
+[requirements.C04]
+milestone = 62
+cases = ["collections.dict_mutation", "collections.collection_order", "collections.dict_variants", "collections.dict_methods", "collections.dict_value_alias"]
+missing = []
+[requirements.C05]
+milestone = 62
+cases = ["values.numeric_keys", "collections.numeric_key_cross_type"]
+missing = []
+[requirements.C06]
+milestone = 62
+cases = ["collections.sets", "collections.set_error", "collections.set_methods", "collections.set_self_alias"]
+missing = []
+[requirements.C07]
+milestone = 62
+cases = ["collections.collection_order", "collections.nested_aliases"]
+missing = []
+[requirements.L01]
+milestone = 62
+cases = ["control.loop_control", "control.nested_loops", "control.branch_loop_matrix"]
+missing = []
+[requirements.L02]
+milestone = 62
+cases = ["control.empty_and_mutated_loops", "control.iterator_matrix", "control.set_invalidation", "collections.dict_mutation", "control.iterator_early_exit"]
+missing = []
+[requirements.Q01]
+milestone = 62
+cases = ["comprehensions.comprehensions", "comprehensions.matrix", "comprehensions.order_capture"]
+missing = []
+[requirements.Q02]
+milestone = 62
+cases = ["comprehensions.failure_paths", "comprehensions.filter_failure", "comprehensions.iterable_failure", "comprehensions.mutation_failure", "comprehensions.matrix"]
+missing = []
+
+[requirements.O01]
+milestone = 63
+cases = ["objects.classes", "objects.class_creation_order", "objects.instance_checks"]
+missing = []
+[requirements.O02]
+milestone = 63
+cases = ["objects.classes", "objects.instance_state"]
+missing = []
+[requirements.O03]
+milestone = 63
+cases = ["objects.classes", "scenarios.stateful", "objects.saved_methods"]
+missing = []
+[requirements.O04]
+milestone = 63
+cases = ["objects.construction_failure"]
+missing = []
+[requirements.O05]
+milestone = 63
+cases = ["objects.protocol_classes", "objects.generic_box", "objects.protocol_rejection"]
+missing = []
+[requirements.R01]
+milestone = 63
+cases = ["records.dataclass", "records.dataclass_classvar", "records.dataclass_empty_options"]
+missing = []
+[requirements.R02]
+milestone = 63
+cases = ["records.dataclass_kw_only", "records.dataclass_field_default", "records.dataclass_init_false"]
+missing = []
+[requirements.R03]
+milestone = 63
+cases = ["capabilities.unsupported_dataclass_factory", "records.dataclass_initialization_order", "records.dataclass_factory", "records.dataclass_factory_error", "records.dataclass_initvar", "records.dataclass_option_init_false", "records.dataclass_option_repr_false", "records.dataclass_option_eq_false", "records.dataclass_option_frozen_true", "records.dataclass_option_order_true", "records.dataclass_option_unsafe_hash", "records.dataclass_option_contracts", "records.dataclass_hash_failure", "records.dataclass_frozen_write", "records.dataclass_option_match_args_false", "records.dataclass_option_slots_true", "records.dataclass_kw_only", "records.dataclass_field_default", "records.dataclass_classvar"]
+missing = []
+[requirements.R04]
+milestone = 63
+cases = ["records.typed_dict_kwargs", "records.typeddict_optional", "records.typeddict_methods", "records.typeddict_missing_key", "records.typeddict_duplicate_arg", "records.typeddict_argument_order"]
+missing = []
+[requirements.R05]
+milestone = 63
+cases = ["records.named_tuple", "records.namedtuple_operations", "records.namedtuple_iteration", "records.namedtuple_slice", "records.namedtuple_immutable"]
+missing = []
+[requirements.R06]
+milestone = 63
+cases = ["records.enum_values", "records.enum_identity"]
+missing = []
+[requirements.R07]
+milestone = 63
+cases = ["records.aliased_special_classes", "capabilities.unsupported_dataclass_options", "capabilities.dataclass_inheritance", "records.dataclass_inherited_fields", "records.marker_aliases"]
+missing = []
+[requirements.R08]
+milestone = 63
+cases = ["scenarios.stateful", "records.object_lifetime"]
+missing = []
+
+[requirements.X01]
+milestone = 64
+cases = ["exceptions.assert_lazy", "exceptions.assert_error", "exceptions.raise_error", "exceptions.assert_success"]
+missing = []
+[requirements.X02]
+milestone = 64
+cases = ["exceptions.handler_order", "exceptions.handler_tuple", "exceptions.try_except", "exceptions.unmatched_handler", "exceptions.handler_binding_lifetime"]
+missing = []
+[requirements.X03]
+milestone = 64
+cases = ["exceptions.reraise", "exceptions.nested_cleanup", "exceptions.active_restoration"]
+missing = []
+[requirements.X04]
+milestone = 64
+cases = ["exceptions.raise_cause", "exceptions.cause_suppressed", "exceptions.cause_order", "exceptions.cause_failure"]
+missing = []
+[requirements.X05]
+milestone = 64
+cases = ["exceptions.try_except", "exceptions.else_error", "exceptions.else_skips_transfer"]
+missing = []
+[requirements.X06]
+milestone = 64
+cases = ["exceptions.try_finally", "exceptions.try_transfer", "exceptions.finally_continue", "exceptions.nested_cleanup", "exceptions.finally_replaces_error", "exceptions.finally_replaces_transfer"]
+missing = []
+[requirements.X07]
+milestone = 64
+cases = ["contexts.with_context", "contexts.with_return", "contexts.with_binding_failure", "contexts.with_first_entry_failure"]
+missing = []
+[requirements.X08]
+milestone = 64
+cases = ["contexts.with_context", "contexts.with_failure", "contexts.with_return", "contexts.with_loop", "scenarios.resource"]
+missing = []
+[requirements.X09]
+milestone = 64
+cases = ["exceptions.partial_output", "exceptions.try_except"]
+missing = []
+[requirements.S01]
+milestone = 64
+cases = ["scenarios.aggregation"]
+missing = []
+[requirements.S02]
+milestone = 64
+cases = ["scenarios.stateful", "scenarios.closure_callback"]
+missing = []
+[requirements.S03]
+milestone = 64
+cases = ["scenarios.resource"]
+missing = []
+[requirements.S04]
+milestone = 64
+cases = ["scenarios.aggregation", "scenarios.stateful", "scenarios.resource"]
+missing = []
+
+[requirements.I67_01]
+milestone = 67
+cases = ["values.core_values", "values.print_shapes", "assignments.assignment_order", "values.nonprinting_unicode", "values.builtin_object"]
+missing = []
+
+[requirements.I67_02]
+milestone = 67
+cases = ["functions.ordinary_calls", "functions.dynamic_expansion", "functions.scope_declarations"]
+missing = []
+
+[requirements.I67_03]
+milestone = 67
+cases = ["collections.dict_methods", "collections.numeric_key_cross_type", "values.none_dictionary_key"]
+missing = []
+
+[requirements.I67_04]
+milestone = 67
+cases = ["records.dataclass_option_contracts", "records.dataclass_initialization_order", "capabilities.dataclass_inheritance", "records.typeddict_dataclass"]
+missing = []
+
+[requirements.I67_05]
+milestone = 67
+cases = ["exceptions.active_restoration", "exceptions.try_transfer", "contexts.with_failure"]
+missing = []
+
+[requirements.I67_06]
+milestone = 67
+cases = ["records.object_lifetime", "scenarios.stateful"]
+missing = []
+
+[requirements.I66_01]
+milestone = 66
+cases = ["capabilities.bytecode_arity", "capabilities.preflight_branch", "capabilities.preflight_method", "capabilities.preflight_default", "capabilities.preflight_comprehension"]
+missing = []

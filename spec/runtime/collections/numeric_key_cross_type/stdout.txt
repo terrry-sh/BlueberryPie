@@ -1,0 +1,2 @@
+{True: 'float'} 1 float
+2 True True

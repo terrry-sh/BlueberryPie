@@ -1,0 +1,8 @@
+schema = 1
+id = "records.dataclass_inherited_fields"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["records", "dataclass", "inheritance", "default_factory"]

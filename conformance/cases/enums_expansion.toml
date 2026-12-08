@@ -1,0 +1,76 @@
+schema = 1
+file = "enums_expansion.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "c75287f40b3cfbafdc6eb5b0883029974816d67d7d7ab412e1ff3fb0b803ea1d"
+source_lines = 86
+
+[[cases]]
+id = "lines-1-27"
+line_start = 1
+line_end = 27
+expectation = "accept"
+capability = "enums"
+outcome = "gap"
+evidence_cases = ["records.enum-members"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-28-28"
+line_start = 28
+line_end = 28
+expectation = "optional_error"
+capability = "enums"
+outcome = "optional"
+
+[[cases]]
+id = "lines-29-37"
+line_start = 29
+line_end = 37
+expectation = "accept"
+capability = "enums"
+outcome = "gap"
+evidence_cases = ["records.enum-members"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-38-38"
+line_start = 38
+line_end = 38
+expectation = "optional_error"
+capability = "enums"
+outcome = "optional"
+
+[[cases]]
+id = "lines-39-55"
+line_start = 39
+line_end = 55
+expectation = "accept"
+capability = "enums"
+outcome = "gap"
+evidence_cases = ["records.enum-members"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-56-56"
+line_start = 56
+line_end = 56
+expectation = "error"
+capability = "enums"
+outcome = "gap"
+evidence_cases = ["records.enum-members"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-57-86"
+line_start = 57
+line_end = 86
+expectation = "accept"
+capability = "enums"
+outcome = "gap"
+evidence_cases = ["records.enum-members"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"

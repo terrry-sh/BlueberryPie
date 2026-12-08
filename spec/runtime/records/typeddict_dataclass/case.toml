@@ -1,0 +1,21 @@
+schema = 1
+id = "records.typeddict_dataclass"
+milestone = 67
+state = "known_gap"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["records", "audit", "typeddict"]
+
+[gap]
+owner = "M67"
+reason = "The checker admits @dataclass on a TypedDict, but the compiler rejects its decorators before any prefix effect."
+resolution = "Execute the admitted construction and match the unchanged Python dictionary result on both targets."
+
+[gap.observed]
+outcome = "capability_error"
+stdout = "observed_stdout.txt"
+
+[gap.observed.capability]
+feature = "TypedDict decorators"
+line = 5

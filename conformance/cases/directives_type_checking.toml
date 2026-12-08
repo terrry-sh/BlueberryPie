@@ -1,0 +1,16 @@
+schema = 1
+file = "directives_type_checking.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "a2f5e5f1dab74a94fd59ab3f17456e20be951d26a44e9b3f3d3094e7397dcaeb"
+source_lines = 18
+
+[[cases]]
+id = "lines-1-18"
+line_start = 1
+line_end = 18
+expectation = "accept"
+capability = "directives-type-checking"
+outcome = "gap"
+evidence_cases = ["directives.type-checking-excluded"]
+reason = "ApplePie deliberately excludes static-only TYPE_CHECKING branches; direct adapted evidence rejects the marker at the typing import boundary."
+diagnostic = "AP3003"

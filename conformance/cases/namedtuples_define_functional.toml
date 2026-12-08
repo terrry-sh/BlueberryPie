@@ -1,0 +1,178 @@
+schema = 1
+file = "namedtuples_define_functional.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "b9eec40628e9d251b8f6cf9ce3d829c39426ec886ceb75a3fbbffc5709612330"
+source_lines = 69
+
+[[cases]]
+id = "lines-1-15"
+line_start = 1
+line_end = 15
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-16-16"
+line_start = 16
+line_end = 16
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-17-20"
+line_start = 17
+line_end = 20
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-21-21"
+line_start = 21
+line_end = 21
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-22-25"
+line_start = 22
+line_end = 25
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-27-30"
+line_start = 27
+line_end = 30
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-31-31"
+line_start = 31
+line_end = 31
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-32-35"
+line_start = 32
+line_end = 35
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-36-37"
+line_start = 36
+line_end = 37
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-38-41"
+line_start = 38
+line_end = 41
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-42-43"
+line_start = 42
+line_end = 43
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-44-51"
+line_start = 44
+line_end = 51
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-52-55"
+line_start = 52
+line_end = 55
+expectation = "optional_error"
+capability = "namedtuple-core"
+outcome = "optional"
+
+[[cases]]
+id = "lines-56-68"
+line_start = 56
+line_end = 68
+expectation = "accept"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"
+
+[[cases]]
+id = "lines-69-69"
+line_start = 69
+line_end = 69
+expectation = "error"
+capability = "namedtuple-core"
+outcome = "gap"
+evidence_cases = ["feature.fail.named-tuple-functional"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP2103"

@@ -1,0 +1,104 @@
+schema = 1
+file = "overloads_evaluation.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "ebd6fb7746939bc2c9541150a987071cf4678336f69c23f5405c5d3f0ce5081f"
+source_lines = 347
+
+[[cases]]
+id = "lines-1-37"
+line_start = 1
+line_end = 37
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-38-38"
+line_start = 38
+line_end = 38
+expectation = "error"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-39-45"
+line_start = 39
+line_end = 45
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-46-46"
+line_start = 46
+line_end = 46
+expectation = "error"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-47-50"
+line_start = 47
+line_end = 50
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-51-51"
+line_start = 51
+line_end = 51
+expectation = "error"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-52-115"
+line_start = 52
+line_end = 115
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-116-116"
+line_start = 116
+line_end = 116
+expectation = "error"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-117-347"
+line_start = 117
+line_end = 347
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

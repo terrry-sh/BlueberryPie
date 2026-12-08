@@ -1,0 +1,13 @@
+schema = 1
+id = "admission.return_outside"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["admission", "control-flow"]
+
+[[diagnostics]]
+code = "AP0001"
+line = 2
+column = 1

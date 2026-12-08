@@ -1,0 +1,8 @@
+schema = 1
+id = "collections.set_methods"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["collections"]

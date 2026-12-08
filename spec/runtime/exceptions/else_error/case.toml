@@ -1,0 +1,12 @@
+schema = 1
+id = "exceptions.else_error"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "try-else"]
+
+[exception]
+class = "ValueError"
+line = 6

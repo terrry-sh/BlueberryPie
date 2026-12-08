@@ -1,0 +1,212 @@
+schema = 1
+file = "callables_protocol.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "e31d9e79d448484c6e5cb8955061887c1f22d0f808e2e744872626b23baeac15"
+source_lines = 313
+
+[[cases]]
+id = "lines-1-34"
+line_start = 1
+line_end = 34
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-35-37"
+line_start = 35
+line_end = 37
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-38-66"
+line_start = 38
+line_end = 66
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-67-70"
+line_start = 67
+line_end = 70
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-71-96"
+line_start = 71
+line_end = 96
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-97-97"
+line_start = 97
+line_end = 97
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-98-120"
+line_start = 98
+line_end = 120
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-121-121"
+line_start = 121
+line_end = 121
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-122-168"
+line_start = 122
+line_end = 168
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.callables-protocol"]
+
+[[cases]]
+id = "lines-169-169"
+line_start = 169
+line_end = 169
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-170-185"
+line_start = 170
+line_end = 185
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-186-187"
+line_start = 186
+line_end = 187
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-188-196"
+line_start = 188
+line_end = 196
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-197-197"
+line_start = 197
+line_end = 197
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-198-237"
+line_start = 198
+line_end = 237
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-238-238"
+line_start = 238
+line_end = 238
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-239-259"
+line_start = 239
+line_end = 259
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-260-260"
+line_start = 260
+line_end = 260
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-261-283"
+line_start = 261
+line_end = 283
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-284-284"
+line_start = 284
+line_end = 284
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-285-310"
+line_start = 285
+line_end = 310
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-311-311"
+line_start = 311
+line_end = 311
+expectation = "error"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]
+
+[[cases]]
+id = "lines-312-313"
+line_start = 312
+line_end = 313
+expectation = "accept"
+capability = "protocols"
+outcome = "covered"
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors"]

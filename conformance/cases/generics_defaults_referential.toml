@@ -1,0 +1,146 @@
+schema = 1
+file = "generics_defaults_referential.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "0a3cc02955a799afb088f2cdcbd2e5f01d60e11b925d28604bfda278609daa8a"
+source_lines = 105
+
+[[cases]]
+id = "lines-1-35"
+line_start = 1
+line_end = 35
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "covered"
+evidence_cases = ["conformance.generics-defaults-referential"]
+
+[[cases]]
+id = "lines-36-37"
+line_start = 36
+line_end = 37
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-38-52"
+line_start = 38
+line_end = 52
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-53-53"
+line_start = 53
+line_end = 53
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-54-59"
+line_start = 54
+line_end = 59
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-60-60"
+line_start = 60
+line_end = 60
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-61-67"
+line_start = 61
+line_end = 67
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-68-68"
+line_start = 68
+line_end = 68
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-69-73"
+line_start = 69
+line_end = 73
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-74-74"
+line_start = 74
+line_end = 74
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-75-77"
+line_start = 75
+line_end = 77
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-78-78"
+line_start = 78
+line_end = 78
+expectation = "error"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-79-105"
+line_start = 79
+line_end = 105
+expectation = "accept"
+capability = "generics-defaults-referential"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

@@ -1,0 +1,459 @@
+schema = 1
+file = "tuples_type_compat.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "800d19039408cb3bfe7a2e9521841fb21b2dc9c2986f21ac06f4611a7cb627c5"
+source_lines = 188
+
+[[cases]]
+id = "lines-1-14"
+line_start = 1
+line_end = 14
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-15-15"
+line_start = 15
+line_end = 15
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-16-28"
+line_start = 16
+line_end = 28
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-29-29"
+line_start = 29
+line_end = 29
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-30-31"
+line_start = 30
+line_end = 31
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-32-33"
+line_start = 32
+line_end = 33
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-34-42"
+line_start = 34
+line_end = 42
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-43-43"
+line_start = 43
+line_end = 43
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-44-61"
+line_start = 44
+line_end = 61
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-62-62"
+line_start = 62
+line_end = 62
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-63-74"
+line_start = 63
+line_end = 74
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-75-76"
+line_start = 75
+line_end = 76
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func5_1"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-77-79"
+line_start = 77
+line_end = 79
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-80-81"
+line_start = 80
+line_end = 81
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func5_2"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-82-84"
+line_start = 82
+line_end = 84
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-85-86"
+line_start = 85
+line_end = 86
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func5_3"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-87-100"
+line_start = 87
+line_end = 100
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-101-102"
+line_start = 101
+line_end = 102
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func6_1"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-103-105"
+line_start = 103
+line_end = 105
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-106-107"
+line_start = 106
+line_end = 107
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func6_2"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-108-110"
+line_start = 108
+line_end = 110
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-111-112"
+line_start = 111
+line_end = 112
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func6_3"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-113-125"
+line_start = 113
+line_end = 125
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-126-127"
+line_start = 126
+line_end = 127
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func7_1"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-128-128"
+line_start = 128
+line_end = 128
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-129-130"
+line_start = 129
+line_end = 130
+expectation = "tagged_error"
+capability = "tuples-type-compat"
+outcome = "gap"
+tag = "func7_2"
+tag_mode = "one"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-131-156"
+line_start = 131
+line_end = 156
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "covered"
+evidence_cases = ["conformance.tuples-type-compat"]
+
+[[cases]]
+id = "lines-157-157"
+line_start = 157
+line_end = 157
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-158-161"
+line_start = 158
+line_end = 161
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-162-163"
+line_start = 162
+line_end = 163
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-164-168"
+line_start = 164
+line_end = 168
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-169-170"
+line_start = 169
+line_end = 170
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-171-174"
+line_start = 171
+line_end = 174
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-175-176"
+line_start = 175
+line_end = 176
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-177-180"
+line_start = 177
+line_end = 180
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-181-181"
+line_start = 181
+line_end = 181
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-182-183"
+line_start = 182
+line_end = 183
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-184-184"
+line_start = 184
+line_end = 184
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-185-187"
+line_start = 185
+line_end = 187
+expectation = "accept"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-188-188"
+line_start = 188
+line_end = 188
+expectation = "error"
+capability = "tuples-type-compat"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

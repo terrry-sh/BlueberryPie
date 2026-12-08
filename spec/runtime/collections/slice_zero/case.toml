@@ -1,0 +1,12 @@
+schema = 1
+id = "collections.slice_zero"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["collections"]
+
+[exception]
+class = "ValueError"
+line = 4

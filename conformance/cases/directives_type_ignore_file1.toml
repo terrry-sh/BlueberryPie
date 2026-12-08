@@ -1,0 +1,16 @@
+schema = 1
+file = "directives_type_ignore_file1.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "27ac5edf41e8f6138e22bdd06128d216a039e10d5e040b269ed2d11a1a3b0995"
+source_lines = 16
+
+[[cases]]
+id = "lines-1-16"
+line_start = 1
+line_end = 16
+expectation = "accept"
+capability = "directives-type-ignore-file1"
+outcome = "gap"
+evidence_cases = ["directives.ignore-does-not-suppress"]
+reason = "ApplePie deliberately gives type-ignore comments no file-wide suppression effect; direct adapted evidence retains the underlying assignment diagnostic."
+diagnostic = "AP2010"

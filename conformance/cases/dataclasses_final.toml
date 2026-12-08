@@ -1,0 +1,41 @@
+schema = 1
+file = "dataclasses_final.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "2a7d40d3419eb145f5223e8f06c6bf93d4d41537d746c52a4842d56524b411c7"
+source_lines = 38
+
+[[cases]]
+id = "lines-1-26"
+line_start = 1
+line_end = 26
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-final"]
+
+[[cases]]
+id = "lines-27-27"
+line_start = 27
+line_end = 27
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-final"]
+
+[[cases]]
+id = "lines-28-34"
+line_start = 28
+line_end = 34
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-final"]
+
+[[cases]]
+id = "lines-35-38"
+line_start = 35
+line_end = 38
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-final"]

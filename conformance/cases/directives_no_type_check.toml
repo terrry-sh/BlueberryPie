@@ -1,0 +1,84 @@
+schema = 1
+file = "directives_no_type_check.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "b969afa4c2d295e59b1dff1b198f7b9c0fbaeece5de6be3c9435be1480487d1f"
+source_lines = 32
+
+[[cases]]
+id = "lines-1-14"
+line_start = 1
+line_end = 14
+expectation = "accept"
+capability = "directives-no-type-check"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-15-15"
+line_start = 15
+line_end = 15
+expectation = "optional_error"
+capability = "directives-no-type-check"
+outcome = "optional"
+
+[[cases]]
+id = "lines-16-24"
+line_start = 16
+line_end = 24
+expectation = "accept"
+capability = "directives-no-type-check"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-25-26"
+line_start = 25
+line_end = 26
+expectation = "optional_error"
+capability = "directives-no-type-check"
+outcome = "optional"
+
+[[cases]]
+id = "lines-27-28"
+line_start = 27
+line_end = 28
+expectation = "accept"
+capability = "directives-no-type-check"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-29-29"
+line_start = 29
+line_end = 29
+expectation = "optional_error"
+capability = "directives-no-type-check"
+outcome = "optional"
+
+[[cases]]
+id = "lines-30-31"
+line_start = 30
+line_end = 31
+expectation = "accept"
+capability = "directives-no-type-check"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-32-32"
+line_start = 32
+line_end = 32
+expectation = "error"
+capability = "directives-no-type-check"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"

@@ -1,0 +1,234 @@
+schema = 1
+file = "generics_syntax_declarations.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "de405932d24870e4acf5f34aabb9b490adc2429b3e6956348b1e5b9c11c68c5d"
+source_lines = 83
+
+[[cases]]
+id = "lines-1-16"
+line_start = 1
+line_end = 16
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "covered"
+evidence_cases = ["conformance.generics-syntax-declarations"]
+
+[[cases]]
+id = "lines-17-17"
+line_start = 17
+line_end = 17
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-18-24"
+line_start = 18
+line_end = 24
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-25-25"
+line_start = 25
+line_end = 25
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-26-31"
+line_start = 26
+line_end = 31
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-32-32"
+line_start = 32
+line_end = 32
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-33-43"
+line_start = 33
+line_end = 43
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-44-44"
+line_start = 44
+line_end = 44
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-45-47"
+line_start = 45
+line_end = 47
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-48-48"
+line_start = 48
+line_end = 48
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-49-59"
+line_start = 49
+line_end = 59
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-60-60"
+line_start = 60
+line_end = 60
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-61-63"
+line_start = 61
+line_end = 63
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-64-64"
+line_start = 64
+line_end = 64
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-65-70"
+line_start = 65
+line_end = 70
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-71-71"
+line_start = 71
+line_end = 71
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-72-74"
+line_start = 72
+line_end = 74
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-75-75"
+line_start = 75
+line_end = 75
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-76-78"
+line_start = 76
+line_end = 78
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-79-79"
+line_start = 79
+line_end = 79
+expectation = "error"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-80-83"
+line_start = 80
+line_end = 83
+expectation = "accept"
+capability = "generics-syntax-declarations"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

@@ -1,0 +1,23 @@
+[package]
+name = "applepie-functional"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "applepie-functional-worker"
+path = "src/main.rs"
+
+[dependencies]
+applepie-checker = { path = "../../crates/applepie-checker" }
+applepie-cli = { path = "../../crates/applepie-cli" }
+applepie-vm = { path = "../../crates/applepie-vm" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+toml = "0.8"

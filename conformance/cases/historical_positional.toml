@@ -1,0 +1,121 @@
+schema = 1
+file = "historical_positional.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "373a921bd09e32dc9510502f8ced08da2891f039cbbf1e1cc040d69f969abb5b"
+source_lines = 69
+
+[[cases]]
+id = "lines-1-17"
+line_start = 1
+line_end = 17
+expectation = "accept"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-18-18"
+line_start = 18
+line_end = 18
+expectation = "error"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-19-25"
+line_start = 19
+line_end = 25
+expectation = "accept"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "error"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-27-44"
+line_start = 27
+line_end = 44
+expectation = "accept"
+capability = "historical-positional"
+outcome = "covered"
+evidence_cases = ["conformance.historical-positional"]
+
+[[cases]]
+id = "lines-45-45"
+line_start = 45
+line_end = 45
+expectation = "optional_error"
+capability = "historical-positional"
+outcome = "optional"
+
+[[cases]]
+id = "lines-46-53"
+line_start = 46
+line_end = 53
+expectation = "accept"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-54-54"
+line_start = 54
+line_end = 54
+expectation = "error"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-55-58"
+line_start = 55
+line_end = 58
+expectation = "accept"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-59-59"
+line_start = 59
+line_end = 59
+expectation = "error"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-60-69"
+line_start = 60
+line_end = 69
+expectation = "accept"
+capability = "historical-positional"
+outcome = "gap"
+evidence_cases = ["feature.pass.unions"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

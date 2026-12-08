@@ -1,0 +1,268 @@
+schema = 1
+file = "dataclasses_usage.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "5107278d6b4d4b2ef4aeef9905f957cbe5ac66caa73dad5d08d06ddbb84489cb"
+source_lines = 246
+
+[[cases]]
+id = "lines-1-50"
+line_start = 1
+line_end = 50
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage"]
+
+[[cases]]
+id = "lines-51-53"
+line_start = 51
+line_end = 53
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-54-58"
+line_start = 54
+line_end = 58
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-59-59"
+line_start = 59
+line_end = 59
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC1"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-60-60"
+line_start = 60
+line_end = 60
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-61-62"
+line_start = 61
+line_end = 62
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC1"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-63-64"
+line_start = 63
+line_end = 64
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-65-65"
+line_start = 65
+line_end = 65
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC2"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-66-66"
+line_start = 66
+line_end = 66
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-67-68"
+line_start = 67
+line_end = 68
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC2"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-69-70"
+line_start = 69
+line_end = 70
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-71-71"
+line_start = 71
+line_end = 71
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC3"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-72-72"
+line_start = 72
+line_end = 72
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-73-74"
+line_start = 73
+line_end = 74
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC3"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-75-83"
+line_start = 75
+line_end = 83
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-84-84"
+line_start = 84
+line_end = 84
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-85-88"
+line_start = 85
+line_end = 88
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-89-89"
+line_start = 89
+line_end = 89
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-90-127"
+line_start = 90
+line_end = 127
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-128-128"
+line_start = 128
+line_end = 128
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-129-130"
+line_start = 129
+line_end = 130
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-131-131"
+line_start = 131
+line_end = 131
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-132-179"
+line_start = 132
+line_end = 179
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-180-180"
+line_start = 180
+line_end = 180
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-181-228"
+line_start = 181
+line_end = 228
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-229-229"
+line_start = 229
+line_end = 229
+expectation = "optional_error"
+capability = "dataclass-core"
+outcome = "optional"
+
+[[cases]]
+id = "lines-230-245"
+line_start = 230
+line_end = 245
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-246-246"
+line_start = 246
+line_end = 246
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly"]

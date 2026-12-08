@@ -1,0 +1,38 @@
+schema = 1
+file = "overloads_basic.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "bbb47e871aba10f4f886a0c30f91c0430b903a98b84693a756144ac4081d1e64"
+source_lines = 60
+
+[[cases]]
+id = "lines-1-38"
+line_start = 1
+line_end = 38
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-39-39"
+line_start = 39
+line_end = 39
+expectation = "error"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-40-60"
+line_start = 40
+line_end = 60
+expectation = "accept"
+capability = "overloads"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

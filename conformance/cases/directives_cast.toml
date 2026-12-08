@@ -1,0 +1,27 @@
+schema = 1
+file = "directives_cast.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "aeb02f8f27afa7b7effe85f6fb9f12868ff6f2fdab54426c9dcaea3bf5242eaf"
+source_lines = 17
+
+[[cases]]
+id = "lines-1-14"
+line_start = 1
+line_end = 14
+expectation = "accept"
+capability = "directives-cast"
+outcome = "gap"
+evidence_cases = ["directives.cast-excluded"]
+reason = "ApplePie deliberately excludes unchecked cast directives; direct adapted evidence rejects the helper at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-15-17"
+line_start = 15
+line_end = 17
+expectation = "error"
+capability = "directives-cast"
+outcome = "gap"
+evidence_cases = ["directives.cast-excluded"]
+reason = "ApplePie deliberately excludes unchecked cast directives; direct adapted evidence rejects the helper at the typing import boundary."
+diagnostic = "AP3003"

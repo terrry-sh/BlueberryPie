@@ -1,0 +1,27 @@
+schema = 1
+file = "directives_type_ignore_file2.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "17e4f60948e54b2a8ef4290cf74cccdd56ab53e83b0685301f843a2609e2062a"
+source_lines = 14
+
+[[cases]]
+id = "lines-1-13"
+line_start = 1
+line_end = 13
+expectation = "accept"
+capability = "directives-type-ignore-file2"
+outcome = "gap"
+evidence_cases = ["directives.ignore-does-not-suppress"]
+reason = "ApplePie deliberately gives type-ignore comments no file-wide suppression effect; direct adapted evidence retains the underlying assignment diagnostic."
+diagnostic = "AP2010"
+
+[[cases]]
+id = "lines-14-14"
+line_start = 14
+line_end = 14
+expectation = "error"
+capability = "directives-type-ignore-file2"
+outcome = "gap"
+evidence_cases = ["directives.ignore-does-not-suppress"]
+reason = "ApplePie deliberately gives type-ignore comments no file-wide suppression effect; direct adapted evidence retains the underlying assignment diagnostic."
+diagnostic = "AP2010"

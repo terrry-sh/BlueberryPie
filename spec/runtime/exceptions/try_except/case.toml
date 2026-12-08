@@ -1,0 +1,9 @@
+schema = 1
+id = "exceptions.try_except"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["exceptions"]
+supplements = ["recovery"]

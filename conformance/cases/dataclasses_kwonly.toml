@@ -1,0 +1,68 @@
+schema = 1
+file = "dataclasses_kwonly.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "02fd4c995a03b9137dbd31d9d9e4fa570d41e69ebd9371b783eb67a732f151aa"
+source_lines = 62
+
+[[cases]]
+id = "lines-1-22"
+line_start = 1
+line_end = 22
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-23-23"
+line_start = 23
+line_end = 23
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-24-37"
+line_start = 24
+line_end = 37
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-38-38"
+line_start = 38
+line_end = 38
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-39-52"
+line_start = 39
+line_end = 52
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-53-53"
+line_start = 53
+line_end = 53
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]
+
+[[cases]]
+id = "lines-54-62"
+line_start = 54
+line_end = 62
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-kwonly"]

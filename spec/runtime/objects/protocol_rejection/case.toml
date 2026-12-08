@@ -1,0 +1,13 @@
+schema = 1
+id = "objects.protocol_rejection"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["objects"]
+
+[[diagnostics]]
+code = "AP2010"
+line = 8
+column = 1

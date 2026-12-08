@@ -1,0 +1,11 @@
+Python typing conformance evidence
+
+The evidence in this directory references python/typing at commit
+44f42629df028aebb783917a393172e4234ad2e7. The upstream name is recorded in
+the fixture comments and the conformance ledger.
+
+ApplePie adapts upstream examples into smaller, self-contained fixtures for
+its restricted typing profile. The adaptations retain supported behavior or
+assert a specific ApplePie diagnostic for behavior outside that profile.
+
+The upstream license and copyright notices are in LICENSE.python-typing.

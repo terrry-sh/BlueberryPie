@@ -1,0 +1,43 @@
+[[rules]]
+id = "AP-RULE-NARROW-001"
+description = "A TypeIs or TypeGuard annotation narrows callers only when a checked body proves the runtime predicate."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#advanced-strict-narrowing-profile"
+source_revision = "M41"
+accepted = ["narrowing.verified-builtin", "semantics.verified-guard"]
+rejected = ["narrowing.unverified-body"]
+
+[[rules]]
+id = "AP-RULE-FLOW-001"
+description = "A mutable projection fact expires when a call or write may change its object through an alias."
+profiles = ["3.15"]
+support = "partial"
+planning = "active"
+source = "STATIC_ANALYSER.md#place-facts-discriminants-and-invalidation"
+source_revision = "M41"
+accepted = ["flow.scalar-copy"]
+rejected = ["flow.aliased-call"]
+
+[[rules]]
+id = "AP-RULE-TDICT-UNION-001"
+description = "A literal key shared by every arm of a TypedDict union can be read; a key missing from any arm is rejected, and equality on a distinct literal tag refines the arm."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#finite-typeddict-profile"
+source_revision = "M41"
+accepted = ["typeddict.union-tag"]
+rejected = ["typeddict.union-missing-key"]
+
+[[rules]]
+id = "AP-RULE-CALL-GENERIC-001"
+description = "A generic collection function can call a callback using enclosing type parameters and infer those parameters from the supplied collection and callable. Conflicting bindings are rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#generic-type-parameters"
+source_revision = "M41"
+accepted = ["callable.generic-transform"]
+rejected = ["callable.generic-mismatch"]

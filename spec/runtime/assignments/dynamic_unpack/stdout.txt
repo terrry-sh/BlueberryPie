@@ -1,0 +1,6 @@
+pair 1 2
+bad pair 1
+bad pair 3
+star 1 [2, 3] 4
+bad star 0
+bad star 1

@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/applepie-token",
+    "crates/applepie-lexer",
+    "crates/applepie-ast",
+    "crates/applepie-parser",
+    "crates/applepie-analyser",
+    "crates/applepie-bytecode",
+    "crates/applepie-compiler",
+    "crates/applepie-vm",
+    "crates/applepie-cli",
+    "crates/applepie-checker",
+    "crates/applepie-lsp",
+    "crates/applepie-ffi",
+    "tools/applepie-fuzz-smoke",
+    "tools/applepie-m42-measure",
+    "tools/applepie-functional",
+    "tools/applepie-capabilities",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "MIT"
+
+[workspace.dependencies]
+logos = "0.16"

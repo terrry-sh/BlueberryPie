@@ -1,0 +1,4 @@
+accept first 2
+reject bad
+accept last 5
+final 5

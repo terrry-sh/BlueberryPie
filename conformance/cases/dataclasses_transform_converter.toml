@@ -1,0 +1,115 @@
+schema = 1
+file = "dataclasses_transform_converter.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "b94fa727726b1edf6f4bea742b7734f7d4e6a8f4011dffdf64ff57d635daf582"
+source_lines = 133
+
+[[cases]]
+id = "lines-1-47"
+line_start = 1
+line_end = 47
+expectation = "accept"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-48-49"
+line_start = 48
+line_end = 49
+expectation = "error"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-50-106"
+line_start = 50
+line_end = 106
+expectation = "accept"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-107-109"
+line_start = 107
+line_end = 109
+expectation = "error"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-110-117"
+line_start = 110
+line_end = 117
+expectation = "accept"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-118-119"
+line_start = 118
+line_end = 119
+expectation = "error"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-120-129"
+line_start = 120
+line_end = 129
+expectation = "accept"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-130-130"
+line_start = 130
+line_end = 130
+expectation = "error"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-131-132"
+line_start = 131
+line_end = 132
+expectation = "accept"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-133-133"
+line_start = 133
+line_end = 133
+expectation = "error"
+capability = "dataclass-transform"
+outcome = "gap"
+evidence_cases = ["feature.fail.decorator"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

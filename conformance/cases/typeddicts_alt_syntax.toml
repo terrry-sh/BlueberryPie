@@ -1,0 +1,131 @@
+schema = 1
+file = "typeddicts_alt_syntax.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "23add13b680d57b665569f0359b94c7610b0889d523f0f2853dd45daa3002b3f"
+source_lines = 45
+
+[[cases]]
+id = "lines-1-22"
+line_start = 1
+line_end = 22
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-23-23"
+line_start = 23
+line_end = 23
+expectation = "error"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-24-26"
+line_start = 24
+line_end = 26
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-27-27"
+line_start = 27
+line_end = 27
+expectation = "error"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-28-30"
+line_start = 28
+line_end = 30
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-31-31"
+line_start = 31
+line_end = 31
+expectation = "error"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-32-34"
+line_start = 32
+line_end = 34
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-35-35"
+line_start = 35
+line_end = 35
+expectation = "error"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-36-40"
+line_start = 36
+line_end = 40
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-41-41"
+line_start = 41
+line_end = 41
+expectation = "optional_error"
+capability = "typeddict-functional"
+outcome = "optional"
+
+[[cases]]
+id = "lines-42-43"
+line_start = 42
+line_end = 43
+expectation = "accept"
+capability = "typeddict-functional"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-functional-excluded"]
+reason = "Functional TypedDict declarations are outside the static class-syntax profile."
+diagnostic = "AP1009"
+
+[[cases]]
+id = "lines-44-45"
+line_start = 44
+line_end = 45
+expectation = "optional_error"
+capability = "typeddict-functional"
+outcome = "optional"

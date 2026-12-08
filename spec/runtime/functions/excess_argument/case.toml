@@ -1,0 +1,12 @@
+schema = 1
+id = "functions.excess_argument"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["functions", "binding"]
+
+[[diagnostics]]
+code = "AP2030"
+line = 4

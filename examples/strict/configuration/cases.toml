@@ -1,0 +1,8 @@
+[[negative]]
+id = "wrong-port-type"
+file = "src/configuration/demo.py"
+before = 'sample: Config = {"host": "localhost", "port": 8080}'
+after = 'sample: Config = {"host": "localhost", "port": "8080"}'
+diagnostic = "AP2010"
+line = 12
+column = 48

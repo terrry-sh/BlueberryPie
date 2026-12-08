@@ -1,0 +1,487 @@
+schema = 1
+file = "callables_subtyping.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "7f49ad0ed9ccfbefcff9764209e5ce16dec72e1586e668d124c17022d5e6052a"
+source_lines = 297
+
+[[cases]]
+id = "lines-1-25"
+line_start = 1
+line_end = 25
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-27-28"
+line_start = 27
+line_end = 28
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-29-29"
+line_start = 29
+line_end = 29
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-30-50"
+line_start = 30
+line_end = 50
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-51-52"
+line_start = 51
+line_end = 52
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-53-54"
+line_start = 53
+line_end = 54
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-55-55"
+line_start = 55
+line_end = 55
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-56-57"
+line_start = 56
+line_end = 57
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-58-58"
+line_start = 58
+line_end = 58
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-59-81"
+line_start = 59
+line_end = 81
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-82-82"
+line_start = 82
+line_end = 82
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-83-84"
+line_start = 83
+line_end = 84
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-85-86"
+line_start = 85
+line_end = 86
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-87-115"
+line_start = 87
+line_end = 115
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-116-116"
+line_start = 116
+line_end = 116
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-117-118"
+line_start = 117
+line_end = 118
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-119-120"
+line_start = 119
+line_end = 120
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-121-121"
+line_start = 121
+line_end = 121
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-122-122"
+line_start = 122
+line_end = 122
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-123-123"
+line_start = 123
+line_end = 123
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-124-126"
+line_start = 124
+line_end = 126
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-127-150"
+line_start = 127
+line_end = 150
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-151-151"
+line_start = 151
+line_end = 151
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-152-153"
+line_start = 152
+line_end = 153
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-154-155"
+line_start = 154
+line_end = 155
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-156-186"
+line_start = 156
+line_end = 186
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-187-187"
+line_start = 187
+line_end = 187
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-188-189"
+line_start = 188
+line_end = 189
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-190-191"
+line_start = 190
+line_end = 191
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-192-192"
+line_start = 192
+line_end = 192
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-193-193"
+line_start = 193
+line_end = 193
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-194-194"
+line_start = 194
+line_end = 194
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-195-197"
+line_start = 195
+line_end = 197
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-198-235"
+line_start = 198
+line_end = 235
+expectation = "accept"
+capability = "callables"
+outcome = "covered"
+evidence_cases = ["conformance.callables-subtyping"]
+
+[[cases]]
+id = "lines-236-237"
+line_start = 236
+line_end = 237
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-238-239"
+line_start = 238
+line_end = 239
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-240-240"
+line_start = 240
+line_end = 240
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-241-242"
+line_start = 241
+line_end = 242
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-243-243"
+line_start = 243
+line_end = 243
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-244-272"
+line_start = 244
+line_end = 272
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-273-273"
+line_start = 273
+line_end = 273
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-274-296"
+line_start = 274
+line_end = 296
+expectation = "accept"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"
+
+[[cases]]
+id = "lines-297-297"
+line_start = 297
+line_end = 297
+expectation = "error"
+capability = "callables"
+outcome = "gap"
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1013"

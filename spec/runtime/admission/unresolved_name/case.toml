@@ -1,0 +1,13 @@
+schema = 1
+id = "admission.unresolved_name"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["admission", "name-error"]
+
+[[diagnostics]]
+code = "AP2001"
+line = 2
+column = 7

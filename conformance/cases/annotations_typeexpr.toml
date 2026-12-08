@@ -1,0 +1,36 @@
+schema = 1
+file = "annotations_typeexpr.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "762dcc9925f93786b3733147206162e46147337d9d05dfc6d9b9e6576fe15c70"
+source_lines = 114
+
+[[cases]]
+id = "lines-1-87"
+line_start = 1
+line_end = 87
+expectation = "accept"
+capability = "annotations-typeexpr"
+outcome = "covered"
+evidence_cases = ["conformance.annotations-typeexpr"]
+
+[[cases]]
+id = "lines-88-102"
+line_start = 88
+line_end = 102
+expectation = "error"
+capability = "annotations-typeexpr"
+outcome = "gap"
+evidence_cases = ["annotations.resolved-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1008"
+
+[[cases]]
+id = "lines-103-114"
+line_start = 103
+line_end = 114
+expectation = "accept"
+capability = "annotations-typeexpr"
+outcome = "gap"
+evidence_cases = ["annotations.resolved-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1008"

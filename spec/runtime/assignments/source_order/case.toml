@@ -1,0 +1,12 @@
+schema = 1
+id = "assignments.source_order"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["assignments"]
+
+[exception]
+class = "NameError"
+line = 2

@@ -1,0 +1,12 @@
+schema = 1
+id = "collections.set_error"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["collections"]
+
+[exception]
+class = "KeyError"
+line = 3

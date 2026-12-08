@@ -1,0 +1,97 @@
+schema = 1
+file = "dataclasses_slots.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "2307d3c284c10427545a78ec99bff891af68b3ed5d0e9b175ee5754019b74799"
+source_lines = 69
+
+[[cases]]
+id = "lines-1-9"
+line_start = 1
+line_end = 9
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-10-11"
+line_start = 10
+line_end = 11
+expectation = "tagged_error"
+capability = "dataclass-core"
+outcome = "covered"
+tag = "DC1"
+tag_mode = "one"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-12-24"
+line_start = 12
+line_end = 24
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-25-25"
+line_start = 25
+line_end = 25
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-26-37"
+line_start = 26
+line_end = 37
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-38-38"
+line_start = 38
+line_end = 38
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-39-65"
+line_start = 39
+line_end = 65
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-66-66"
+line_start = 66
+line_end = 66
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-67-68"
+line_start = 67
+line_end = 68
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]
+
+[[cases]]
+id = "lines-69-69"
+line_start = 69
+line_end = 69
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-slots"]

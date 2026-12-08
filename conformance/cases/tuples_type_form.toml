@@ -1,0 +1,113 @@
+schema = 1
+file = "tuples_type_form.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "cf4c89d46ec2239cf27ffcd78403e1320a9b9728fff9f27b6378b1a623b8e50b"
+source_lines = 45
+
+[[cases]]
+id = "lines-1-11"
+line_start = 1
+line_end = 11
+expectation = "accept"
+capability = "tuples-type-form"
+outcome = "covered"
+evidence_cases = ["conformance.tuples-type-form"]
+
+[[cases]]
+id = "lines-12-12"
+line_start = 12
+line_end = 12
+expectation = "error"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-13-13"
+line_start = 13
+line_end = 13
+expectation = "accept"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-14-15"
+line_start = 14
+line_end = 15
+expectation = "error"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-16-24"
+line_start = 16
+line_end = 24
+expectation = "accept"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-25-25"
+line_start = 25
+line_end = 25
+expectation = "error"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-26-35"
+line_start = 26
+line_end = 35
+expectation = "accept"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-36-36"
+line_start = 36
+line_end = 36
+expectation = "error"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-37-39"
+line_start = 37
+line_end = 39
+expectation = "accept"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-40-45"
+line_start = 40
+line_end = 45
+expectation = "error"
+capability = "tuples-type-form"
+outcome = "gap"
+evidence_cases = ["tuples.product"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

@@ -1,0 +1,16 @@
+schema = 1
+file = "annotations_coroutines.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "b41509b5af21a57f48067e70db8693730b9a909ae26d7e49a6993a3c35bff0a1"
+source_lines = 27
+
+[[cases]]
+id = "lines-1-27"
+line_start = 1
+line_end = 27
+expectation = "accept"
+capability = "annotations-coroutines"
+outcome = "gap"
+evidence_cases = ["annotations.resolved-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1008"

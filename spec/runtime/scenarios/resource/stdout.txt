@@ -1,0 +1,20 @@
+open normal
+work normal
+close normal True
+finally normal
+open suppress
+work suppress
+close suppress False
+finally suppress
+open fail
+work fail
+close fail False
+finally fail
+caught failure
+open outer
+open inner
+nested outer inner
+close inner True
+close outer True
+outer finally
+done

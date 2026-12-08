@@ -1,0 +1,8 @@
+schema = 1
+id = "control.loop_control"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["control"]

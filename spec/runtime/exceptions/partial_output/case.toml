@@ -1,0 +1,15 @@
+schema = 1
+id = "exceptions.partial_output"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions"]
+supplements = ["recovery", "limits", "execution_input", "isolation"]
+
+[exception]
+class = "ZeroDivisionError"
+line = 2
+column = 9
+message = "ZeroDivisionError: division by zero"

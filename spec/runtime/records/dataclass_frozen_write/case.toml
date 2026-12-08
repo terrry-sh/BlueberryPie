@@ -1,0 +1,13 @@
+schema = 1
+id = "records.dataclass_frozen_write"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["records", "dataclass"]
+supplements = ["forced_gc", "recovery"]
+
+[exception]
+class = "FrozenInstanceError"
+line = 9

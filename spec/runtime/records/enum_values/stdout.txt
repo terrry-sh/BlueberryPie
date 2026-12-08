@@ -1,0 +1,2 @@
+Color.RED Color.RED Color.GREEN
+True False

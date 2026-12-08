@@ -1,0 +1,35 @@
+[[blocker]]
+id = "configuration-tagged-union"
+kind = "resolved-feature-gap"
+case = "configuration/demo.py:describe"
+smallest-source = 'x: ValidConfig | ConfigError; x["ok"]'
+diagnostic = "AP2060 before the common-key union read was added"
+rule = "A key common to every TypedDict union arm can be read using the union of its value types; a literal tag may then refine the arm."
+support-conditions = "Every arm has the key; read only; preserve alias mutation invalidation from M40."
+alternative = "Pattern match on a class result, losing the intended TypedDict interface."
+interaction-risk = "A mutable alias could change a tag after narrowing."
+decision = "Added common-key reads for finite TypedDict unions and literal equality narrowing; missing keys remain rejected."
+
+[[blocker]]
+id = "transform-generic-callback"
+kind = "resolved-feature-gap"
+case = "transforms/operations.py:map_values"
+smallest-source = "def map_values[T, U](items: list[T], fn: Callable[[T], U]) -> list[U]: return [fn(items[0])]"
+diagnostic = "AP2032: cannot infer type parameter(s) [T, U] of 'fn' from the arguments"
+rule = "A callable parameter with already-bound outer type parameters can be called with those types."
+support-conditions = "Resolve T and U from enclosing generic scope before solving call-local parameters."
+alternative = "Use a concrete callback, losing the generic transformation contract."
+interaction-risk = "Callable variance and imported generic signatures."
+decision = "Bound enclosing type parameters inside callable parameters and solved generic callable arguments; normal argument assignability still checks the result."
+
+[[blocker]]
+id = "transform-package-export"
+kind = "resolved-boundary"
+case = "transform_client/demo.py:import"
+smallest-source = "from transforms import map_values"
+diagnostic = "AP3001: module 'transforms' does not export 'map_values'"
+rule = "Re-exported functions in a checked package initializer are visible to dependants."
+support-conditions = "Repair or diagnose underlying implementation before deciding whether export collection is at fault."
+alternative = "Import from transforms.operations directly."
+interaction-risk = "Export identity and transitive dependency invalidation."
+decision = "The strict subset requires an explicit __all__ for imported re-exports; the package now declares it."

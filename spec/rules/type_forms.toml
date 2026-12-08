@@ -1,0 +1,65 @@
+[[rules]]
+id = "AP-RULE-ANNOTATED-001"
+description = "Annotated[T, ...] is transparent for assignability while retaining only T as its static value type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["types.resolved-annotations"]
+rejected = ["qualifiers.annotated-mismatch"]
+
+[[rules]]
+id = "AP-RULE-NUMERIC-PROMOTION-001"
+description = "Integer values promote directionally to float, and mixed int/float arithmetic yields float; bool is not admitted as a numeric subtype."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["special.numeric-promotion"]
+rejected = ["special.bool-arithmetic"]
+
+[[rules]]
+id = "AP-RULE-UNION-MEMBER-001"
+description = "A member read on a union is valid only when every current alternative provides a compatible declared member."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#place-facts-discriminants-and-invalidation"
+source_revision = "M41"
+accepted = ["unions.shared-member"]
+rejected = ["unions.nonshared-member"]
+
+[[rules]]
+id = "AP-RULE-ALIAS-DIRECT-001"
+description = "Module-level type-shaped assignments and PEP 695 type statements create statically transparent aliases with checked applications."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#productive-recursive-alias-profile"
+source_revision = "M41"
+accepted = ["feature.pass.type-alias", "feature.pass.type-alias-statement"]
+rejected = ["aliases.direct-application-mismatch"]
+
+[[rules]]
+id = "AP-RULE-CLASS-TYPE-001"
+description = "type[C] denotes class objects that construct values assignable to C; ordinary values are not class objects."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["feature.pass.type-alias-statement"]
+rejected = ["classes.type-object-mismatch"]
+
+[[rules]]
+id = "AP-RULE-UNION-SPELLING-001"
+description = "Modern infix unions and Optional or Union typing spellings resolve to the same normalized finite union type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["feature.pass.unions", "feature.pass.typing-surface"]
+rejected = []

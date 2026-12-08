@@ -1,0 +1,16 @@
+schema = 1
+file = "exceptions_context_managers.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "071c4bde35b4baffb7e6ee987b8fd5730ee5cad9169b81d3dce2a4c0251b813b"
+source_lines = 85
+
+[[cases]]
+id = "lines-1-85"
+line_start = 1
+line_end = 85
+expectation = "accept"
+capability = "exceptions-context-managers"
+outcome = "gap"
+evidence_cases = ["syntax.try-checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

@@ -1,0 +1,36 @@
+schema = 1
+file = "generics_typevartuple_callable.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "50d39267f6117dbd5baefd1a13b29de1ee0754359b54c4ab930c366b56301ec7"
+source_lines = 50
+
+[[cases]]
+id = "lines-1-25"
+line_start = 1
+line_end = 25
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "covered"
+evidence_cases = ["conformance.generics-typevartuple-callable"]
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "error"
+capability = "generics-typevartuple"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-27-50"
+line_start = 27
+line_end = 50
+expectation = "accept"
+capability = "generics-typevartuple"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

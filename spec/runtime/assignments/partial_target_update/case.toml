@@ -1,0 +1,8 @@
+schema = 1
+id = "assignments.partial_target_update"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["assignments", "unpacking", "partial-update"]

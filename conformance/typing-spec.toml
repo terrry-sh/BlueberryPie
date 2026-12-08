@@ -1,0 +1,1219 @@
+# Machine-readable typing-spec ledger. TYPING_SPEC.md contains rationale and roadmap.
+[upstream]
+repository = "https://github.com/python/typing.git"
+commit = "44f42629df028aebb783917a393172e4234ad2e7"
+python_profile = "Python 3.15 restricted profile"
+expected_test_count = 144
+expected_section_count = 26
+
+[[sections]]
+id = "type-system"
+profile = "Partial"
+notes = "Core static type relations are implemented, but the full specification is broader than ApplePie’s restricted language."
+rule_ids = ["AP-RULE-TYPE-ASSIGN-001", "AP-RULE-RETURN-001", "AP-RULE-SUBSCRIPT-001", "AP-RULE-ITERATION-001", "AP-RULE-MEMBERSHIP-001"]
+evidence_cases = ["feature.pass.typing-surface", "types.assignment-mismatch"]
+
+[[sections]]
+id = "meta"
+profile = "Partial"
+notes = "The normative vocabulary is used by the ledger; not every upstream typing feature is in the ApplePie profile."
+rule_ids = []
+evidence_cases = ["docs.typing-spec-policy"]
+
+[[sections]]
+id = "concepts"
+profile = "Partial"
+notes = "Assignability and unions are implemented in the restricted profile; mutable containers and user generics are invariant while tuples and callables use their specification variance."
+rule_ids = ["AP-RULE-CONTAINER-MUTABLE-001", "AP-RULE-GENERIC-INVAR-001", "AP-RULE-TUPLE-VARIADIC-001", "AP-RULE-CALL-VARIANCE-001", "AP-RULE-UNION-MEMBER-001"]
+evidence_cases = ["types.assignment-mismatch", "containers.element-mismatch", "generics.invariant-reassignment", "tuples.variadic-covariance", "calls.callable-assignment"]
+
+[[sections]]
+id = "annotations"
+profile = "Partial"
+notes = "Direct annotations and method annotations are supported; deferred strings and several expression forms are excluded."
+rule_ids = ["AP-RULE-ANNOT-RESOLVE-001", "AP-RULE-ANNOT-PARAM-001", "AP-RULE-FIELD-ANNOT-001", "AP-RULE-ANNOT-DEFERRED-001"]
+evidence_cases = ["annotations.resolved-name", "annotations.deferred-string-excluded"]
+diagnostic = "AP1012"
+
+[[sections]]
+id = "type-forms"
+profile = "Partial"
+notes = "ApplePie accepts an allowlisted set of statically decidable type forms and rejects reflective TypeForm facilities."
+rule_ids = ["AP-RULE-TYPE-FORM-COMPLETE-001", "AP-RULE-ANNOTATED-001", "AP-RULE-CLASS-TYPE-001", "AP-RULE-UNION-SPELLING-001"]
+evidence_cases = ["feature.pass.typing-surface", "types.bare-generic-excluded", "feature.fail.bad-typing-name"]
+diagnostic = "AP1009"
+
+[[sections]]
+id = "special-types"
+profile = "Partial"
+notes = "None, Never, NoReturn, type[C], class objects, and numeric promotion are supported; Any and sentinels are excluded."
+rule_ids = ["AP-RULE-TYPE-ANY-001", "AP-RULE-NEVER-001", "AP-RULE-SELF-001", "AP-RULE-CLASS-TYPE-001", "AP-RULE-NUMERIC-PROMOTION-001"]
+evidence_cases = ["feature.pass.never-noreturn", "special.never-return-value", "feature.pass.type-alias-statement", "classes.type-object-mismatch", "special.numeric-promotion", "special.bool-arithmetic", "types.any-rejected"]
+diagnostic = "AP1006"
+
+[[sections]]
+id = "generics"
+profile = "Partial"
+notes = "PEP 695 generics support bounds, constraints, defaults, and inferred variance; ParamSpec, TypeVarTuple, and higher-kinded parameters remain excluded."
+rule_ids = ["AP-RULE-GENERIC-BOUND-001", "AP-RULE-GENERIC-INVAR-001", "AP-RULE-CALL-GENERIC-001"]
+evidence_cases = ["feature.pass.generic-function", "generics.bounds-defaults"]
+diagnostic = "AP1011"
+
+[[sections]]
+id = "qualifiers"
+profile = "Partial"
+notes = "Annotated, ClassVar, and variable/field Final forms are supported; decorator-based finality is excluded."
+rule_ids = ["AP-RULE-ANNOTATED-001", "AP-RULE-CLASSVAR-001", "AP-RULE-FINAL-001"]
+evidence_cases = ["types.resolved-annotations", "qualifiers.annotated-mismatch", "qualifiers.classvar", "qualifiers.classvar-instance-write", "mutation.final-initialization", "mutation.final-reassignment"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "class-compat"
+profile = "Partial"
+notes = "ClassVar rules are supported in the restricted class model; override decorators are excluded."
+rule_ids = ["AP-RULE-CLASSVAR-001", "AP-RULE-CLASS-OBJECT-001"]
+evidence_cases = ["qualifiers.classvar", "qualifiers.classvar-instance-write", "classes.classvar-object-write", "classes.instance-field-object-write"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "aliases"
+profile = "Partial"
+notes = "Simple assignment aliases and productive PEP 695 generic recursive aliases are supported with qualified finite identity; TypeAliasType, NewType, quoted forward references, and variadic aliases remain excluded."
+rule_ids = ["AP-RULE-ALIAS-DIRECT-001", "AP-RULE-ALIAS-REC-001"]
+evidence_cases = ["feature.pass.type-alias", "feature.pass.type-alias-statement", "aliases.productive-recursion", "aliases.nonproductive-cycle"]
+diagnostic = "AP1012"
+
+[[sections]]
+id = "literal"
+profile = "Partial"
+notes = "Literal values, enum-member singletons, and equality/membership narrowing are supported; LiteralString is excluded."
+rule_ids = ["AP-RULE-LITERAL-001", "AP-RULE-ENUM-001"]
+evidence_cases = ["feature.pass.literal-types", "records.enum-members"]
+diagnostic = "AP3003"
+
+[[sections]]
+id = "protocol"
+profile = "Partial"
+notes = "Structural, generic, callable, inherited, class-object, Self-aware, runtime-checkable, and immutable controlled-module protocols are supported; the general Python module ecosystem remains excluded."
+rule_ids = ["AP-RULE-PROTOCOL-STRUCT-001", "AP-RULE-GENERIC-PROTOCOL-001", "AP-RULE-PROTOCOL-INHERIT-001", "AP-RULE-SELF-001"]
+evidence_cases = ["conformance.protocols-closure", "conformance.protocols-closure-errors", "conformance.protocols-runtime-invalid", "conformance.protocols-variance"]
+diagnostic = "AP3003"
+
+[[sections]]
+id = "callables"
+profile = "Partial"
+notes = "Named parameter kinds, defaults, variadics, finite tuple/TypedDict expansion, binding, subtyping, constructors, and callable protocols are supported; gradual and ParamSpec forms remain excluded."
+rule_ids = ["AP-RULE-CALL-BIND-001", "AP-RULE-CALL-EXPAND-001", "AP-RULE-CALL-VARIADIC-001", "AP-RULE-CALL-VARIANCE-001", "AP-RULE-CALL-GRADUAL-001", "AP-RULE-CALL-GENERIC-001"]
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+diagnostic = "AP1013"
+
+[[sections]]
+id = "constructors"
+profile = "Partial"
+notes = "__init__ calls reuse the central argument binder; metaclass, __new__, type[], and dynamic construction semantics are excluded."
+rule_ids = ["AP-RULE-CONSTRUCTOR-001"]
+evidence_cases = ["constructors.checked"]
+diagnostic = "AP3003"
+
+[[sections]]
+id = "overload"
+profile = "Excluded"
+notes = "Overload sets are outside the first static profile and decorators are rejected."
+rule_ids = ["AP-RULE-SYNTAX-DECORATOR-001"]
+evidence_cases = ["feature.fail.decorator"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "exceptions"
+profile = "Partial"
+notes = "Finite raise, try/except/else/finally, and checked context-manager suites are supported; custom exception hierarchies and open-ended context-manager dispatch remain excluded."
+rule_ids = ["AP-RULE-SYNTAX-EXCEPTION-001", "AP-RULE-SYNTAX-CONTEXT-001"]
+evidence_cases = ["syntax.raise-checked", "syntax.try-checked", "syntax.raise-non-exception", "syntax.except-non-exception", "syntax.context-manager-checked", "syntax.context-manager-invalid"]
+diagnostic = "AP2060"
+
+[[sections]]
+id = "dataclasses"
+profile = "Partial"
+notes = "Direct @dataclass supports inherited fields, field(), InitVar, KW_ONLY, frozen and ordering rules, generated constructors/comparisons/hash/reflection, Final and ClassVar, generics, protocols, and project interfaces; descriptors and dataclass_transform remain excluded."
+rule_ids = ["AP-RULE-DATACLASS-001"]
+evidence_cases = ["conformance.dataclasses-usage", "conformance.dataclasses-inheritance", "conformance.dataclasses-frozen", "conformance.dataclasses-kwonly", "conformance.dataclasses-order"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "typeddict"
+profile = "Partial"
+notes = "Finite class-syntax TypedDict shapes support inheritance, total=True/False, Required and NotRequired through Annotated, literals, keyword construction, invariant structural flow, literal-key reads/writes, finite mapping methods, and Unpack keyword signatures; read-only keys, functional syntax, and open-ended extra items remain excluded."
+rule_ids = ["AP-RULE-TDICT-SHAPE-001", "AP-RULE-TDICT-UNION-001", "AP-RULE-CALL-EXPAND-001"]
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]
+diagnostic = "AP2060"
+
+[[sections]]
+id = "tuples"
+profile = "Partial"
+notes = "Fixed and homogeneous variadic tuples support exact constant-bound fixed slices, dynamic homogeneous slices, and fixed-length assignment unpacking; variadic type-unpacking forms remain excluded."
+rule_ids = ["AP-RULE-TUPLE-PRODUCT-001", "AP-RULE-TUPLE-VARIADIC-001"]
+evidence_cases = ["tuples.product"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "namedtuples"
+profile = "Partial"
+notes = "Class-syntax NamedTuple declarations synthesize ordered constructors, typed attributes and positional items, immutable nominal records, covariant tuple views, and fixed-length assignment unpacking; functional and generic forms, subclassing, methods, reflection, slices, and variadic unpacking remain excluded."
+rule_ids = ["AP-RULE-NAMEDTUPLE-001"]
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+diagnostic = "AP2103"
+
+[[sections]]
+id = "enums"
+profile = "Partial"
+notes = "Direct class-syntax enum.Enum declarations support constant members, duplicate-value aliases, nominal singleton types, Literal forms, equality and membership narrowing, hover, and project interfaces; functional construction, mixins, reflection, methods, iteration, lookup, and metaclass behavior remain excluded."
+rule_ids = ["AP-RULE-ENUM-001"]
+evidence_cases = ["records.enum-members", "feature.fail.enum-declaration-errors", "feature.fail.enum-member-errors"]
+diagnostic = "AP2103"
+
+[[sections]]
+id = "narrowing"
+profile = "Partial"
+notes = "Structural place facts, literal and enum discriminants, finite enum exhaustiveness, truthiness, equality, membership, isinstance, TypeGuard, TypeIs, sound invalidation, and boolean-flow joins are supported in the strict runtime-type subset."
+rule_ids = ["AP-RULE-NARROW-001", "AP-RULE-FLOW-001", "AP-RULE-NARROW-NONE-001", "AP-RULE-LITERAL-001", "AP-RULE-TDICT-UNION-001"]
+evidence_cases = ["feature.pass.compound-condition-narrowing", "narrowing.verified-builtin", "feature.pass.advanced-place-narrowing", "feature.fail.narrowing-invalidation"]
+diagnostic = "AP3003"
+
+[[sections]]
+id = "directives"
+profile = "Excluded"
+notes = "Casts, ignores, reveal/assert helpers, TYPE_CHECKING branches, and unchecked directives are outside the fully static profile."
+rule_ids = ["AP-RULE-DIRECTIVE-CAST-001", "AP-RULE-DIRECTIVE-INSPECT-001", "AP-RULE-DIRECTIVE-TYPE-CHECKING-001", "AP-RULE-DIRECTIVE-IGNORE-001"]
+evidence_cases = ["directives.cast-excluded", "directives.assert-type-excluded", "directives.reveal-type-excluded", "directives.type-checking-excluded", "directives.ignore-does-not-suppress"]
+diagnostic = "AP3003"
+
+[[sections]]
+id = "distributing"
+profile = "Partial"
+notes = "Qualified immutable module objects, initializer-backed packages, relative imports, static __all__ re-exports, strict applepie.toml manifests, direct local path dependencies, declaration-only ApplePie .pyi files, and verified sibling implementation contracts are supported; namespace packages, registries, third-party stub search paths, packaging metadata, site-packages, and general typeshed syntax remain excluded."
+rule_ids = ["AP-RULE-IMPORT-STATIC-001", "AP-RULE-INTERFACE-CONTRACT-001"]
+evidence_cases = ["imports.typing-surface", "imports.unresolved-module", "imports.star-excluded", "rust.project.interface-contract-related-location"]
+diagnostic = "AP3001"
+
+[[sections]]
+id = "historical"
+profile = "Partial"
+notes = "Modern union and optional spellings are supported; type comments and legacy positional-only conventions are excluded."
+rule_ids = ["AP-RULE-UNION-SPELLING-001"]
+evidence_cases = ["feature.pass.unions"]
+diagnostic = "AP0001"
+
+[[sections]]
+id = "glossary"
+profile = "Partial"
+notes = "Terms apply where their referenced feature is in the ApplePie profile; feature decisions live in the chapter entries."
+rule_ids = []
+evidence_cases = ["docs.typing-spec-chapter-matrix"]
+
+[[tests]]
+name = "aliases_explicit.py"
+result = "Partial"
+case_map = "conformance/cases/aliases_explicit.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 5 are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias"]
+
+[[tests]]
+name = "aliases_implicit.py"
+result = "Partial"
+case_map = "conformance/cases/aliases_implicit.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 7 are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias"]
+
+[[tests]]
+name = "aliases_newtype.py"
+result = "Unsupported"
+case_map = "conformance/cases/aliases_newtype.toml"
+notes = "Case audit: all 26 mandatory scenarios are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias"]
+
+[[tests]]
+name = "aliases_recursive.py"
+result = "Partial"
+case_map = "conformance/cases/aliases_recursive.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 13 are blocked; primary blocker capability: aliases."
+evidence_cases = ["aliases.productive-recursion", "aliases.nonproductive-cycle"]
+
+[[tests]]
+name = "aliases_type_statement.py"
+result = "Partial"
+case_map = "conformance/cases/aliases_type_statement.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 25 are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias-statement", "aliases.productive-recursion"]
+
+[[tests]]
+name = "aliases_typealiastype.py"
+result = "Unsupported"
+case_map = "conformance/cases/aliases_typealiastype.toml"
+notes = "Case audit: all 10 mandatory scenarios are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias"]
+
+[[tests]]
+name = "aliases_variance.py"
+result = "Unsupported"
+case_map = "conformance/cases/aliases_variance.toml"
+notes = "Case audit: all 9 mandatory scenarios are blocked; primary blocker capability: aliases."
+evidence_cases = ["feature.pass.type-alias"]
+
+[[tests]]
+name = "annotations_coroutines.py"
+result = "Unsupported"
+case_map = "conformance/cases/annotations_coroutines.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: annotations-coroutines."
+evidence_cases = ["annotations.resolved-name"]
+
+[[tests]]
+name = "annotations_forward_refs.py"
+result = "Unsupported"
+case_map = "conformance/cases/annotations_forward_refs.toml"
+notes = "Case audit: all 10 mandatory scenarios are blocked; primary blocker capability: annotations-forward-refs."
+evidence_cases = ["annotations.resolved-name"]
+
+[[tests]]
+name = "annotations_generators.py"
+result = "Unsupported"
+case_map = "conformance/cases/annotations_generators.toml"
+notes = "Case audit: all 20 mandatory scenarios are blocked; primary blocker capability: annotations-generators."
+evidence_cases = ["annotations.resolved-name"]
+
+[[tests]]
+name = "annotations_methods.py"
+result = "Partial"
+case_map = "conformance/cases/annotations_methods.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: annotations-methods."
+evidence_cases = ["annotations.resolved-name"]
+
+[[tests]]
+name = "annotations_typeexpr.py"
+result = "Partial"
+case_map = "conformance/cases/annotations_typeexpr.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: annotations-typeexpr."
+evidence_cases = ["annotations.resolved-name"]
+
+[[tests]]
+name = "callables_annotation.py"
+result = "Partial"
+case_map = "conformance/cases/callables_annotation.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 19 are blocked; primary blocker capability: callables."
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+
+[[tests]]
+name = "callables_kwargs.py"
+result = "Unsupported"
+case_map = "conformance/cases/callables_kwargs.toml"
+notes = "Case audit: all 18 mandatory scenarios are blocked; primary blocker capability: callables."
+evidence_cases = ["calls.finite-expansion"]
+
+[[tests]]
+name = "callables_protocol.py"
+result = "Pass"
+case_map = "conformance/cases/callables_protocol.toml"
+notes = "Case audit: all 23 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["calls.finite-expansion", "protocols.structural-conformance"]
+
+[[tests]]
+name = "callables_subtyping.py"
+result = "Partial"
+case_map = "conformance/cases/callables_subtyping.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 43 are blocked; primary blocker capability: callables."
+evidence_cases = ["calls.keyword-binding", "calls.finite-expansion"]
+
+[[tests]]
+name = "classes_classvar.py"
+result = "Partial"
+case_map = "conformance/cases/classes_classvar.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 25 are blocked; primary blocker capability: classes-classvar."
+evidence_cases = ["qualifiers.classvar"]
+
+[[tests]]
+name = "classes_override.py"
+result = "Unsupported"
+case_map = "conformance/cases/classes_override.toml"
+notes = "Case audit: all 17 mandatory scenarios are blocked; primary blocker capability: classes-override."
+evidence_cases = ["qualifiers.classvar"]
+
+[[tests]]
+name = "constructors_call_init.py"
+result = "Partial"
+case_map = "conformance/cases/constructors_call_init.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 9 are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "constructors_call_metaclass.py"
+result = "Unsupported"
+case_map = "conformance/cases/constructors_call_metaclass.toml"
+notes = "Case audit: all 5 mandatory scenarios are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "constructors_call_new.py"
+result = "Unsupported"
+case_map = "conformance/cases/constructors_call_new.toml"
+notes = "Case audit: all 4 mandatory scenarios are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "constructors_call_type.py"
+result = "Unsupported"
+case_map = "conformance/cases/constructors_call_type.toml"
+notes = "Case audit: all 14 mandatory scenarios are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "constructors_callable.py"
+result = "Partial"
+case_map = "conformance/cases/constructors_callable.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 17 are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "constructors_consistency.py"
+result = "Unsupported"
+case_map = "conformance/cases/constructors_consistency.toml"
+notes = "Case audit: all 2 mandatory scenarios are blocked; primary blocker capability: constructors."
+evidence_cases = ["constructors.checked"]
+
+[[tests]]
+name = "dataclasses_descriptors.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_descriptors.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: dataclass-descriptors."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_final.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_final.toml"
+notes = "Case audit: all 4 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["records.dataclass-construction", "feature.fail.dataclass"]
+
+[[tests]]
+name = "dataclasses_frozen.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_frozen.toml"
+notes = "Case audit: all 7 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_hash.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_hash.toml"
+notes = "Case audit: all 5 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_inheritance.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_inheritance.toml"
+notes = "Case audit: all 5 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_kwonly.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_kwonly.toml"
+notes = "Case audit: all 7 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_match_args.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_match_args.toml"
+notes = "Case audit: all 3 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_order.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_order.toml"
+notes = "Case audit: all 3 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_postinit.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_postinit.toml"
+notes = "Case audit: all 7 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_slots.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_slots.toml"
+notes = "Case audit: all 10 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_transform_class.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_transform_class.toml"
+notes = "Case audit: all 12 mandatory scenarios are blocked; primary blocker capability: dataclass-transform."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_transform_converter.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_transform_converter.toml"
+notes = "Case audit: all 10 mandatory scenarios are blocked; primary blocker capability: dataclass-transform."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_transform_field.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_transform_field.toml"
+notes = "Case audit: all 5 mandatory scenarios are blocked; primary blocker capability: dataclass-transform."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_transform_func.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_transform_func.toml"
+notes = "Case audit: all 12 mandatory scenarios are blocked; primary blocker capability: dataclass-transform."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_transform_meta.py"
+result = "Unsupported"
+case_map = "conformance/cases/dataclasses_transform_meta.toml"
+notes = "Case audit: all 12 mandatory scenarios are blocked; primary blocker capability: dataclass-transform."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "dataclasses_usage.py"
+result = "Pass"
+case_map = "conformance/cases/dataclasses_usage.toml"
+notes = "Case audit: all 27 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["records.dataclass-construction", "feature.fail.dataclass"]
+
+[[tests]]
+name = "directives_assert_type.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_assert_type.toml"
+notes = "Case audit: all 6 mandatory scenarios are blocked; primary blocker capability: directives-assert-type."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_cast.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_cast.toml"
+notes = "Case audit: all 2 mandatory scenarios are blocked; primary blocker capability: directives-cast."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_deprecated.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_deprecated.toml"
+notes = "Case audit: all 21 mandatory scenarios are blocked; primary blocker capability: directives-deprecated."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_disjoint_base.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_disjoint_base.toml"
+notes = "Case audit: all 17 mandatory scenarios are blocked; primary blocker capability: directives-disjoint-base."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_no_type_check.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_no_type_check.toml"
+notes = "Case audit: all 5 mandatory scenarios are blocked; primary blocker capability: directives-no-type-check."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_reveal_type.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_reveal_type.toml"
+notes = "Case audit: all 3 mandatory scenarios are blocked; primary blocker capability: directives-reveal-type."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_type_checking.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_type_checking.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: directives-type-checking."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_type_ignore.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_type_ignore.toml"
+notes = "Case audit: all 2 mandatory scenarios are blocked; primary blocker capability: directives-type-ignore."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_type_ignore_file1.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_type_ignore_file1.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: directives-type-ignore-file1."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_type_ignore_file2.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_type_ignore_file2.toml"
+notes = "Case audit: all 2 mandatory scenarios are blocked; primary blocker capability: directives-type-ignore-file2."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "directives_version_platform.py"
+result = "Unsupported"
+case_map = "conformance/cases/directives_version_platform.toml"
+notes = "Case audit: all 10 mandatory scenarios are blocked; primary blocker capability: directives-version-platform."
+evidence_cases = ["types.any-rejected"]
+
+[[tests]]
+name = "enums_behaviors.py"
+result = "Unsupported"
+case_map = "conformance/cases/enums_behaviors.toml"
+notes = "Case audit: all 7 mandatory scenarios are blocked; primary blocker capability: enums."
+evidence_cases = ["feature.fail.enum-member-errors"]
+
+[[tests]]
+name = "enums_definition.py"
+result = "Partial"
+case_map = "conformance/cases/enums_definition.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 3 are blocked; primary blocker capability: enums."
+evidence_cases = ["records.enum-members", "feature.fail.enum-declaration-errors"]
+
+[[tests]]
+name = "enums_expansion.py"
+result = "Unsupported"
+case_map = "conformance/cases/enums_expansion.toml"
+notes = "Case audit: all 5 mandatory scenarios are blocked; primary blocker capability: enums."
+evidence_cases = ["records.enum-members"]
+
+[[tests]]
+name = "enums_member_names.py"
+result = "Unsupported"
+case_map = "conformance/cases/enums_member_names.toml"
+notes = "Case audit: all 3 mandatory scenarios are blocked; primary blocker capability: enums."
+evidence_cases = ["feature.fail.enum-member-errors"]
+
+[[tests]]
+name = "enums_member_values.py"
+result = "Unsupported"
+case_map = "conformance/cases/enums_member_values.toml"
+notes = "Case audit: all 11 mandatory scenarios are blocked; primary blocker capability: enums."
+evidence_cases = ["feature.fail.enum-declaration-errors"]
+
+[[tests]]
+name = "enums_members.py"
+result = "Partial"
+case_map = "conformance/cases/enums_members.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 8 are blocked; primary blocker capability: enums."
+evidence_cases = ["records.enum-members", "feature.fail.enum-declaration-errors"]
+
+[[tests]]
+name = "exceptions_context_managers.py"
+result = "Unsupported"
+case_map = "conformance/cases/exceptions_context_managers.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: exceptions-context-managers."
+evidence_cases = ["syntax.try-checked"]
+
+[[tests]]
+name = "generics_base_class.py"
+result = "Partial"
+case_map = "conformance/cases/generics_base_class.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 11 are blocked; primary blocker capability: generics-base-class."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_basic.py"
+result = "Partial"
+case_map = "conformance/cases/generics_basic.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 27 are blocked; primary blocker capability: generics-basic."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_defaults.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_defaults.toml"
+notes = "Case audit: all 13 mandatory scenarios are blocked; primary blocker capability: generics-defaults."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_defaults_referential.py"
+result = "Partial"
+case_map = "conformance/cases/generics_defaults_referential.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 12 are blocked; primary blocker capability: generics-defaults-referential."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_defaults_specialization.py"
+result = "Partial"
+case_map = "conformance/cases/generics_defaults_specialization.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 6 are blocked; primary blocker capability: generics-defaults-specialization."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_mixed_variance_inference.py"
+result = "Partial"
+case_map = "conformance/cases/generics_mixed_variance_inference.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 5 are blocked; primary blocker capability: generics-mixed-variance-inference."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_paramspec_basic.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_paramspec_basic.toml"
+notes = "Case audit: all 15 mandatory scenarios are blocked; primary blocker capability: generics-paramspec."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_paramspec_components.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_paramspec_components.toml"
+notes = "Case audit: all 30 mandatory scenarios are blocked; primary blocker capability: generics-paramspec."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_paramspec_semantics.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_paramspec_semantics.toml"
+notes = "Case audit: all 18 mandatory scenarios are blocked; primary blocker capability: generics-paramspec."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_paramspec_specialization.py"
+result = "Partial"
+case_map = "conformance/cases/generics_paramspec_specialization.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 5 are blocked; primary blocker capability: generics-paramspec."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_paramspec_variance.py"
+result = "Partial"
+case_map = "conformance/cases/generics_paramspec_variance.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 36 are blocked; primary blocker capability: generics-paramspec."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_scoping.py"
+result = "Partial"
+case_map = "conformance/cases/generics_scoping.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 24 are blocked; primary blocker capability: generics-scoping."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_self_advanced.py"
+result = "Partial"
+case_map = "conformance/cases/generics_self_advanced.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: generics-self."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_self_attributes.py"
+result = "Partial"
+case_map = "conformance/cases/generics_self_attributes.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 3 are blocked; primary blocker capability: generics-self."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_self_basic.py"
+result = "Partial"
+case_map = "conformance/cases/generics_self_basic.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 6 are blocked; primary blocker capability: generics-self."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_self_protocols.py"
+result = "Partial"
+case_map = "conformance/cases/generics_self_protocols.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 3 are blocked; primary blocker capability: generics-self."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_self_usage.py"
+result = "Partial"
+case_map = "conformance/cases/generics_self_usage.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 22 are blocked; primary blocker capability: generics-self."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_syntax_compatibility.py"
+result = "Partial"
+case_map = "conformance/cases/generics_syntax_compatibility.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 4 are blocked; primary blocker capability: generics-syntax-compatibility."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_syntax_declarations.py"
+result = "Partial"
+case_map = "conformance/cases/generics_syntax_declarations.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 20 are blocked; primary blocker capability: generics-syntax-declarations."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_syntax_infer_variance.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_syntax_infer_variance.toml"
+notes = "Case audit: all 29 mandatory scenarios are blocked; primary blocker capability: generics-syntax-infer-variance."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_syntax_scoping.py"
+result = "Partial"
+case_map = "conformance/cases/generics_syntax_scoping.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 14 are blocked; primary blocker capability: generics-syntax-scoping."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_type_erasure.py"
+result = "Partial"
+case_map = "conformance/cases/generics_type_erasure.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 6 are blocked; primary blocker capability: generics-type-erasure."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_args.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_args.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 12 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_basic.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_typevartuple_basic.toml"
+notes = "Case audit: all 20 mandatory scenarios are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_callable.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_callable.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_concat.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_concat.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 1 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_overloads.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_overloads.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 1 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_specialization.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_typevartuple_specialization.toml"
+notes = "Case audit: all 8 mandatory scenarios are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_unpack.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_unpack.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_typevartuple_variance.py"
+result = "Partial"
+case_map = "conformance/cases/generics_typevartuple_variance.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 34 are blocked; primary blocker capability: generics-typevartuple."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_upper_bound.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_upper_bound.toml"
+notes = "Case audit: all 8 mandatory scenarios are blocked; primary blocker capability: generics-upper-bound."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_variance.py"
+result = "Unsupported"
+case_map = "conformance/cases/generics_variance.toml"
+notes = "Case audit: all 27 mandatory scenarios are blocked; primary blocker capability: generics-variance."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "generics_variance_inference.py"
+result = "Partial"
+case_map = "conformance/cases/generics_variance_inference.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 33 are blocked; primary blocker capability: generics-variance-inference."
+evidence_cases = ["feature.pass.generic-function"]
+
+[[tests]]
+name = "historical_positional.py"
+result = "Partial"
+case_map = "conformance/cases/historical_positional.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 9 are blocked; primary blocker capability: historical-positional."
+evidence_cases = ["feature.pass.unions"]
+
+[[tests]]
+name = "literals_interactions.py"
+result = "Partial"
+case_map = "conformance/cases/literals_interactions.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 10 are blocked; primary blocker capability: literals."
+evidence_cases = ["feature.pass.literal-types"]
+
+[[tests]]
+name = "literals_literalstring.py"
+result = "Unsupported"
+case_map = "conformance/cases/literals_literalstring.toml"
+notes = "Case audit: all 15 mandatory scenarios are blocked; primary blocker capability: literals."
+evidence_cases = ["feature.pass.literal-types"]
+
+[[tests]]
+name = "literals_parameterizations.py"
+result = "Partial"
+case_map = "conformance/cases/literals_parameterizations.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 8 are blocked; primary blocker capability: literals."
+evidence_cases = ["feature.pass.literal-types"]
+
+[[tests]]
+name = "literals_semantics.py"
+result = "Partial"
+case_map = "conformance/cases/literals_semantics.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 6 are blocked; primary blocker capability: literals."
+evidence_cases = ["feature.pass.literal-types"]
+
+[[tests]]
+name = "namedtuples_define_class.py"
+result = "Partial"
+case_map = "conformance/cases/namedtuples_define_class.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 18 are blocked; primary blocker capability: namedtuple-core."
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+
+[[tests]]
+name = "namedtuples_define_functional.py"
+result = "Unsupported"
+case_map = "conformance/cases/namedtuples_define_functional.toml"
+notes = "Case audit: all 15 mandatory scenarios are blocked; primary blocker capability: namedtuple-core."
+evidence_cases = ["feature.fail.named-tuple-functional"]
+
+[[tests]]
+name = "namedtuples_type_compat.py"
+result = "Partial"
+case_map = "conformance/cases/namedtuples_type_compat.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: namedtuple-core."
+evidence_cases = ["records.namedtuple-construction"]
+
+[[tests]]
+name = "namedtuples_usage.py"
+result = "Partial"
+case_map = "conformance/cases/namedtuples_usage.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 6 are blocked; primary blocker capability: namedtuple-core."
+evidence_cases = ["records.namedtuple-construction", "feature.fail.named-tuple"]
+
+[[tests]]
+name = "narrowing_typeguard.py"
+result = "Partial"
+case_map = "conformance/cases/narrowing_typeguard.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 8 are blocked; primary blocker capability: narrowing."
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+
+[[tests]]
+name = "narrowing_typeis.py"
+result = "Partial"
+case_map = "conformance/cases/narrowing_typeis.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 16 are blocked; primary blocker capability: narrowing."
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+
+[[tests]]
+name = "overloads_basic.py"
+result = "Unsupported"
+case_map = "conformance/cases/overloads_basic.toml"
+notes = "Case audit: all 3 mandatory scenarios are blocked; primary blocker capability: overloads."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "overloads_consistency.py"
+result = "Unsupported"
+case_map = "conformance/cases/overloads_consistency.toml"
+notes = "Case audit: all 9 mandatory scenarios are blocked; primary blocker capability: overloads."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "overloads_definitions.py"
+result = "Unsupported"
+case_map = "conformance/cases/overloads_definitions.toml"
+notes = "Case audit: all 47 mandatory scenarios are blocked; primary blocker capability: overloads."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "overloads_evaluation.py"
+result = "Unsupported"
+case_map = "conformance/cases/overloads_evaluation.toml"
+notes = "Case audit: all 9 mandatory scenarios are blocked; primary blocker capability: overloads."
+evidence_cases = ["feature.fail.decorator"]
+
+[[tests]]
+name = "protocols_class_objects.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_class_objects.toml"
+notes = "Case audit: all 13 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_definition.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_definition.toml"
+notes = "Case audit: all 16 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_explicit.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_explicit.toml"
+notes = "Case audit: all 13 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_generic.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_generic.toml"
+notes = "Case audit: all 12 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_merging.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_merging.toml"
+notes = "Case audit: all 6 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_modules.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_modules.toml"
+notes = "Case audit: all 4 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["conformance.protocols-modules-main"]
+
+[[tests]]
+name = "protocols_recursive.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_recursive.toml"
+notes = "Case audit: all 2 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance", "aliases.productive-recursion"]
+
+[[tests]]
+name = "protocols_runtime_checkable.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_runtime_checkable.toml"
+notes = "Case audit: all 13 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_self.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_self.toml"
+notes = "Case audit: all 2 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_subtyping.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_subtyping.toml"
+notes = "Case audit: all 11 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "protocols_variance.py"
+result = "Pass"
+case_map = "conformance/cases/protocols_variance.toml"
+notes = "Case audit: all 15 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["protocols.structural-conformance"]
+
+[[tests]]
+name = "qualifiers_annotated.py"
+result = "Partial"
+case_map = "conformance/cases/qualifiers_annotated.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 10 are blocked; primary blocker capability: qualifiers-annotated."
+evidence_cases = ["types.resolved-annotations"]
+
+[[tests]]
+name = "qualifiers_final_annotation.py"
+result = "Partial"
+case_map = "conformance/cases/qualifiers_final_annotation.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 49 are blocked; primary blocker capability: qualifiers-final-annotation."
+evidence_cases = ["types.resolved-annotations"]
+
+[[tests]]
+name = "qualifiers_final_decorator.py"
+result = "Unsupported"
+case_map = "conformance/cases/qualifiers_final_decorator.toml"
+notes = "Case audit: all 27 mandatory scenarios are blocked; primary blocker capability: qualifiers-final-decorator."
+evidence_cases = ["types.resolved-annotations"]
+
+[[tests]]
+name = "specialtypes_any.py"
+result = "Unsupported"
+case_map = "conformance/cases/specialtypes_any.toml"
+notes = "Case audit: all 1 mandatory scenarios are blocked; primary blocker capability: specialtypes-any."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "specialtypes_never.py"
+result = "Partial"
+case_map = "conformance/cases/specialtypes_never.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 5 are blocked; primary blocker capability: specialtypes-never."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "specialtypes_none.py"
+result = "Partial"
+case_map = "conformance/cases/specialtypes_none.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 5 are blocked; primary blocker capability: specialtypes-none."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "specialtypes_promotions.py"
+result = "Partial"
+case_map = "conformance/cases/specialtypes_promotions.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 2 are blocked; primary blocker capability: specialtypes-promotions."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "specialtypes_sentinels.py"
+result = "Unsupported"
+case_map = "conformance/cases/specialtypes_sentinels.toml"
+notes = "Case audit: all 7 mandatory scenarios are blocked; primary blocker capability: specialtypes-sentinels."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "specialtypes_type.py"
+result = "Unsupported"
+case_map = "conformance/cases/specialtypes_type.toml"
+notes = "Case audit: all 13 mandatory scenarios are blocked; primary blocker capability: specialtypes-type."
+evidence_cases = ["feature.pass.never-noreturn"]
+
+[[tests]]
+name = "tuples_type_compat.py"
+result = "Partial"
+case_map = "conformance/cases/tuples_type_compat.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 39 are blocked; primary blocker capability: tuples-type-compat."
+evidence_cases = ["tuples.product"]
+
+[[tests]]
+name = "tuples_type_form.py"
+result = "Partial"
+case_map = "conformance/cases/tuples_type_form.toml"
+notes = "Case audit: 1 mandatory scenario is covered and 9 are blocked; primary blocker capability: tuples-type-form."
+evidence_cases = ["tuples.product"]
+
+[[tests]]
+name = "tuples_unpacked.py"
+result = "Unsupported"
+case_map = "conformance/cases/tuples_unpacked.toml"
+notes = "Case audit: all 8 mandatory scenarios are blocked; primary blocker capability: tuples-unpacked."
+evidence_cases = ["tuples.product"]
+
+[[tests]]
+name = "typeddicts_alt_syntax.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_alt_syntax.toml"
+notes = "Case audit: all 10 mandatory scenarios are blocked; primary blocker capability: typeddict-functional."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_class_syntax.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_class_syntax.toml"
+notes = "Case audit: all 13 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["typeddict.required-shape", "typeddict.shape-errors"]
+
+[[tests]]
+name = "typeddicts_extra_items.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_extra_items.toml"
+notes = "Case audit: all 54 mandatory scenarios are blocked; primary blocker capability: typeddict-extra-items."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_final.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_final.toml"
+notes = "Case audit: all 1 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_inheritance.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_inheritance.toml"
+notes = "Case audit: all 7 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_operations.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_operations.toml"
+notes = "Case audit: all 18 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["typeddict.required-shape", "typeddict.shape-errors"]
+
+[[tests]]
+name = "typeddicts_readonly.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_readonly.toml"
+notes = "Case audit: all 8 mandatory scenarios are blocked; primary blocker capability: typeddict-readonly."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_readonly_consistency.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_readonly_consistency.toml"
+notes = "Case audit: all 8 mandatory scenarios are blocked; primary blocker capability: typeddict-readonly."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_readonly_inheritance.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_readonly_inheritance.toml"
+notes = "Case audit: all 18 mandatory scenarios are blocked; primary blocker capability: typeddict-readonly."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_readonly_kwargs.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_readonly_kwargs.toml"
+notes = "Case audit: all 3 mandatory scenarios are blocked; primary blocker capability: typeddict-readonly."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_readonly_update.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeddicts_readonly_update.toml"
+notes = "Case audit: all 3 mandatory scenarios are blocked; primary blocker capability: typeddict-readonly."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_required.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_required.toml"
+notes = "Case audit: all 7 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["feature.fail.bad-typing-name"]
+
+[[tests]]
+name = "typeddicts_type_consistency.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_type_consistency.toml"
+notes = "Case audit: all 17 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["typeddict.required-shape"]
+
+[[tests]]
+name = "typeddicts_usage.py"
+result = "Pass"
+case_map = "conformance/cases/typeddicts_usage.toml"
+notes = "Case audit: all 8 mandatory scenarios are covered; no mandatory blockers remain."
+evidence_cases = ["typeddict.required-shape", "typeddict.shape-errors"]
+
+[[tests]]
+name = "typeforms_typeform.py"
+result = "Unsupported"
+case_map = "conformance/cases/typeforms_typeform.toml"
+notes = "Case audit: all 14 mandatory scenarios are blocked; primary blocker capability: typeforms-typeform."
+evidence_cases = ["feature.fail.bad-typing-name"]

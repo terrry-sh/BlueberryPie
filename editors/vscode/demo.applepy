@@ -1,0 +1,79 @@
+# ApplePie demo: statically checked Python.
+# Every value below is fully typed; try hovering names and editing types to
+# see live diagnostics.
+
+from typing import Protocol
+
+class Greeter(Protocol):
+    greeting: str
+
+    def message(self) -> str:
+        return ""
+
+class World:
+    greeting: str
+
+    def __init__(self) -> None:
+        self.greeting = "hello"
+
+    def message(self) -> str:
+        return self.greeting + "!"
+
+def announce(g: Greeter) -> str:
+    return g.message()
+
+def announce2(g: Greeter) -> str:
+    return g.message()
+
+class Box[T]:
+    value: T
+
+    def __init__(self, value: T) -> None:
+        self.value = value
+
+    def get(self) -> T:
+        return self.value
+
+class Holder[T](Protocol):
+    value: T
+
+    def get(self) -> T:
+        return self.value
+
+class Readable(Protocol):
+    def read(self) -> int:
+        return 0
+
+class Seekable(Readable, Protocol):
+    def seek(self, pos: int) -> None:
+        return None
+
+def first[T](xs: list[T]) -> T:
+    return xs[0]
+
+word: Box[str] = Box("hello")
+held: Holder[str] = word
+shout: str = held.get() + "!"
+smallest: int = first([3, 1, 2])
+
+class Source:
+    def read(self) -> int:
+        return 0
+
+    def seek(self, pos: int) -> None:
+        return None
+
+stream: Seekable = Source()
+count: int = stream.read()
+stream.seek(0)
+
+def double(x: int) -> int:
+    return x * 2
+
+numbers: list[int] = [1, 2, 3]
+total: int = 0
+for n in numbers:
+    total = total + n
+
+scaled: int = double(total)
+print(announce(World()), scaled, shout, smallest)

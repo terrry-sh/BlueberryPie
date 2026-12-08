@@ -1,0 +1,7 @@
+print(1 + 2.5)
+print(3 * 0.5)
+print(7 / 2)
+print(4 / 2)
+print(10 - 2.5)
+print(1 / 3)
+print(2.5 + 2.5)

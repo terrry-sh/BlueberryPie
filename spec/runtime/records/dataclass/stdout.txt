@@ -1,0 +1,3 @@
+Employee(name='Ada', employee_id=7, active=True)
+Grace True
+Employee(name='Lin', employee_id=8, active=False)

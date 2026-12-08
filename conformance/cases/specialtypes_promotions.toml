@@ -1,0 +1,36 @@
+schema = 1
+file = "specialtypes_promotions.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "d777172fe2f2c6c22f46d813f451f781e791835899181e576dc9ff96ed40ee3c"
+source_lines = 16
+
+[[cases]]
+id = "lines-1-12"
+line_start = 1
+line_end = 12
+expectation = "accept"
+capability = "specialtypes-promotions"
+outcome = "covered"
+evidence_cases = ["conformance.specialtypes-promotions"]
+
+[[cases]]
+id = "lines-13-13"
+line_start = 13
+line_end = 13
+expectation = "error"
+capability = "specialtypes-promotions"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-14-16"
+line_start = 14
+line_end = 16
+expectation = "accept"
+capability = "specialtypes-promotions"
+outcome = "gap"
+evidence_cases = ["feature.pass.never-noreturn"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"

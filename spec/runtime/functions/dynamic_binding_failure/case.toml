@@ -1,0 +1,12 @@
+schema = 1
+id = "functions.dynamic_binding_failure"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["functions"]
+
+[exception]
+class = "TypeError"
+line = 5

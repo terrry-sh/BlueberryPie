@@ -1,0 +1,14 @@
+schema = 1
+file = "typeddicts_final.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "abf87827e6b530f5cfd421756b739221e3ecabc3c6e863fd9ef3db7c4497baa4"
+source_lines = 26
+
+[[cases]]
+id = "lines-1-26"
+line_start = 1
+line_end = 26
+expectation = "accept"
+capability = "typeddict-core"
+outcome = "covered"
+evidence_cases = ["conformance.typeddicts-closure", "conformance.typeddicts-closure-errors", "conformance.typeddicts-excluded-forms", "conformance.typeddicts-functional-excluded"]

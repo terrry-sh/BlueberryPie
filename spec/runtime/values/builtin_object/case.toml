@@ -1,0 +1,21 @@
+schema = 1
+id = "values.builtin_object"
+milestone = 67
+state = "known_gap"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["values", "audit", "objects"]
+
+[gap]
+owner = "M67"
+reason = "The checker admits object construction, but compiler runtime-name preflight rejects the builtin before prefix effects."
+resolution = "Implement the admitted object value/construction contract and match the unchanged Python result on both targets."
+
+[gap.observed]
+outcome = "capability_error"
+stdout = "observed_stdout.txt"
+
+[gap.observed.capability]
+feature = "runtime value for this name"
+line = 2

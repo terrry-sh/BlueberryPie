@@ -1,0 +1,8 @@
+schema = 1
+id = "collections.dict_variants"
+milestone = 62
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["collections"]

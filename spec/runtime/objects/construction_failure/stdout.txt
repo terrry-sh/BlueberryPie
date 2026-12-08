@@ -1,0 +1,4 @@
+init -1
+caught
+init 4
+4

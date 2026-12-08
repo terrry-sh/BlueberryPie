@@ -1,0 +1,10 @@
+enter 1
+enter 2
+body 1 2
+exit 2 False False
+exit 1 True True
+after
+enter 1
+enter 3
+exit 1 False False
+caught entry

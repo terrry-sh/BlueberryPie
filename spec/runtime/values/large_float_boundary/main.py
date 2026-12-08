@@ -1,0 +1,5 @@
+large: int = 9223372036854775807 + 1
+nearby: int = large + 1
+print(large == 9223372036854775808.0)
+print(nearby == 9223372036854775808.0)
+print(nearby > 9223372036854775808.0)

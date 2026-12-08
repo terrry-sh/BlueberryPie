@@ -1,0 +1,9 @@
+schema = 1
+id = "scenarios.aggregation"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["scenarios", "aggregation", "collections"]
+supplements = ["forced_gc"]

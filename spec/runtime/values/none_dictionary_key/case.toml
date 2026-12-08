@@ -1,0 +1,21 @@
+schema = 1
+id = "values.none_dictionary_key"
+milestone = 67
+state = "known_gap"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["values", "audit"]
+
+[gap]
+owner = "M67"
+reason = "The VM rejects None dictionary keys even though the checker admits them and Python hashes None."
+resolution = "Match the reviewed Python result on host and simulator, then promote this unchanged desired golden."
+
+[gap.observed]
+outcome = "runtime_error"
+stdout = "observed_stdout.txt"
+
+[gap.observed.exception]
+class = "TypeError"
+line = 1

@@ -1,0 +1,102 @@
+schema = 1
+file = "narrowing_typeguard.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "ef5f3cbdcdd934e51877c704c4e100fa8fc15b3b976ce65dd88c9579e6127509"
+source_lines = 167
+
+[[cases]]
+id = "lines-1-101"
+line_start = 1
+line_end = 101
+expectation = "accept"
+capability = "narrowing"
+outcome = "covered"
+evidence_cases = ["conformance.narrowing-typeguard"]
+
+[[cases]]
+id = "lines-102-102"
+line_start = 102
+line_end = 102
+expectation = "error"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-103-106"
+line_start = 103
+line_end = 106
+expectation = "accept"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-107-107"
+line_start = 107
+line_end = 107
+expectation = "error"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-108-127"
+line_start = 108
+line_end = 127
+expectation = "accept"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-128-128"
+line_start = 128
+line_end = 128
+expectation = "error"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-129-147"
+line_start = 129
+line_end = 147
+expectation = "accept"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-148-148"
+line_start = 148
+line_end = 148
+expectation = "error"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-149-167"
+line_start = 149
+line_end = 167
+expectation = "accept"
+capability = "narrowing"
+outcome = "gap"
+evidence_cases = ["feature.pass.compound-condition-narrowing", "feature.pass.advanced-place-narrowing"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

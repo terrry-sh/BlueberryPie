@@ -1,0 +1,69 @@
+schema = 1
+file = "generics_paramspec_specialization.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "cf21f4a2b6abb7bc3cd95ef1ecdfcc110a2311b0a23a5a24e84115457bac8629"
+source_lines = 61
+
+[[cases]]
+id = "lines-1-43"
+line_start = 1
+line_end = 43
+expectation = "accept"
+capability = "generics-paramspec"
+outcome = "covered"
+evidence_cases = ["conformance.generics-paramspec-specialization"]
+
+[[cases]]
+id = "lines-44-44"
+line_start = 44
+line_end = 44
+expectation = "error"
+capability = "generics-paramspec"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-45-53"
+line_start = 45
+line_end = 53
+expectation = "accept"
+capability = "generics-paramspec"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-54-55"
+line_start = 54
+line_end = 55
+expectation = "error"
+capability = "generics-paramspec"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-56-59"
+line_start = 56
+line_end = 59
+expectation = "accept"
+capability = "generics-paramspec"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"
+
+[[cases]]
+id = "lines-60-61"
+line_start = 60
+line_end = 61
+expectation = "error"
+capability = "generics-paramspec"
+outcome = "gap"
+evidence_cases = ["feature.pass.generic-function"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1011"

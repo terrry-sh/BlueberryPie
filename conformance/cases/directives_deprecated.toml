@@ -1,0 +1,260 @@
+schema = 1
+file = "directives_deprecated.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "1862063c51c98a4fb69f63bd0e32847bb2c5c75357a8c73219eb5c1aef6d9384"
+source_lines = 120
+
+[[cases]]
+id = "lines-1-17"
+line_start = 1
+line_end = 17
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-18-18"
+line_start = 18
+line_end = 18
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-19-23"
+line_start = 19
+line_end = 23
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-24-25"
+line_start = 24
+line_end = 25
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-26-29"
+line_start = 26
+line_end = 29
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-30-30"
+line_start = 30
+line_end = 30
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-31-33"
+line_start = 31
+line_end = 33
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-34-34"
+line_start = 34
+line_end = 34
+expectation = "optional_error"
+capability = "directives-deprecated"
+outcome = "optional"
+
+[[cases]]
+id = "lines-35-40"
+line_start = 35
+line_end = 40
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-41-42"
+line_start = 41
+line_end = 42
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-43-43"
+line_start = 43
+line_end = 43
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-44-44"
+line_start = 44
+line_end = 44
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-45-46"
+line_start = 45
+line_end = 46
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-47-48"
+line_start = 47
+line_end = 48
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-49-57"
+line_start = 49
+line_end = 57
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-58-58"
+line_start = 58
+line_end = 58
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-59-68"
+line_start = 59
+line_end = 68
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-69-69"
+line_start = 69
+line_end = 69
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-70-89"
+line_start = 70
+line_end = 89
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-90-90"
+line_start = 90
+line_end = 90
+expectation = "optional_error"
+capability = "directives-deprecated"
+outcome = "optional"
+
+[[cases]]
+id = "lines-91-97"
+line_start = 91
+line_end = 97
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-98-98"
+line_start = 98
+line_end = 98
+expectation = "error"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-99-119"
+line_start = 99
+line_end = 119
+expectation = "accept"
+capability = "directives-deprecated"
+outcome = "gap"
+evidence_cases = ["types.any-rejected"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1006"
+
+[[cases]]
+id = "lines-120-120"
+line_start = 120
+line_end = 120
+expectation = "optional_error"
+capability = "directives-deprecated"
+outcome = "optional"

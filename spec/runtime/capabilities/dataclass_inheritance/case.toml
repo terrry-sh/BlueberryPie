@@ -1,0 +1,8 @@
+schema = 1
+id = "capabilities.dataclass_inheritance"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["capabilities", "dataclass"]

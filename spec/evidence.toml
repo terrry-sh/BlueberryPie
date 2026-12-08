@@ -1,0 +1,3362 @@
+[[cases]]
+id = "narrowing.verified-builtin"
+path = "crates/applepie-checker/tests/features/pass/advanced_narrowing.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NARROW-001"]
+
+[[cases]]
+id = "narrowing.unverified-body"
+path = "crates/applepie-checker/tests/features/fail/unverified_predicate.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-NARROW-001"]
+
+[[cases.diagnostics]]
+code = "AP1014"
+range = "def"
+context = "def is_int(value: int | str) -> TypeIs[int]:"
+rule = "AP-RULE-NARROW-001"
+
+[[cases]]
+id = "flow.scalar-copy"
+path = "spec/semantic/aliased_mutation_scalar_copy.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "success"
+rules = ["AP-RULE-FLOW-001"]
+
+[[cases]]
+id = "typeddict.union-tag"
+path = "crates/applepie-checker/tests/features/pass/typed_dict_union_tag.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-UNION-001"]
+
+[[cases]]
+id = "callable.generic-transform"
+path = "crates/applepie-checker/tests/features/pass/generic_callable_transform.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-GENERIC-001"]
+
+[[cases]]
+id = "callable.generic-mismatch"
+path = "crates/applepie-checker/tests/features/fail/generic_callable_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-GENERIC-001"]
+
+[[cases.diagnostics]]
+code = "AP2032"
+range = "("
+context = "bad: list[int] = transform([1, 2], length)"
+rule = "AP-RULE-CALL-GENERIC-001"
+
+[[cases]]
+id = "typeddict.union-missing-key"
+path = "crates/applepie-checker/tests/features/fail/typed_dict_union_missing_key.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-UNION-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "["
+context = "return item[\"only_left\"]"
+rule = "AP-RULE-TDICT-UNION-001"
+
+[[cases]]
+id = "flow.aliased-call"
+path = "spec/semantic/aliased_mutation_failure.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "raises:TypeError"
+rules = ["AP-RULE-FLOW-001"]
+
+[[cases.diagnostics]]
+code = "AP2050"
+range = "+"
+context = "return box.value + 1"
+rule = "AP-RULE-FLOW-001"
+
+[[cases]]
+id = "types.resolved-annotations"
+path = "crates/applepie-checker/tests/features/pass/annotated_types.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TYPE-ANY-001", "AP-RULE-ANNOTATED-001"]
+
+[[cases]]
+id = "types.any-rejected"
+path = "crates/applepie-checker/tests/features/fail/any_use.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TYPE-ANY-001"]
+
+[[cases.diagnostics]]
+code = "AP1006"
+range = "Any"
+context = "x: Any = 5"
+rule = "AP-RULE-TYPE-ANY-001"
+
+[[cases]]
+id = "aliases.productive-recursion"
+path = "crates/applepie-checker/tests/features/pass/recursive_alias.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-REC-001"]
+
+[[cases]]
+id = "aliases.nonproductive-cycle"
+path = "crates/applepie-checker/tests/features/fail/recursive_alias_cycle.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-REC-001"]
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "type"
+context = "type Left = Right"
+rule = "AP-RULE-ALIAS-REC-001"
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "type"
+context = "type Right = Left"
+rule = "AP-RULE-ALIAS-REC-001"
+
+[[cases]]
+id = "calls.keyword-binding"
+path = "crates/applepie-checker/tests/features/pass/call_signature_keywords.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-BIND-001"]
+
+[[cases]]
+id = "calls.duplicate-binding"
+path = "crates/applepie-checker/tests/features/fail/call_duplicate_binding.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-BIND-001"]
+
+[[cases.diagnostics]]
+code = "AP2030"
+range = "x"
+context = "f(1, x=2)"
+rule = "AP-RULE-CALL-BIND-001"
+
+[[cases]]
+id = "narrowing.none-check"
+path = "crates/applepie-checker/tests/features/pass/none_narrowing.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NARROW-NONE-001"]
+
+[[cases.types]]
+context = "return v"
+context_occurrence = 1
+range = "v"
+display = "int"
+
+[[cases]]
+id = "narrowing.optional-arithmetic"
+path = "crates/applepie-checker/tests/features/fail/arithmetic_on_optional.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-NARROW-NONE-001"]
+
+[[cases.diagnostics]]
+code = "AP2050"
+range = "+"
+context = "y: int = maybe + 1"
+rule = "AP-RULE-NARROW-NONE-001"
+
+[[cases]]
+id = "protocols.structural-conformance"
+path = "crates/applepie-checker/tests/features/pass/protocol_conformance.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-PROTOCOL-STRUCT-001"]
+
+[[cases]]
+id = "protocols.missing-member"
+path = "crates/applepie-checker/tests/features/fail/protocol_missing_member.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-PROTOCOL-STRUCT-001"]
+
+[[cases.diagnostics]]
+code = "AP2101"
+range = "class"
+context = "class C(P):"
+rule = "AP-RULE-PROTOCOL-STRUCT-001"
+
+[[cases]]
+id = "fields.definite-initialization"
+path = "crates/applepie-checker/tests/features/pass/field_init.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-FIELD-INIT-001"]
+
+[[cases]]
+id = "fields.missing-initialization"
+path = "crates/applepie-checker/tests/features/fail/field_not_initialized.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-FIELD-INIT-001"]
+
+[[cases.diagnostics]]
+code = "AP2201"
+range = "def"
+context = "def __init__(self, v: int) -> None:"
+rule = "AP-RULE-FIELD-INIT-001"
+
+[[cases]]
+id = "imports.typing-surface"
+path = "crates/applepie-checker/tests/features/pass/imports_typing.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-IMPORT-STATIC-001"]
+
+[[cases]]
+id = "imports.unresolved-module"
+path = "crates/applepie-checker/tests/features/fail/unresolved_import.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-IMPORT-STATIC-001"]
+
+[[cases.diagnostics]]
+code = "AP3001"
+range = "import"
+context = "import unknown_lib"
+rule = "AP-RULE-IMPORT-STATIC-001"
+
+[[cases]]
+id = "generics.class-flow"
+path = "crates/applepie-checker/tests/features/pass/generic_class.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-INVAR-001"]
+
+[[cases]]
+id = "generics.invariant-reassignment"
+path = "crates/applepie-checker/tests/features/fail/generic_invariance.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-INVAR-001"]
+
+[[cases.diagnostics]]
+code = "AP2011"
+range = "b"
+context = "b = c"
+rule = "AP-RULE-GENERIC-INVAR-001"
+
+[[cases]]
+id = "annotations.resolved-name"
+path = "crates/applepie-checker/tests/features/pass/annotations.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = [
+  "AP-RULE-ANNOT-RESOLVE-001",
+  "AP-RULE-ANNOT-PARAM-001",
+  "AP-RULE-TYPE-ASSIGN-001",
+]
+
+[[cases]]
+id = "annotations.unknown-name"
+path = "crates/applepie-checker/tests/features/fail/unknown_annotation.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ANNOT-RESOLVE-001"]
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "x"
+context = "x: Mystery = 1"
+rule = "AP-RULE-ANNOT-RESOLVE-001"
+
+[[cases]]
+id = "literals.equality-narrowing"
+path = "crates/applepie-checker/tests/features/pass/literal_equality_narrowing.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-LITERAL-001"]
+
+[[cases]]
+id = "literals.call-mismatch"
+path = "crates/applepie-checker/tests/features/fail/literal_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-LITERAL-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "\"medium\""
+context = "set_mode(\"medium\")"
+rule = "AP-RULE-LITERAL-001"
+
+[[cases]]
+id = "protocols.generic-conformance"
+path = "crates/applepie-checker/tests/features/pass/generic_protocol.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-PROTOCOL-001"]
+
+[[cases]]
+id = "protocols.generic-mismatch"
+path = "crates/applepie-checker/tests/features/fail/generic_protocol_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-PROTOCOL-001"]
+
+[[cases.diagnostics]]
+code = "AP2101"
+range = "class"
+context = "class Missing(Container[int]):"
+rule = "AP-RULE-GENERIC-PROTOCOL-001"
+
+[[cases.diagnostics]]
+code = "AP2102"
+range = "class"
+context = "class Wrong(Container[int]):"
+rule = "AP-RULE-GENERIC-PROTOCOL-001"
+
+[[cases]]
+id = "protocols.inheritance"
+path = "crates/applepie-checker/tests/features/pass/protocol_inheritance.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-PROTOCOL-INHERIT-001"]
+
+[[cases]]
+id = "protocols.override-mismatch"
+path = "crates/applepie-checker/tests/features/fail/protocol_override_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-PROTOCOL-INHERIT-001"]
+
+[[cases.diagnostics]]
+code = "AP2102"
+range = "class"
+context = "class BadSeek(Readable, Protocol):"
+rule = "AP-RULE-PROTOCOL-INHERIT-001"
+
+[[cases]]
+id = "mutation.final-initialization"
+path = "crates/applepie-checker/tests/features/pass/final_fields.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-FINAL-001"]
+
+[[cases]]
+id = "mutation.final-reassignment"
+path = "crates/applepie-checker/tests/features/fail/final_variable_reassign.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-FINAL-001"]
+
+[[cases.diagnostics]]
+code = "AP2041"
+range = "limit"
+context = "limit = 20"
+rule = "AP-RULE-FINAL-001"
+
+[[cases]]
+id = "records.dataclass-construction"
+path = "crates/applepie-checker/tests/features/pass/dataclass.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-DATACLASS-001"]
+
+[[cases]]
+id = "records.dataclass-missing-argument"
+path = "spec/cases/dataclass_missing_argument.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DATACLASS-001"]
+
+[[cases.diagnostics]]
+code = "AP2030"
+range = "("
+context = "Point()"
+rule = "AP-RULE-DATACLASS-001"
+
+[[cases]]
+id = "records.enum-members"
+path = "crates/applepie-checker/tests/features/pass/enum_member_types.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ENUM-001"]
+
+[[cases]]
+id = "records.enum-missing-member"
+path = "spec/cases/enum_missing_member.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ENUM-001"]
+
+[[cases.diagnostics]]
+code = "AP2040"
+range = "."
+context = "missing: Color = Color.MISSING"
+rule = "AP-RULE-ENUM-001"
+
+[[cases]]
+id = "records.namedtuple-construction"
+path = "crates/applepie-checker/tests/features/pass/named_tuple.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NAMEDTUPLE-001"]
+
+[[cases]]
+id = "records.namedtuple-missing-argument"
+path = "spec/cases/namedtuple_missing_argument.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-NAMEDTUPLE-001"]
+
+[[cases.diagnostics]]
+code = "AP2030"
+range = "("
+context = "bad: Pair = Pair(1)"
+rule = "AP-RULE-NAMEDTUPLE-001"
+
+[[cases]]
+id = "syntax.literal-forms"
+path = "crates/applepie-checker/tests/features/pass/literal_forms.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-BASE-001"]
+
+[[cases]]
+id = "syntax.invalid-assignment"
+path = "crates/applepie-checker/tests/features/fail/parse_error.py"
+profiles = ["3.15"]
+python_validity = "invalid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-BASE-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "\n"
+context = "x: int =\n"
+rule = "AP-RULE-SYNTAX-BASE-001"
+
+[[cases]]
+id = "syntax.fstring-format-excluded"
+path = "crates/applepie-checker/tests/features/fail/fstring.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "f\"hello {name:>8}\""
+context = "msg: str = f\"hello {name:>8}\""
+rule = "AP-RULE-SYNTAX-FSTRING-001"
+
+[[cases]]
+id = "syntax.fstring-checked"
+path = "crates/applepie-checker/tests/features/pass/fstring.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+
+[[cases]]
+id = "syntax.fstring-expression"
+path = "crates/applepie-checker/tests/features/pass/fstring_expression.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+
+[[cases]]
+id = "syntax.fstring-conversions"
+path = "crates/applepie-checker/tests/features/pass/fstring_conversions.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+
+[[cases]]
+id = "syntax.fstring-conversion-type"
+path = "crates/applepie-checker/tests/features/fail/fstring_conversion_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+
+[[cases.diagnostics]]
+code = "AP2050"
+range = "f\"{number!r}\""
+context = "message: str = f\"{number!r}\""
+rule = "AP-RULE-SYNTAX-FSTRING-001"
+
+[[cases]]
+id = "syntax.fstring-expression-type"
+path = "crates/applepie-checker/tests/features/fail/fstring_expression_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-FSTRING-001"]
+[[cases.diagnostics]]
+code = "AP2050"
+range = "f\"number={number + 1}\""
+context = "message: str = f\"number={number + 1}\""
+rule = "AP-RULE-SYNTAX-FSTRING-001"
+
+[[cases]]
+id = "syntax.typeddict-functional-excluded"
+path = "crates/applepie-checker/tests/features/fail/typeddict_functional.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-FUNCTIONAL-001"]
+
+[[cases.diagnostics]]
+code = "AP1009"
+range = "("
+context = "TypedDict("
+rule = "AP-RULE-TDICT-FUNCTIONAL-001"
+
+[[cases]]
+id = "syntax.typeddict-functional-qualified-excluded"
+path = "crates/applepie-checker/tests/features/fail/typeddict_functional_qualified.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-FUNCTIONAL-001"]
+[[cases.diagnostics]]
+code = "AP1009"
+range = "("
+context = "typing.TypedDict("
+rule = "AP-RULE-TDICT-FUNCTIONAL-001"
+
+[[cases]]
+id = "syntax.typeddict-functional-alias-excluded"
+path = "crates/applepie-checker/tests/features/fail/typeddict_functional_alias.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-FUNCTIONAL-001"]
+[[cases.diagnostics]]
+code = "AP1009"
+range = "("
+context = "TD("
+rule = "AP-RULE-TDICT-FUNCTIONAL-001"
+
+[[cases]]
+id = "calls.finite-expansion"
+path = "crates/applepie-checker/tests/features/pass/call_expansion.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-EXPAND-001"]
+
+[[cases]]
+id = "calls.unknown-expansion"
+path = "crates/applepie-checker/tests/features/fail/star_call.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-EXPAND-001"]
+
+[[cases.diagnostics]]
+code = "AP1013"
+range = "*"
+range_occurrence = 1
+context = "print(add(**named))"
+rule = "AP-RULE-CALL-EXPAND-001"
+
+[[cases]]
+id = "calls.typed-variadics"
+path = "crates/applepie-checker/tests/features/pass/call_signature_variadics.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-VARIADIC-001"]
+
+[[cases]]
+id = "calls.variadic-item-mismatch"
+path = "crates/applepie-checker/tests/features/fail/call_variadic_item_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-VARIADIC-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "\"bad\""
+context = "f(1, \"bad\")"
+rule = "AP-RULE-CALL-VARIADIC-001"
+
+[[cases]]
+id = "calls.callable-assignment"
+path = "crates/applepie-checker/tests/features/pass/callable_params.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-VARIANCE-001"]
+
+[[cases.types]]
+context = "adder: Callable[[int], int] = lambda x: x + 1"
+range = "x"
+range_occurrence = 1
+display = "int"
+
+[[cases]]
+id = "calls.callable-variance-mismatch"
+path = "crates/applepie-checker/tests/features/fail/callable_param_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-VARIANCE-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "bad"
+context = "bad: Callable[[str], int] = twice"
+rule = "AP-RULE-CALL-VARIANCE-001"
+
+[[cases]]
+id = "calls.gradual-callable-excluded"
+path = "crates/applepie-checker/tests/features/fail/callable_ellipsis.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CALL-GRADUAL-001"]
+
+[[cases.diagnostics]]
+code = "AP1009"
+range = "..."
+context = "handler: Callable[..., int]"
+rule = "AP-RULE-CALL-GRADUAL-001"
+
+[[cases]]
+id = "inference.specific-variable"
+path = "crates/applepie-checker/tests/features/pass/inference.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-INFER-VAR-001"]
+
+[[cases]]
+id = "inference.ambiguous-variable"
+path = "crates/applepie-checker/tests/features/fail/ambiguous_inference.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-INFER-VAR-001"]
+
+[[cases.diagnostics]]
+code = "AP2012"
+range = "value"
+context = "value = 1 if True else \"s\""
+rule = "AP-RULE-INFER-VAR-001"
+
+[[cases]]
+id = "inference.specific-return"
+path = "crates/applepie-checker/tests/features/pass/return_inference.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-INFER-RETURN-001"]
+
+[[cases]]
+id = "inference.ambiguous-return"
+path = "crates/applepie-checker/tests/features/fail/ambiguous_return_inference.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-INFER-RETURN-001"]
+
+[[cases.diagnostics]]
+code = "AP2022"
+range = "def"
+context = "def classify(x: int):"
+rule = "AP-RULE-INFER-RETURN-001"
+
+[[cases]]
+id = "fields.annotated-default"
+path = "crates/applepie-checker/tests/features/pass/class_field_default.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-FIELD-ANNOT-001"]
+
+[[cases]]
+id = "fields.unannotated"
+path = "crates/applepie-checker/tests/features/fail/unannotated_class_field.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-FIELD-ANNOT-001"]
+
+[[cases.diagnostics]]
+code = "AP1005"
+range = "value"
+context = "    value = 5"
+rule = "AP-RULE-FIELD-ANNOT-001"
+
+[[cases]]
+id = "generics.bounds-defaults"
+path = "crates/applepie-checker/tests/features/pass/generic_advanced.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-BOUND-001"]
+
+[[cases]]
+id = "generics.bound-mismatch"
+path = "crates/applepie-checker/tests/features/fail/generic_bound_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-GENERIC-BOUND-001"]
+
+[[cases.diagnostics]]
+code = "AP2032"
+range = "("
+context = "numeric(\"not numeric\")"
+rule = "AP-RULE-GENERIC-BOUND-001"
+
+[[cases]]
+id = "mutation.declared-field-write"
+path = "crates/applepie-checker/tests/features/pass/instance_field_write.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-MUTATION-STATIC-001"]
+
+[[cases]]
+id = "mutation.dynamic-attribute"
+path = "crates/applepie-checker/tests/features/fail/dynamic_attr_mutation.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-MUTATION-STATIC-001"]
+
+[[cases.diagnostics]]
+code = "AP1007"
+range = "("
+context = "        setattr(self, \"x\", 1)"
+rule = "AP-RULE-MUTATION-STATIC-001"
+
+[[cases]]
+id = "annotations.unannotated-parameter"
+path = "crates/applepie-checker/tests/features/fail/unannotated_params.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ANNOT-PARAM-001"]
+
+[[cases.diagnostics]]
+code = "AP1002"
+range = "x"
+context = "def f(x):"
+rule = "AP-RULE-ANNOT-PARAM-001"
+
+[[cases]]
+id = "imports.star-excluded"
+path = "crates/applepie-checker/tests/features/fail/star_import.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-IMPORT-STATIC-001"]
+
+[[cases.diagnostics]]
+code = "AP1008"
+range = "from"
+context = "from typing import *"
+rule = "AP-RULE-IMPORT-STATIC-001"
+
+[[cases]]
+id = "semantics.verified-guard"
+path = "spec/semantic/guard_predicate.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:42\n"
+rules = ["AP-RULE-NARROW-001"]
+
+[[cases]]
+id = "semantics.dataclass-construction"
+path = "spec/semantic/dataclass_construction.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:5\n"
+rules = ["AP-RULE-DATACLASS-001"]
+
+[[cases]]
+id = "semantics.local-import"
+path = "spec/semantic/import_project/main.py"
+sources = [
+  "spec/semantic/import_project/main.py",
+  "spec/semantic/import_project/values.py",
+]
+analysis = "project"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:entry\nvalues\n42 42 41\n"
+rules = ["AP-RULE-IMPORT-STATIC-001"]
+acceptance = "checked"
+assumptions = []
+
+[[cases.types]]
+context = "result: int = answer()"
+range = "answer"
+display = "Callable[[], int]"
+
+[[cases]]
+id = "imports.assumed-interface"
+path = "spec/cases/imports/assumed_interface/main.py"
+sources = [
+  "spec/cases/imports/assumed_interface/main.py",
+  "spec/cases/imports/assumed_interface/service.pyi",
+]
+analysis = "project"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-IMPORT-STATIC-001"]
+acceptance = "checkedWithAssumptions"
+
+[[cases.assumptions]]
+module = "service"
+file = "spec/cases/imports/assumed_interface/service.pyi"
+reason = "missingImplementation"
+
+[[cases]]
+id = "docs.static-compliant"
+path = "spec/docs/static_compliant.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = [
+  "AP-RULE-ANNOT-PARAM-001",
+  "AP-RULE-INFER-VAR-001",
+  "AP-RULE-INFER-RETURN-001",
+  "AP-RULE-FIELD-ANNOT-001",
+]
+
+[[cases]]
+id = "docs.static-inference"
+path = "spec/docs/static_inference.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-INFER-VAR-001"]
+
+[[cases]]
+id = "docs.static-recursive-aliases"
+path = "spec/docs/static_recursive_aliases.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-REC-001"]
+
+[[cases]]
+id = "docs.static-none-narrowing"
+path = "spec/docs/static_none_narrowing.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NARROW-NONE-001"]
+
+[[cases]]
+id = "docs.static-mutation"
+path = "spec/docs/static_mutation.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-MUTATION-STATIC-001"]
+
+[[cases]]
+id = "docs.static-final"
+path = "spec/docs/static_final.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-FINAL-001"]
+
+[[cases]]
+id = "docs.static-enum"
+path = "spec/docs/static_enum.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ENUM-001"]
+
+[[cases]]
+id = "types.assignment-mismatch"
+path = "crates/applepie-checker/tests/features/fail/annotated_assign_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TYPE-ASSIGN-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "x"
+context = "x: int = \"s\""
+rule = "AP-RULE-TYPE-ASSIGN-001"
+
+[[cases]]
+id = "returns.all-paths"
+path = "crates/applepie-checker/tests/features/pass/return_all_paths.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-RETURN-001"]
+
+[[cases]]
+id = "returns.type-mismatch"
+path = "crates/applepie-checker/tests/features/fail/return_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-RETURN-001"]
+
+[[cases.diagnostics]]
+code = "AP2020"
+range = "return"
+context = "    return \"a\""
+rule = "AP-RULE-RETURN-001"
+
+[[cases]]
+id = "tuples.product"
+path = "crates/applepie-checker/tests/features/pass/tuple_product.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TUPLE-PRODUCT-001"]
+
+[[cases]]
+id = "tuples.not-list"
+path = "crates/applepie-checker/tests/features/fail/tuple_not_list.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TUPLE-PRODUCT-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "pair"
+context = "pair: list[int] = (1, 2)"
+rule = "AP-RULE-TUPLE-PRODUCT-001"
+
+[[cases]]
+id = "typeddict.required-shape"
+path = "crates/applepie-checker/tests/features/pass/typed_dict.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-SHAPE-001"]
+
+[[cases]]
+id = "typeddict.shape-errors"
+path = "crates/applepie-checker/tests/features/fail/typed_dict.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TDICT-SHAPE-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "{"
+context = "missing: Movie = {\"name\": \"Alien\"}"
+rule = "AP-RULE-TDICT-SHAPE-001"
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "\"old\""
+context = "wrong: Movie = {\"name\": \"Alien\", \"year\": \"old\"}"
+rule = "AP-RULE-TDICT-SHAPE-001"
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "["
+context = "bad_read: int = wrong[\"director\"]"
+rule = "AP-RULE-TDICT-SHAPE-001"
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "wrong"
+context = "wrong[\"year\"] = \"old\""
+rule = "AP-RULE-TDICT-SHAPE-001"
+
+[[cases]]
+id = "qualifiers.classvar"
+path = "crates/applepie-checker/tests/features/pass/classvar_field.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CLASSVAR-001"]
+
+[[cases]]
+id = "qualifiers.classvar-instance-write"
+path = "crates/applepie-checker/tests/features/fail/classvar_instance_write.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CLASSVAR-001"]
+
+[[cases.diagnostics]]
+code = "AP2042"
+range = "self"
+range_occurrence = 1
+context = "        self.count = self.count + 1"
+rule = "AP-RULE-CLASSVAR-001"
+
+[[cases]]
+id = "constructors.checked"
+path = "crates/applepie-checker/tests/features/pass/instantiation.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CONSTRUCTOR-001"]
+
+[[cases]]
+id = "constructors.argument-mismatch"
+path = "crates/applepie-checker/tests/features/fail/instantiation_arg_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CONSTRUCTOR-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "\"s\""
+context = "p = P(\"s\")"
+rule = "AP-RULE-CONSTRUCTOR-001"
+
+[[cases]]
+id = "flow.definitely-assigned-local"
+path = "crates/applepie-checker/tests/features/pass/local_definite_assignment.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-FLOW-DEFINITE-001"]
+
+[[cases]]
+id = "flow.possibly-unassigned-local"
+path = "crates/applepie-checker/tests/features/fail/maybe_unassigned_read.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-FLOW-DEFINITE-001"]
+
+[[cases.diagnostics]]
+code = "AP2002"
+range = "y"
+context = "    return y"
+rule = "AP-RULE-FLOW-DEFINITE-001"
+
+[[cases]]
+id = "feature.pass.never-noreturn"
+path = "crates/applepie-checker/tests/features/pass/never_noreturn.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NEVER-001"]
+
+[[cases]]
+id = "special.never-return-value"
+path = "spec/cases/never_return_value.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-NEVER-001"]
+
+[[cases.diagnostics]]
+code = "AP2020"
+range = "return"
+context = "    return 1"
+rule = "AP-RULE-NEVER-001"
+
+[[cases]]
+id = "special.self-return"
+path = "crates/applepie-checker/tests/features/pass/self_return.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SELF-001"]
+
+[[cases]]
+id = "special.self-outside-class"
+path = "crates/applepie-checker/tests/features/fail/self_outside_class.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SELF-001"]
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "x"
+context = "x: Self = 1"
+rule = "AP-RULE-SELF-001"
+
+[[cases]]
+id = "classes.classvar-object-write"
+path = "crates/applepie-checker/tests/features/pass/classvar_class_object_write.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CLASS-OBJECT-001"]
+
+[[cases]]
+id = "classes.instance-field-object-write"
+path = "crates/applepie-checker/tests/features/fail/instance_field_through_class.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CLASS-OBJECT-001"]
+
+[[cases.diagnostics]]
+code = "AP2040"
+range = "Starship"
+context = "Starship.damage = 5"
+rule = "AP-RULE-CLASS-OBJECT-001"
+
+[[cases]]
+id = "containers.literal-subscript"
+path = "crates/applepie-checker/tests/features/pass/containers.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-CONTAINER-MUTABLE-001", "AP-RULE-SUBSCRIPT-001"]
+
+[[cases]]
+id = "containers.element-mismatch"
+path = "crates/applepie-checker/tests/features/fail/list_element_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CONTAINER-MUTABLE-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "\"a\""
+context = "xs: list[int] = [1, \"a\"]"
+rule = "AP-RULE-CONTAINER-MUTABLE-001"
+
+[[cases]]
+id = "tuples.variadic-covariance"
+path = "crates/applepie-checker/tests/features/pass/variadic_tuple_compat.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TUPLE-VARIADIC-001"]
+
+[[cases]]
+id = "tuples.variadic-element-mismatch"
+path = "crates/applepie-checker/tests/features/fail/variadic_tuple_elem_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TUPLE-VARIADIC-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "bad"
+context = "    bad: tuple[str, ...] = t1"
+rule = "AP-RULE-TUPLE-VARIADIC-001"
+
+[[cases]]
+id = "syntax.async-function-excluded"
+path = "crates/applepie-checker/tests/features/fail/async_function.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASYNC-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "def"
+context = "async def g() -> None:"
+rule = "AP-RULE-SYNTAX-ASYNC-001"
+
+[[cases]]
+id = "syntax.raise-checked"
+path = "crates/applepie-checker/tests/features/pass/raise_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-EXCEPTION-001"]
+
+[[cases]]
+id = "syntax.try-checked"
+path = "crates/applepie-checker/tests/features/pass/try_except.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-EXCEPTION-001"]
+
+[[cases]]
+id = "syntax.raise-non-exception"
+path = "crates/applepie-checker/tests/features/fail/raise_non_exception.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-EXCEPTION-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "raise"
+context = "raise 1"
+rule = "AP-RULE-SYNTAX-EXCEPTION-001"
+
+[[cases]]
+id = "syntax.except-non-exception"
+path = "crates/applepie-checker/tests/features/fail/except_non_exception.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-EXCEPTION-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "int"
+context = "except int:"
+rule = "AP-RULE-SYNTAX-EXCEPTION-001"
+
+[[cases]]
+id = "syntax.context-manager-invalid"
+path = "crates/applepie-checker/tests/features/fail/with_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "with"
+context = "with 1:"
+rule = "AP-RULE-SYNTAX-CONTEXT-001"
+
+[[cases]]
+id = "syntax.context-manager-checked"
+path = "crates/applepie-checker/tests/features/pass/with_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases]]
+id = "syntax.context-manager-tuple-target"
+path = "crates/applepie-checker/tests/features/pass/with_tuple_target.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases]]
+id = "syntax.context-manager-nested-target"
+path = "crates/applepie-checker/tests/features/pass/with_nested_target.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases]]
+id = "syntax.context-manager-nested-length"
+path = "crates/applepie-checker/tests/features/pass/with_nested_target_length.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases]]
+id = "syntax.context-manager-tuple-length"
+path = "crates/applepie-checker/tests/features/pass/with_tuple_target_length.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases]]
+id = "syntax.context-manager-tuple-type"
+path = "crates/applepie-checker/tests/features/fail/with_tuple_target_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "with"
+context = "with Manager() as (first, second):"
+rule = "AP-RULE-SYNTAX-CONTEXT-001"
+
+[[cases]]
+id = "syntax.context-manager-tuple-duplicate"
+path = "crates/applepie-checker/tests/features/fail/with_tuple_target_duplicate.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "number"
+range_occurrence = 2
+context = "with Manager() as (number, number):"
+rule = "AP-RULE-SYNTAX-CONTEXT-001"
+
+[[cases]]
+id = "syntax.context-manager-tuple-binding"
+path = "crates/applepie-checker/tests/features/fail/with_tuple_target_binding.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases.diagnostics]]
+code = "AP2011"
+range = "label"
+context = "with Manager() as (number, label):"
+rule = "AP-RULE-SYNTAX-CONTEXT-001"
+
+[[cases]]
+id = "syntax.context-manager-tuple-later-manager"
+path = "crates/applepie-checker/tests/features/fail/with_tuple_target_later_manager.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONTEXT-001"]
+
+[[cases.diagnostics]]
+code = "AP2002"
+range = "later_label"
+context = "third: str = later_label"
+rule = "AP-RULE-SYNTAX-CONTEXT-001"
+
+[[cases]]
+id = "syntax.loop-else"
+path = "crates/applepie-checker/tests/features/pass/loop_else.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-LOOP-ELSE-001"]
+
+[[cases]]
+id = "feature.fail.decorator"
+path = "crates/applepie-checker/tests/features/fail/decorator.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-DECORATOR-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "@"
+context = "@log"
+rule = "AP-RULE-SYNTAX-DECORATOR-001"
+
+[[cases]]
+id = "annotations.deferred-string-excluded"
+path = "crates/applepie-checker/tests/features/fail/string_forward_ref.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ANNOT-DEFERRED-001"]
+
+[[cases.diagnostics]]
+code = "AP1012"
+range = "\"C\""
+context = "c: \"C\""
+rule = "AP-RULE-ANNOT-DEFERRED-001"
+
+[[cases]]
+id = "syntax.generator-excluded"
+path = "crates/applepie-checker/tests/features/fail/yield_generator.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-GENERATOR-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "1"
+context = "    yield 1"
+rule = "AP-RULE-SYNTAX-GENERATOR-001"
+
+[[cases]]
+id = "syntax.set-mixed-element"
+path = "crates/applepie-checker/tests/features/fail/set_literal.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SET-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "\"two\""
+context = "values: set[int] = {1, \"two\"}"
+rule = "AP-RULE-SYNTAX-SET-001"
+
+[[cases]]
+id = "syntax.set-homogeneous"
+path = "crates/applepie-checker/tests/features/pass/sets_and_loop_control.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SET-001"]
+
+[[cases]]
+id = "syntax.loop-control"
+path = "crates/applepie-checker/tests/features/pass/sets_and_loop_control.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-LOOP-CTRL-001"]
+
+[[cases]]
+id = "syntax.slice-excluded"
+path = "crates/applepie-checker/tests/features/fail/slice_expression.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "["
+context = "print(xs[bound:2])"
+rule = "AP-RULE-SYNTAX-SLICE-001"
+
+[[cases]]
+id = "syntax.slice-list-string"
+path = "crates/applepie-checker/tests/features/pass/list_slices.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases]]
+id = "syntax.slice-tuple-dynamic"
+path = "crates/applepie-checker/tests/features/pass/tuple_dynamic_slice.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases]]
+id = "syntax.slice-tuple-dynamic-bound"
+path = "crates/applepie-checker/tests/features/fail/tuple_dynamic_slice_bound.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "\"bad\""
+context = "part = values[\"bad\":]"
+rule = "AP-RULE-SYNTAX-SLICE-001"
+
+[[cases]]
+id = "syntax.slice-list-write"
+path = "crates/applepie-checker/tests/features/pass/list_slices.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases]]
+id = "syntax.slice-tuple-constant"
+path = "crates/applepie-checker/tests/features/pass/finite_syntax.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SLICE-001"]
+
+[[cases]]
+id = "syntax.pass"
+path = "crates/applepie-checker/tests/features/pass/finite_syntax.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-PASS-001"]
+
+[[cases]]
+id = "syntax.unpack-fixed"
+path = "crates/applepie-checker/tests/features/pass/finite_syntax.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.unpack-nested"
+path = "crates/applepie-checker/tests/features/pass/nested_unpacking.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.unpack-starred"
+path = "crates/applepie-checker/tests/features/pass/starred_unpacking.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.unpack-starred-mixed"
+path = "crates/applepie-checker/tests/features/fail/starred_unpacking_mixed.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "*"
+context = "head, *rest = (1, 2, \"x\")"
+rule = "AP-RULE-SYNTAX-UNPACK-001"
+
+[[cases]]
+id = "syntax.unpack-loop"
+path = "crates/applepie-checker/tests/features/pass/flat_loop_unpacking.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.unpack-loop-length"
+path = "crates/applepie-checker/tests/features/pass/for_tuple_target.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.unpack-length"
+path = "crates/applepie-checker/tests/features/pass/unpack_length.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-UNPACK-001"]
+
+[[cases]]
+id = "syntax.dict-comprehension"
+path = "crates/applepie-checker/tests/features/pass/finite_syntax.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-DICT-COMP-001"]
+
+[[cases]]
+id = "syntax.dict-comprehension-key"
+path = "crates/applepie-checker/tests/features/fail/dict_comprehension_key.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-DICT-COMP-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "["
+context = "bad = {[item]: item for item in xs}"
+rule = "AP-RULE-SYNTAX-DICT-COMP-001"
+
+[[cases]]
+id = "syntax.list-comprehension"
+path = "crates/applepie-checker/tests/features/pass/list_comprehensions.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-LIST-COMP-001"]
+
+[[cases]]
+id = "syntax.list-comprehension-scalar"
+path = "crates/applepie-checker/tests/features/fail/list_comprehension_scalar.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-LIST-COMP-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "for"
+context = "print([x for x in 1])"
+rule = "AP-RULE-SYNTAX-LIST-COMP-001"
+
+[[cases]]
+id = "syntax.global-excluded"
+path = "crates/applepie-checker/tests/features/pass/global_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SCOPE-REBIND-001"]
+
+[[cases]]
+id = "syntax.nonlocal-excluded"
+path = "crates/applepie-checker/tests/features/pass/nonlocal_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-SCOPE-REBIND-001"]
+
+[[cases]]
+id = "syntax.assignment-expression"
+path = "crates/applepie-checker/tests/features/pass/assignment_expression.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSIGN-EXPR-001"]
+
+[[cases]]
+id = "syntax.assignment-expression-short-circuit"
+path = "crates/applepie-checker/tests/features/fail/walrus_short_circuit.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSIGN-EXPR-001"]
+
+[[cases.diagnostics]]
+code = "AP2002"
+range = "number"
+context = "    return number"
+rule = "AP-RULE-SYNTAX-ASSIGN-EXPR-001"
+
+[[cases]]
+id = "syntax.assignment-expression-comprehension"
+path = "crates/applepie-checker/tests/features/fail/walrus_comprehension.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSIGN-EXPR-001"]
+
+[[cases.diagnostics]]
+code = "AP0001"
+range = "["
+context = "result = [(number := value) for value in values]"
+rule = "AP-RULE-SYNTAX-ASSIGN-EXPR-001"
+
+[[cases]]
+id = "syntax.assert-checked"
+path = "crates/applepie-checker/tests/features/pass/assert_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSERT-001"]
+
+[[cases]]
+id = "syntax.assert-condition-type"
+path = "crates/applepie-checker/tests/features/fail/assert_condition_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSERT-001"]
+[[cases.diagnostics]]
+code = "AP2050"
+range = "assert"
+context = "assert \"not a condition\""
+rule = "AP-RULE-SYNTAX-ASSERT-001"
+
+[[cases]]
+id = "syntax.assert-message-type"
+path = "crates/applepie-checker/tests/features/fail/assert_message_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-ASSERT-001"]
+[[cases.diagnostics]]
+code = "AP2050"
+range = "assert"
+context = "assert False, 123"
+rule = "AP-RULE-SYNTAX-ASSERT-001"
+
+[[cases]]
+id = "directives.cast-excluded"
+path = "spec/cases/directive_cast.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DIRECTIVE-CAST-001"]
+
+[[cases.diagnostics]]
+code = "AP3003"
+range = "from"
+context = "from typing import cast"
+rule = "AP-RULE-DIRECTIVE-CAST-001"
+
+[[cases]]
+id = "directives.assert-type-excluded"
+path = "spec/cases/directive_inspection.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DIRECTIVE-INSPECT-001"]
+
+[[cases.diagnostics]]
+code = "AP3003"
+range = "from"
+context = "from typing import assert_type"
+rule = "AP-RULE-DIRECTIVE-INSPECT-001"
+
+[[cases]]
+id = "directives.reveal-type-excluded"
+path = "spec/cases/directive_reveal.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DIRECTIVE-INSPECT-001"]
+
+[[cases.diagnostics]]
+code = "AP3003"
+range = "from"
+context = "from typing import reveal_type"
+rule = "AP-RULE-DIRECTIVE-INSPECT-001"
+
+[[cases]]
+id = "directives.type-checking-excluded"
+path = "spec/cases/directive_type_checking.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DIRECTIVE-TYPE-CHECKING-001"]
+
+[[cases.diagnostics]]
+code = "AP3003"
+range = "from"
+context = "from typing import TYPE_CHECKING"
+rule = "AP-RULE-DIRECTIVE-TYPE-CHECKING-001"
+
+[[cases]]
+id = "directives.ignore-does-not-suppress"
+path = "spec/cases/directive_type_ignore.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-DIRECTIVE-IGNORE-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "x"
+context = "x: int = \"bad\"  # type: ignore[assignment]"
+rule = "AP-RULE-DIRECTIVE-IGNORE-001"
+
+[[cases]]
+id = "qualifiers.annotated-mismatch"
+path = "spec/cases/annotated_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ANNOTATED-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "size"
+context = "size: Annotated[int, \"bytes\"] = \"large\""
+rule = "AP-RULE-ANNOTATED-001"
+
+[[cases]]
+id = "special.numeric-promotion"
+path = "crates/applepie-checker/tests/features/pass/float_arith.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-NUMERIC-PROMOTION-001"]
+
+[[cases]]
+id = "special.bool-arithmetic"
+path = "crates/applepie-checker/tests/features/fail/bool_arithmetic.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-NUMERIC-PROMOTION-001"]
+
+[[cases.diagnostics]]
+code = "AP2050"
+range = "+"
+context = "total: int = True + True"
+rule = "AP-RULE-NUMERIC-PROMOTION-001"
+
+[[cases]]
+id = "unions.shared-member"
+path = "crates/applepie-checker/tests/features/pass/union_shared_members.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-UNION-MEMBER-001"]
+
+[[cases]]
+id = "unions.nonshared-member"
+path = "crates/applepie-checker/tests/features/fail/union_shared_members.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-UNION-MEMBER-001"]
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "."
+context = "    return s.area"
+rule = "AP-RULE-UNION-MEMBER-001"
+
+[[cases]]
+id = "feature.pass.type-alias"
+path = "crates/applepie-checker/tests/features/pass/type_alias.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-DIRECT-001"]
+
+[[cases]]
+id = "feature.pass.type-alias-statement"
+path = "crates/applepie-checker/tests/features/pass/type_alias_statement.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-DIRECT-001", "AP-RULE-CLASS-TYPE-001"]
+
+[[cases]]
+id = "aliases.direct-application-mismatch"
+path = "spec/cases/direct_alias_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ALIAS-DIRECT-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "\"wrong\""
+context = "values: Vector = [\"wrong\"]"
+rule = "AP-RULE-ALIAS-DIRECT-001"
+
+[[cases]]
+id = "classes.type-object-mismatch"
+path = "spec/cases/class_type_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-CLASS-TYPE-001"]
+
+[[cases.diagnostics]]
+code = "AP2010"
+range = "factory"
+context = "factory: type[Item] = 1"
+rule = "AP-RULE-CLASS-TYPE-001"
+
+[[cases]]
+id = "feature.pass.typing-surface"
+path = "crates/applepie-checker/tests/features/pass/typing_surface.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-TYPE-FORM-COMPLETE-001", "AP-RULE-UNION-SPELLING-001"]
+
+[[cases]]
+id = "feature.pass.unions"
+path = "crates/applepie-checker/tests/features/pass/unions.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-UNION-SPELLING-001"]
+
+[[cases]]
+id = "types.bare-generic-excluded"
+path = "crates/applepie-checker/tests/features/fail/bare_generic.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-TYPE-FORM-COMPLETE-001"]
+
+[[cases.diagnostics]]
+code = "AP1009"
+range = "list"
+context = "xs: list = []"
+rule = "AP-RULE-TYPE-FORM-COMPLETE-001"
+
+[[cases.diagnostics]]
+code = "AP1009"
+range = "dict"
+context = "table: dict = {}"
+rule = "AP-RULE-TYPE-FORM-COMPLETE-001"
+
+[[cases]]
+id = "containers.index-mismatch"
+path = "crates/applepie-checker/tests/features/fail/list_index_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SUBSCRIPT-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "["
+context = "value: int = xs[\"first\"]"
+rule = "AP-RULE-SUBSCRIPT-001"
+
+[[cases]]
+id = "flow.typed-iteration"
+path = "crates/applepie-checker/tests/features/pass/module_for.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-ITERATION-001"]
+
+[[cases]]
+id = "flow.noniterable"
+path = "crates/applepie-checker/tests/features/fail/iterate_non_container.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-ITERATION-001"]
+
+[[cases.diagnostics]]
+code = "AP2060"
+range = "for"
+context = "for c in 5:"
+rule = "AP-RULE-ITERATION-001"
+
+[[cases]]
+id = "operators.typed-membership"
+path = "crates/applepie-checker/tests/features/pass/membership.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-MEMBERSHIP-001"]
+
+[[cases]]
+id = "operators.membership-mismatch"
+path = "crates/applepie-checker/tests/features/fail/in_operand_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-MEMBERSHIP-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "in"
+context = "hit: bool = \"one\" in xs"
+rule = "AP-RULE-MEMBERSHIP-001"
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "in"
+context = "key_hit: bool = 1 in d"
+rule = "AP-RULE-MEMBERSHIP-001"
+
+[[cases]]
+id = "collections.list-append"
+path = "spec/cases/collections/list_append.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:2\n"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases]]
+id = "collections.list-append-bad"
+path = "spec/cases/collections/list_append_bad.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "\"bad\""
+context = "items.append(\"bad\")"
+rule = "AP-RULE-LIST-MUTATION-001"
+
+[[cases]]
+id = "collections.list-append-alias"
+path = "spec/cases/collections/list_append_alias.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:2\n"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases]]
+id = "collections.list-extend"
+path = "spec/cases/collections/list_extend.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:3\n"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases]]
+id = "collections.list-extend-tuple"
+path = "spec/cases/collections/list_extend_tuple.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:3\n"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases]]
+id = "collections.list-extend-alias"
+path = "spec/cases/collections/list_extend_alias.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "stdout:3\n"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases]]
+id = "collections.list-extend-bad"
+path = "spec/cases/collections/list_extend_bad.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "incoming"
+context = "items.extend(incoming)"
+rule = "AP-RULE-LIST-MUTATION-001"
+
+[[cases]]
+id = "collections.list-extend-unsupported"
+path = "spec/cases/collections/list_extend_unsupported.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-LIST-MUTATION-001"]
+
+[[cases.diagnostics]]
+code = "AP2031"
+range = "5"
+context = "items.extend(5)"
+rule = "AP-RULE-LIST-MUTATION-001"
+
+[[artifacts]]
+id = "conformance.aliases-explicit"
+path = "conformance/evidence/aliases_explicit.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.aliases-implicit"
+path = "conformance/evidence/aliases_implicit.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.aliases-recursive"
+path = "conformance/evidence/aliases_recursive.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.aliases-type-statement"
+path = "conformance/evidence/aliases_type_statement.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.annotations-methods"
+path = "conformance/evidence/annotations_methods.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.annotations-typeexpr"
+path = "conformance/evidence/annotations_typeexpr.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.callables-annotation"
+path = "conformance/evidence/callables_annotation.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.callables-protocol"
+path = "conformance/evidence/callables_protocol.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.callables-subtyping"
+path = "conformance/evidence/callables_subtyping.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.classes-classvar"
+path = "conformance/evidence/classes_classvar.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.constructors-call-init"
+path = "conformance/evidence/constructors_call_init.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.constructors-callable"
+path = "conformance/evidence/constructors_callable.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-final"
+path = "conformance/evidence/dataclasses_final.py"
+kind = "python-case"
+expect = "AP2041 AP2041 AP2041"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-frozen"
+path = "conformance/evidence/dataclasses_frozen.py"
+kind = "python-case"
+expect = "AP2041 AP2104 AP2104"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-hash"
+path = "conformance/evidence/dataclasses_hash.py"
+kind = "python-case"
+expect = "AP2040"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-inheritance"
+path = "conformance/evidence/dataclasses_inheritance.py"
+kind = "python-case"
+expect = "AP2102 AP2102"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-kwonly"
+path = "conformance/evidence/dataclasses_kwonly.py"
+kind = "python-case"
+expect = "AP2030"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-match-args"
+path = "conformance/evidence/dataclasses_match_args.py"
+kind = "python-case"
+expect = "AP2040"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-order"
+path = "conformance/evidence/dataclasses_order.py"
+kind = "python-case"
+expect = "AP2050"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-postinit"
+path = "conformance/evidence/dataclasses_postinit.py"
+kind = "python-case"
+expect = "AP2040 AP2102"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-slots"
+path = "conformance/evidence/dataclasses_slots.py"
+kind = "python-case"
+expect = "AP2040 AP2040"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.dataclasses-usage"
+path = "conformance/evidence/dataclasses_usage.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.enums-definition"
+path = "conformance/evidence/enums_definition.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.enums-members"
+path = "conformance/evidence/enums_members.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-base-class"
+path = "conformance/evidence/generics_base_class.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-basic"
+path = "conformance/evidence/generics_basic.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-defaults-referential"
+path = "conformance/evidence/generics_defaults_referential.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-defaults-specialization"
+path = "conformance/evidence/generics_defaults_specialization.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-mixed-variance-inference"
+path = "conformance/evidence/generics_mixed_variance_inference.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-paramspec-specialization"
+path = "conformance/evidence/generics_paramspec_specialization.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-paramspec-variance"
+path = "conformance/evidence/generics_paramspec_variance.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-scoping"
+path = "conformance/evidence/generics_scoping.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-self-advanced"
+path = "conformance/evidence/generics_self_advanced.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-self-attributes"
+path = "conformance/evidence/generics_self_attributes.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-self-basic"
+path = "conformance/evidence/generics_self_basic.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-self-protocols"
+path = "conformance/evidence/generics_self_protocols.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-self-usage"
+path = "conformance/evidence/generics_self_usage.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-syntax-compatibility"
+path = "conformance/evidence/generics_syntax_compatibility.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-syntax-declarations"
+path = "conformance/evidence/generics_syntax_declarations.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-syntax-scoping"
+path = "conformance/evidence/generics_syntax_scoping.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-type-erasure"
+path = "conformance/evidence/generics_type_erasure.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-args"
+path = "conformance/evidence/generics_typevartuple_args.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-callable"
+path = "conformance/evidence/generics_typevartuple_callable.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-concat"
+path = "conformance/evidence/generics_typevartuple_concat.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-overloads"
+path = "conformance/evidence/generics_typevartuple_overloads.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-unpack"
+path = "conformance/evidence/generics_typevartuple_unpack.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-typevartuple-variance"
+path = "conformance/evidence/generics_typevartuple_variance.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.generics-variance-inference"
+path = "conformance/evidence/generics_variance_inference.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.historical-positional"
+path = "conformance/evidence/historical_positional.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.literals-interactions"
+path = "conformance/evidence/literals_interactions.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.literals-parameterizations"
+path = "conformance/evidence/literals_parameterizations.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.literals-semantics"
+path = "conformance/evidence/literals_semantics.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.namedtuples-define-class"
+path = "conformance/evidence/namedtuples_define_class.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.namedtuples-type-compat"
+path = "conformance/evidence/namedtuples_type_compat.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.namedtuples-usage"
+path = "conformance/evidence/namedtuples_usage.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.narrowing-typeguard"
+path = "conformance/evidence/narrowing_typeguard.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.narrowing-typeis"
+path = "conformance/evidence/narrowing_typeis.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-closure"
+path = "conformance/evidence/protocols_closure.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-closure-errors"
+path = "conformance/evidence/protocols_closure_errors.py"
+kind = "python-case"
+expect = "AP2010 AP2010 AP2001 AP2031 AP2101"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-definition"
+path = "conformance/evidence/protocols_definition.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-explicit"
+path = "conformance/evidence/protocols_explicit.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-generic"
+path = "conformance/evidence/protocols_generic.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-merging"
+path = "conformance/evidence/protocols_merging.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-modules-main"
+path = "conformance/evidence/protocols_modules/main.py"
+kind = "python-case"
+expect = "AP2010 AP2010 AP2010"
+test_target = "conformance_evidence"
+test_name = "adapted_project_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-recursive"
+path = "conformance/evidence/protocols_recursive.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-runtime-invalid"
+path = "conformance/evidence/protocols_runtime_invalid.py"
+kind = "python-case"
+expect = "AP0001"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-self"
+path = "conformance/evidence/protocols_self.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-subtyping"
+path = "conformance/evidence/protocols_subtyping.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.protocols-variance"
+path = "conformance/evidence/protocols_variance.py"
+kind = "python-case"
+expect = "AP2020"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.qualifiers-annotated"
+path = "conformance/evidence/qualifiers_annotated.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.qualifiers-final-annotation"
+path = "conformance/evidence/qualifiers_final_annotation.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.specialtypes-never"
+path = "conformance/evidence/specialtypes_never.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.specialtypes-none"
+path = "conformance/evidence/specialtypes_none.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.specialtypes-promotions"
+path = "conformance/evidence/specialtypes_promotions.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.tuples-type-compat"
+path = "conformance/evidence/tuples_type_compat.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.tuples-type-form"
+path = "conformance/evidence/tuples_type_form.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-class-syntax"
+path = "conformance/evidence/typeddicts_class_syntax.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-closure"
+path = "conformance/evidence/typeddicts_closure.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-closure-errors"
+path = "conformance/evidence/typeddicts_closure_errors.py"
+kind = "python-case"
+expect = "AP2010 AP2010 AP2010 AP2060 AP2031 AP2031 AP2205"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-excluded-forms"
+path = "conformance/evidence/typeddicts_excluded_forms.py"
+kind = "python-case"
+expect = "AP0001 AP0001"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-functional-excluded"
+path = "conformance/evidence/typeddicts_functional_excluded.py"
+kind = "python-case"
+expect = "AP1009"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-operations"
+path = "conformance/evidence/typeddicts_operations.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-type-consistency"
+path = "conformance/evidence/typeddicts_type_consistency.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "conformance.typeddicts-usage"
+path = "conformance/evidence/typeddicts_usage.py"
+kind = "python-case"
+expect = "ok"
+test_target = "conformance_evidence"
+test_name = "standalone_adapted_evidence_matches_exact_diagnostics"
+
+[[artifacts]]
+id = "feature.fail.bad-typing-name"
+path = "crates/applepie-checker/tests/features/fail/bad_typing_name.py"
+kind = "python-case"
+expect = "AP3003"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.dataclass"
+path = "crates/applepie-checker/tests/features/fail/dataclass.py"
+kind = "python-case"
+expect = "AP2030 AP2031 AP2041"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.enum-declaration-errors"
+path = "crates/applepie-checker/tests/features/fail/enum_declaration_errors.py"
+kind = "python-case"
+expect = "AP1011 AP2103"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.enum-member-errors"
+path = "crates/applepie-checker/tests/features/fail/enum_member_errors.py"
+kind = "python-case"
+expect = "AP2010 AP2010 AP2010 AP2040 AP2041 AP2001"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.named-tuple"
+path = "crates/applepie-checker/tests/features/fail/named_tuple.py"
+kind = "python-case"
+expect = "AP2030 AP2031 AP2040 AP2060 AP2041 AP2060 AP2010"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.named-tuple-functional"
+path = "crates/applepie-checker/tests/features/fail/named_tuple_functional.py"
+kind = "python-case"
+expect = "AP2001 AP2012"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.fail.narrowing-invalidation"
+path = "crates/applepie-checker/tests/features/fail/narrowing_invalidation.py"
+kind = "python-case"
+expect = "AP2010"
+test_target = "features"
+test_name = "fail_fixtures_report_expected_codes"
+
+[[artifacts]]
+id = "feature.pass.advanced-place-narrowing"
+path = "crates/applepie-checker/tests/features/pass/advanced_place_narrowing.py"
+kind = "python-case"
+expect = "ok"
+test_target = "features"
+test_name = "pass_fixtures_are_clean"
+
+[[artifacts]]
+id = "feature.pass.compound-condition-narrowing"
+path = "crates/applepie-checker/tests/features/pass/compound_condition_narrowing.py"
+kind = "python-case"
+expect = "ok"
+test_target = "features"
+test_name = "pass_fixtures_are_clean"
+
+[[artifacts]]
+id = "feature.pass.generic-function"
+path = "crates/applepie-checker/tests/features/pass/generic_function.py"
+kind = "python-case"
+expect = "ok"
+test_target = "features"
+test_name = "pass_fixtures_are_clean"
+
+[[artifacts]]
+id = "feature.pass.literal-types"
+path = "crates/applepie-checker/tests/features/pass/literal_types.py"
+kind = "python-case"
+expect = "ok"
+test_target = "features"
+test_name = "pass_fixtures_are_clean"
+
+[[artifacts]]
+id = "docs.typing-spec-policy"
+path = "TYPING_SPEC.md"
+kind = "document-anchor"
+anchor = "## Policy"
+
+[[artifacts]]
+id = "docs.typing-spec-chapter-matrix"
+path = "TYPING_SPEC.md"
+kind = "document-anchor"
+anchor = "## Current chapter matrix"
+
+[[artifacts]]
+id = "rust.project.interface-contract-related-location"
+path = "crates/applepie-checker/tests/project.rs"
+kind = "rust-test"
+test_target = "project"
+test_name = "paired_interface_contract_reports_callable_and_class_mismatches"
+
+[[cases]]
+id = "syntax.none-identity"
+path = "crates/applepie-checker/tests/features/pass/is_comparison.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-NONE-IDENTITY-001"]
+
+[[cases]]
+id = "syntax.bool-identity"
+path = "crates/applepie-checker/tests/features/pass/identity_bool.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-NONE-IDENTITY-001"]
+
+[[cases]]
+id = "syntax.identity-general"
+path = "crates/applepie-checker/tests/features/fail/is_non_none.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-NONE-IDENTITY-001"]
+[[cases.diagnostics]]
+code = "AP0001"
+range = "is"
+context = "if x is y:"
+rule = "AP-RULE-SYNTAX-NONE-IDENTITY-001"
+
+[[cases]]
+id = "syntax.parenthesized-import"
+path = "crates/applepie-checker/tests/features/pass/parenthesized_import_names.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-PAREN-IMPORT-001"]
+
+[[cases]]
+id = "syntax.chained-comparison"
+path = "crates/applepie-checker/tests/features/pass/chained_comparison.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-COMPARE-CHAIN-001"]
+
+[[cases]]
+id = "syntax.chained-comparison-type"
+path = "crates/applepie-checker/tests/features/fail/chained_comparison_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-COMPARE-CHAIN-001"]
+[[cases.diagnostics]]
+code = "AP2050"
+range = "\"bad\""
+context = "if 1 < \"bad\" < 3:"
+rule = "AP-RULE-SYNTAX-COMPARE-CHAIN-001"
+[[cases.diagnostics]]
+code = "AP2050"
+range = "3"
+context = "if 1 < \"bad\" < 3:"
+rule = "AP-RULE-SYNTAX-COMPARE-CHAIN-001"
+
+[[cases]]
+id = "syntax.chained-comparison-conditional-binding"
+path = "crates/applepie-checker/tests/features/fail/chained_comparison_conditional_binding.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-COMPARE-CHAIN-001"]
+[[cases.diagnostics]]
+code = "AP2002"
+range = "answer"
+context = "    return answer"
+rule = "AP-RULE-SYNTAX-COMPARE-CHAIN-001"
+
+[[cases]]
+id = "syntax.chained-assignment"
+path = "crates/applepie-checker/tests/features/pass/multi_target_assignment.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+
+[[cases]]
+id = "syntax.augmented-assignment"
+path = "crates/applepie-checker/tests/features/pass/augmented_assignment.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+
+[[cases]]
+id = "syntax.augmented-target-assignment"
+path = "crates/applepie-checker/tests/features/pass/augmented_target_assignment.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+
+[[cases]]
+id = "syntax.augmented-target-immutable"
+path = "crates/applepie-checker/tests/features/fail/augmented_target_immutable.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2041"
+range = "pair"
+context = "pair.value += 1"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.augmented-target-item-type"
+path = "crates/applepie-checker/tests/features/fail/augmented_target_item_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2050"
+range = "items"
+context = "items[0] += \"bad\""
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.augmented-assignment-result"
+path = "crates/applepie-checker/tests/features/fail/augmented_assignment_result.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2011"
+range = "x"
+context = "x /= 2"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.augmented-assignment-final"
+path = "crates/applepie-checker/tests/features/fail/augmented_assignment_final.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2041"
+range = "x"
+context = "x += 1"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.augmented-assignment-list-item"
+path = "crates/applepie-checker/tests/features/fail/augmented_assignment_list_item.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2011"
+range = "items"
+context = "items += [\"bad\"]"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.chained-assignment-mismatch"
+path = "crates/applepie-checker/tests/features/fail/chained_assignment_mismatch.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2011"
+range = "right"
+context = "left = right = 2"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+
+[[cases]]
+id = "syntax.augmented-assignment-uninitialized"
+path = "crates/applepie-checker/tests/features/fail/augmented_assignment_uninitialized.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"]
+[[cases.diagnostics]]
+code = "AP2002"
+range = "value"
+context = "    value += 1"
+rule = "AP-RULE-SYNTAX-CHAIN-AUG-ASSIGN-001"
+[[cases]]
+id = "syntax.triple-string"
+path = "crates/applepie-checker/tests/features/pass/triple_quoted_string.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-TRIPLE-STRING-001"]
+
+[[cases]]
+id = "syntax.multi-import"
+path = "crates/applepie-checker/tests/features/pass/multi_module_import.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-MULTI-IMPORT-001"]
+
+[[cases]]
+id = "syntax.multi-import-unresolved"
+path = "crates/applepie-checker/tests/features/fail/multi_module_import.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-MULTI-IMPORT-001"]
+
+[[cases.diagnostics]]
+code = "AP3001"
+range = "import"
+context = "import sys, os"
+rule = "AP-RULE-SYNTAX-MULTI-IMPORT-001"
+
+[[cases.diagnostics]]
+code = "AP3001"
+range = "import"
+context = "import sys, os"
+rule = "AP-RULE-SYNTAX-MULTI-IMPORT-001"
+
+[[cases]]
+id = "syntax.integer-modulo"
+path = "crates/applepie-checker/tests/features/pass/modulo_operator.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-INT-MOD-001"]
+
+[[cases]]
+id = "syntax.modulo-operand"
+path = "crates/applepie-checker/tests/features/fail/modulo_operand_type.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-INT-MOD-001"]
+
+[[cases.diagnostics]]
+code = "AP2050"
+range = "%"
+context = "answer: int = \"a\" % 2"
+rule = "AP-RULE-SYNTAX-INT-MOD-001"
+
+[[cases]]
+id = "syntax.qualified-annotation"
+path = "crates/applepie-checker/tests/features/pass/dotted_annotation.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"]
+
+[[cases]]
+id = "syntax.qualified-any"
+path = "crates/applepie-checker/tests/features/fail/qualified_any.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"]
+
+[[cases.diagnostics]]
+code = "AP1006"
+range = "typing"
+context = "value: typing.Any = 1"
+rule = "AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"
+
+[[cases]]
+id = "syntax.qualified-bare-generic"
+path = "crates/applepie-checker/tests/features/fail/qualified_bare_generic.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"]
+
+[[cases.diagnostics]]
+code = "AP1009"
+range = "typing"
+context = "value: typing.List = [1]"
+rule = "AP-RULE-SYNTAX-QUALIFIED-ANNOT-001"
+
+[[cases]]
+id = "syntax.conditional-call"
+path = "crates/applepie-checker/tests/features/pass/conditional_callee.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "accepted"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONDITIONAL-CALL-001"]
+
+[[cases]]
+id = "syntax.conditional-call-signatures"
+path = "crates/applepie-checker/tests/features/fail/conditional_callee_signatures.py"
+profiles = ["3.15"]
+python_validity = "valid"
+applepie_result = "rejected"
+execution = "compile-only"
+rules = ["AP-RULE-SYNTAX-CONDITIONAL-CALL-001"]
+
+[[cases.diagnostics]]
+code = "AP2001"
+range = "("
+range_occurrence = 2
+context = "answer: int = (from_int if flag else from_str)(1)"
+rule = "AP-RULE-SYNTAX-CONDITIONAL-CALL-001"

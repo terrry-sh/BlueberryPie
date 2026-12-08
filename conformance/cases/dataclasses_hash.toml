@@ -1,0 +1,50 @@
+schema = 1
+file = "dataclasses_hash.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "b7f082ed2fc5bbe34486758bedf2243bdce8bfb75363c0efef0d418643236848"
+source_lines = 86
+
+[[cases]]
+id = "lines-1-16"
+line_start = 1
+line_end = 16
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-hash"]
+
+[[cases]]
+id = "lines-17-18"
+line_start = 17
+line_end = 18
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-hash"]
+
+[[cases]]
+id = "lines-19-38"
+line_start = 19
+line_end = 38
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-hash"]
+
+[[cases]]
+id = "lines-39-40"
+line_start = 39
+line_end = 40
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-hash"]
+
+[[cases]]
+id = "lines-41-86"
+line_start = 41
+line_end = 86
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-hash"]

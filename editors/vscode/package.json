@@ -1,0 +1,37 @@
+{
+  "name": "applepie-lsp-client",
+  "displayName": "ApplePie LSP",
+  "description": "ApplePie language server client: live APxxxx diagnostics and hover types.",
+  "version": "0.1.0",
+  "publisher": "applepie",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:applepie"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "applepie",
+        "aliases": [
+          "ApplePie",
+          "applepie"
+        ],
+        "extensions": [
+          ".applpy",
+          ".applepie.py",
+          ".applepy"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

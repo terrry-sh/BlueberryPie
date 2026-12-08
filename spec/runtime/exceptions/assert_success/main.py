@@ -1,0 +1,2 @@
+print('never')
+assert True

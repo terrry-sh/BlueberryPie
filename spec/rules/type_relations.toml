@@ -1,0 +1,109 @@
+[[rules]]
+id = "AP-RULE-TYPE-ASSIGN-001"
+description = "An annotated declaration accepts an initializer only when the inferred value type is assignable to the declared static type."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#analysis-pipeline"
+source_revision = "M41"
+accepted = ["annotations.resolved-name"]
+rejected = ["types.assignment-mismatch"]
+
+[[rules]]
+id = "AP-RULE-RETURN-001"
+description = "Every live return path must produce a value assignable to the declared return type, and non-None functions may not fall through."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#analysis-pipeline"
+source_revision = "M41"
+accepted = ["returns.all-paths"]
+rejected = ["returns.type-mismatch"]
+
+[[rules]]
+id = "AP-RULE-TUPLE-PRODUCT-001"
+description = "A fixed tuple is a positional product with independently checked element types and remains distinct from a mutable homogeneous list."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["tuples.product"]
+rejected = ["tuples.not-list"]
+
+[[rules]]
+id = "AP-RULE-TDICT-SHAPE-001"
+description = "TypedDict literals and item operations use a finite declared key set with requiredness and per-key value types checked exactly."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#finite-typeddict-profile"
+source_revision = "M41"
+accepted = ["typeddict.required-shape"]
+rejected = ["typeddict.shape-errors"]
+
+[[rules]]
+id = "AP-RULE-CLASSVAR-001"
+description = "ClassVar members belong to the class object: reads through an instance are allowed, but writes through an instance or self are rejected."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["qualifiers.classvar"]
+rejected = ["qualifiers.classvar-instance-write"]
+
+[[rules]]
+id = "AP-RULE-CONSTRUCTOR-001"
+description = "Class construction reuses the central call binder against the declared or synthesized __init__ signature, including argument types and arity."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["constructors.checked"]
+rejected = ["constructors.argument-mismatch"]
+
+[[rules]]
+id = "AP-RULE-FLOW-DEFINITE-001"
+description = "A local may be read only when it is definitely assigned on every live path reaching that read."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "STATIC_ANALYSER.md#analysis-pipeline"
+source_revision = "M41"
+accepted = ["flow.definitely-assigned-local"]
+rejected = ["flow.possibly-unassigned-local"]
+
+[[rules]]
+id = "AP-RULE-CLASS-OBJECT-001"
+description = "Writes through a class object are restricted to declared class-level state; instance fields require an instance receiver."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["classes.classvar-object-write"]
+rejected = ["classes.instance-field-object-write"]
+
+[[rules]]
+id = "AP-RULE-CONTAINER-MUTABLE-001"
+description = "Mutable list and dictionary values retain one invariant element, key, or value type; every literal element and write is checked against that slot."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["containers.literal-subscript"]
+rejected = ["containers.element-mismatch"]
+
+[[rules]]
+id = "AP-RULE-TUPLE-VARIADIC-001"
+description = "A homogeneous tuple[T, ...] is covariant and accepts a fixed tuple only when every position is assignable to T."
+profiles = ["3.15"]
+support = "supported"
+planning = "implemented"
+source = "TYPING_SPEC.md#current-chapter-matrix"
+source_revision = "M41"
+accepted = ["tuples.variadic-covariance"]
+rejected = ["tuples.variadic-element-mismatch"]

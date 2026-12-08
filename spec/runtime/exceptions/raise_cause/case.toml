@@ -1,0 +1,13 @@
+schema = 1
+id = "exceptions.raise_cause"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions"]
+
+[exception]
+class = "RuntimeError"
+line = 5
+cause = { class = "ValueError", line = 2, cause = { class = "TypeError", line = 2 } }

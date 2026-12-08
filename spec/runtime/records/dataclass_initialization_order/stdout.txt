@@ -1,0 +1,8 @@
+factory 1
+factory 2
+post 4 2
+factory 3
+post 6 3
+Record(value=4, hidden=[1], items=[]) Record(value=6, hidden=[], items=[8])
+('seed',)
+Slotted(count=7) ('count',)

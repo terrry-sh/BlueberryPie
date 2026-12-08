@@ -1,0 +1,24 @@
+[package]
+name = "applepie-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "applepie"
+path = "src/main.rs"
+
+[dependencies]
+applepie-token = { path = "../applepie-token" }
+applepie-lexer = { path = "../applepie-lexer" }
+applepie-ast = { path = "../applepie-ast" }
+applepie-parser = { path = "../applepie-parser" }
+applepie-analyser = { path = "../applepie-analyser" }
+applepie-bytecode = { path = "../applepie-bytecode" }
+applepie-compiler = { path = "../applepie-compiler" }
+applepie-vm = { path = "../applepie-vm" }
+applepie-checker = { path = "../applepie-checker" }
+
+[dev-dependencies]
+toml = "0.8"

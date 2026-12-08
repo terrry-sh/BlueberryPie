@@ -1,0 +1,208 @@
+schema = 1
+file = "classes_override.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "bb10818b2effb8dba6b92908465e1fd150a72ca62bd9f27946d5d631a3d1fdff"
+source_lines = 150
+
+[[cases]]
+id = "lines-1-51"
+line_start = 1
+line_end = 51
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-52-53"
+line_start = 52
+line_end = 53
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "method3"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-54-55"
+line_start = 54
+line_end = 55
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-56-57"
+line_start = 56
+line_end = 57
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "method4"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-58-63"
+line_start = 58
+line_end = 63
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-64-65"
+line_start = 64
+line_end = 65
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "method4"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-66-77"
+line_start = 66
+line_end = 77
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-78-79"
+line_start = 78
+line_end = 79
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "static_method1"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-80-82"
+line_start = 80
+line_end = 82
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-83-84"
+line_start = 83
+line_end = 84
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "class_method1"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-85-87"
+line_start = 85
+line_end = 87
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-88-89"
+line_start = 88
+line_end = 89
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "property1"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-90-133"
+line_start = 90
+line_end = 133
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-134-135"
+line_start = 134
+line_end = 135
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "init"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-136-136"
+line_start = 136
+line_end = 136
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-137-138"
+line_start = 137
+line_end = 138
+expectation = "tagged_error"
+capability = "classes-override"
+outcome = "gap"
+tag = "new"
+tag_mode = "one"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-139-150"
+line_start = 139
+line_end = 150
+expectation = "accept"
+capability = "classes-override"
+outcome = "gap"
+evidence_cases = ["qualifiers.classvar"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP0001"

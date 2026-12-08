@@ -1,0 +1,10 @@
+inner 1
+outer 1
+11
+inner 2
+caught replacement
+outer 2
+22
+inner 3
+outer 3
+33

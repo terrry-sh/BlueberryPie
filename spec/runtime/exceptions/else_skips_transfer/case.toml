@@ -1,0 +1,8 @@
+schema = 1
+id = "exceptions.else_skips_transfer"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["exceptions", "try-else", "transfer"]

@@ -1,0 +1,8 @@
+schema = 1
+id = "objects.instance_state"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["objects"]

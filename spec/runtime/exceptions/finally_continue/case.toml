@@ -1,0 +1,8 @@
+schema = 1
+id = "exceptions.finally_continue"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["exceptions", "finally", "continue"]

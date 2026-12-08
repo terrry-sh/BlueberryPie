@@ -1,0 +1,9 @@
+schema = 1
+id = "records.dataclass_factory"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "success"
+tags = ["records"]
+supplements = ["forced_gc", "recovery"]

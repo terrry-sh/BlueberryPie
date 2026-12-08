@@ -1,0 +1,35 @@
+schema = 1
+file = "constructors_consistency.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "2bcab0878d1d94a58958ab102ee110231085a726014787c37bec8042a0507327"
+source_lines = 26
+
+[[cases]]
+id = "lines-1-24"
+line_start = 1
+line_end = 24
+expectation = "accept"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-25-25"
+line_start = 25
+line_end = 25
+expectation = "optional_error"
+capability = "constructors"
+outcome = "optional"
+
+[[cases]]
+id = "lines-26-26"
+line_start = 26
+line_end = 26
+expectation = "accept"
+capability = "constructors"
+outcome = "gap"
+evidence_cases = ["constructors.checked"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

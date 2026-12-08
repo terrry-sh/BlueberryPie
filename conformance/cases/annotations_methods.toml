@@ -1,0 +1,52 @@
+schema = 1
+file = "annotations_methods.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "49a3d59beea9ae3e7d655a39d697988e223618980e78f26386ddd7b492e1335a"
+source_lines = 51
+
+[[cases]]
+id = "lines-1-41"
+line_start = 1
+line_end = 41
+expectation = "accept"
+capability = "annotations-methods"
+outcome = "covered"
+evidence_cases = ["conformance.annotations-methods"]
+
+[[cases]]
+id = "lines-42-42"
+line_start = 42
+line_end = 42
+expectation = "optional_error"
+capability = "annotations-methods"
+outcome = "optional"
+
+[[cases]]
+id = "lines-43-45"
+line_start = 43
+line_end = 45
+expectation = "accept"
+capability = "annotations-methods"
+outcome = "gap"
+evidence_cases = ["annotations.resolved-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1008"
+
+[[cases]]
+id = "lines-46-46"
+line_start = 46
+line_end = 46
+expectation = "optional_error"
+capability = "annotations-methods"
+outcome = "optional"
+
+[[cases]]
+id = "lines-47-51"
+line_start = 47
+line_end = 51
+expectation = "accept"
+capability = "annotations-methods"
+outcome = "gap"
+evidence_cases = ["annotations.resolved-name"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP1008"

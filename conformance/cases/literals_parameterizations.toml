@@ -1,0 +1,102 @@
+schema = 1
+file = "literals_parameterizations.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "598a0c62aea6ec5e27d49d8bfad45f0ef6d2b9b1e4559521f94785cd67e84fc9"
+source_lines = 67
+
+[[cases]]
+id = "lines-1-40"
+line_start = 1
+line_end = 40
+expectation = "accept"
+capability = "literals"
+outcome = "covered"
+evidence_cases = ["conformance.literals-parameterizations"]
+
+[[cases]]
+id = "lines-41-53"
+line_start = 41
+line_end = 53
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-54-55"
+line_start = 54
+line_end = 55
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-56-56"
+line_start = 56
+line_end = 56
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-57-59"
+line_start = 57
+line_end = 59
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-60-61"
+line_start = 60
+line_end = 61
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-62-64"
+line_start = 62
+line_end = 64
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-65-65"
+line_start = 65
+line_end = 65
+expectation = "error"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-66-67"
+line_start = 66
+line_end = 67
+expectation = "accept"
+capability = "literals"
+outcome = "gap"
+evidence_cases = ["feature.pass.literal-types"]
+reason = "Current ApplePie evidence does not cover this pinned upstream scenario."
+diagnostic = "AP3003"

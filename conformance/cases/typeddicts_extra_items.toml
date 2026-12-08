@@ -1,0 +1,617 @@
+schema = 1
+file = "typeddicts_extra_items.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "078af95daee2c191187a08b9d1130dcf355318db4be7cc21a2f8a9dce1364e6b"
+source_lines = 356
+
+[[cases]]
+id = "lines-1-14"
+line_start = 1
+line_end = 14
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-15-15"
+line_start = 15
+line_end = 15
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-16-21"
+line_start = 16
+line_end = 21
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-22-22"
+line_start = 22
+line_end = 22
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-23-38"
+line_start = 23
+line_end = 38
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-39-39"
+line_start = 39
+line_end = 39
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-40-48"
+line_start = 40
+line_end = 48
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-49-49"
+line_start = 49
+line_end = 49
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-50-66"
+line_start = 50
+line_end = 66
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-67-67"
+line_start = 67
+line_end = 67
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-68-72"
+line_start = 68
+line_end = 72
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-73-73"
+line_start = 73
+line_end = 73
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-74-90"
+line_start = 74
+line_end = 90
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-91-92"
+line_start = 91
+line_end = 92
+expectation = "tagged_error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+tag = "MovieC"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-93-93"
+line_start = 93
+line_end = 93
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-94-95"
+line_start = 94
+line_end = 95
+expectation = "tagged_error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+tag = "MovieD"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-96-108"
+line_start = 96
+line_end = 108
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-109-109"
+line_start = 109
+line_end = 109
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-110-113"
+line_start = 110
+line_end = 113
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-114-114"
+line_start = 114
+line_end = 114
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-115-116"
+line_start = 115
+line_end = 116
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-117-117"
+line_start = 117
+line_end = 117
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-118-127"
+line_start = 118
+line_end = 127
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-128-128"
+line_start = 128
+line_end = 128
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-129-142"
+line_start = 129
+line_end = 142
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-143-143"
+line_start = 143
+line_end = 143
+expectation = "optional_error"
+capability = "typeddict-extra-items"
+outcome = "optional"
+
+[[cases]]
+id = "lines-144-173"
+line_start = 144
+line_end = 173
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-174-174"
+line_start = 174
+line_end = 174
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-175-183"
+line_start = 175
+line_end = 183
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-184-185"
+line_start = 184
+line_end = 185
+expectation = "tagged_error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+tag = "MovieRequiredYear"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-186-186"
+line_start = 186
+line_end = 186
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-187-188"
+line_start = 187
+line_end = 188
+expectation = "tagged_error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+tag = "MovieNotRequiredYear"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-189-195"
+line_start = 189
+line_end = 195
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-196-197"
+line_start = 196
+line_end = 197
+expectation = "tagged_error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+tag = "BookWithPublisher"
+tag_mode = "one"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-198-214"
+line_start = 198
+line_end = 214
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-215-215"
+line_start = 215
+line_end = 215
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-216-221"
+line_start = 216
+line_end = 221
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-222-222"
+line_start = 222
+line_end = 222
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-223-241"
+line_start = 223
+line_end = 241
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-242-242"
+line_start = 242
+line_end = 242
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-243-255"
+line_start = 243
+line_end = 255
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-256-257"
+line_start = 256
+line_end = 257
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-258-267"
+line_start = 258
+line_end = 267
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-268-268"
+line_start = 268
+line_end = 268
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-269-277"
+line_start = 269
+line_end = 277
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-278-278"
+line_start = 278
+line_end = 278
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-279-284"
+line_start = 279
+line_end = 284
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-285-285"
+line_start = 285
+line_end = 285
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-286-292"
+line_start = 286
+line_end = 292
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-293-293"
+line_start = 293
+line_end = 293
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-294-302"
+line_start = 294
+line_end = 302
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-303-303"
+line_start = 303
+line_end = 303
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-304-351"
+line_start = 304
+line_end = 351
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-352-352"
+line_start = 352
+line_end = 352
+expectation = "error"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"
+
+[[cases]]
+id = "lines-353-356"
+line_start = 353
+line_end = 356
+expectation = "accept"
+capability = "typeddict-extra-items"
+outcome = "gap"
+evidence_cases = ["conformance.typeddicts-excluded-forms"]
+reason = "Open-ended TypedDict extra items are outside the finite-shape profile."
+diagnostic = "AP0001"

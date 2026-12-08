@@ -1,0 +1,32 @@
+schema = 1
+file = "dataclasses_order.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "ce59ba425b83afd29f9fbd0b20f0f77b90f1bd2914cb7556e0cc8c05a3fba2a7"
+source_lines = 54
+
+[[cases]]
+id = "lines-1-49"
+line_start = 1
+line_end = 49
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-order"]
+
+[[cases]]
+id = "lines-50-50"
+line_start = 50
+line_end = 50
+expectation = "error"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-order"]
+
+[[cases]]
+id = "lines-51-54"
+line_start = 51
+line_end = 54
+expectation = "accept"
+capability = "dataclass-core"
+outcome = "covered"
+evidence_cases = ["conformance.dataclasses-order"]

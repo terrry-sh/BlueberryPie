@@ -1,0 +1,13 @@
+schema = 1
+id = "exceptions.cause_failure"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "causes", "evaluation-order"]
+
+[exception]
+class = "TypeError"
+line = 3
+message = "TypeError: cause failed"

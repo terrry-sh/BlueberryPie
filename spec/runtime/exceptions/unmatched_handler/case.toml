@@ -1,0 +1,12 @@
+schema = 1
+id = "exceptions.unmatched_handler"
+milestone = 64
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "runtime_error"
+tags = ["exceptions", "handlers", "propagation"]
+
+[exception]
+class = "TypeError"
+line = 3

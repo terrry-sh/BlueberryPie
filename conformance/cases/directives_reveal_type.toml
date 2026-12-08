@@ -1,0 +1,38 @@
+schema = 1
+file = "directives_reveal_type.py"
+upstream_commit = "44f42629df028aebb783917a393172e4234ad2e7"
+source_sha256 = "a7a98fc0abf8b8d7cedec9ead8b2fbb69e716e1612998207622f271f8fdac5a8"
+source_lines = 24
+
+[[cases]]
+id = "lines-1-18"
+line_start = 1
+line_end = 18
+expectation = "accept"
+capability = "directives-reveal-type"
+outcome = "gap"
+evidence_cases = ["directives.reveal-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects reveal_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-19-20"
+line_start = 19
+line_end = 20
+expectation = "error"
+capability = "directives-reveal-type"
+outcome = "gap"
+evidence_cases = ["directives.reveal-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects reveal_type at the typing import boundary."
+diagnostic = "AP3003"
+
+[[cases]]
+id = "lines-21-24"
+line_start = 21
+line_end = 24
+expectation = "accept"
+capability = "directives-reveal-type"
+outcome = "gap"
+evidence_cases = ["directives.reveal-type-excluded"]
+reason = "ApplePie deliberately excludes checker-inspection helpers; direct adapted evidence rejects reveal_type at the typing import boundary."
+diagnostic = "AP3003"

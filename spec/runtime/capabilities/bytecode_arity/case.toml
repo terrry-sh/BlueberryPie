@@ -1,0 +1,12 @@
+schema = 1
+id = "capabilities.bytecode_arity"
+milestone = 61
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "capability_error"
+tags = ["capabilities", "preflight"]
+
+[capability]
+feature = "container, call, or unpack arity over 255"
+line = 4

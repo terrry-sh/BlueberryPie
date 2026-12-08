@@ -1,0 +1,5 @@
+try
+caught boom
+second
+work
+done

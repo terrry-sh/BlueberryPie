@@ -1,0 +1,13 @@
+schema = 1
+id = "records.typeddict_duplicate_arg"
+milestone = 63
+state = "active"
+source = "main.py"
+stdout = "stdout.txt"
+outcome = "analysis_error"
+tags = ["records"]
+
+[[diagnostics]]
+code = "AP2030"
+line = 9
+column = 14
